@@ -256,6 +256,58 @@ wynajem rowerów Kraków
 @media (max-width: 480px) {
     #opinie .review-quote { flex-basis: 84vw; padding-left: 16px; }
 }
+
+/* LANGUAGE SWITCHER */
+.nav-lang { display: flex; gap: 6px; align-items: center; }
+.nav-lang button {
+    background: transparent;
+    border: 2px solid #111;
+    color: #111;
+    font-weight: 900;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+.nav-lang button.active { background: #111; color: #fdd835; }
+
+/* LEAVE-A-REVIEW FORM — routes through WhatsApp, no backend/account needed,
+   consistent with how the rest of the site already handles contact */
+.review-form-card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    padding: 28px;
+    max-width: 420px;
+    flex: 0 0 340px;
+    text-align: left;
+}
+.review-form-card h3 { margin: 0 0 6px; font-size: 18px; }
+.review-form-card .sub { font-size: 13px; color: #666; margin: 0 0 16px; }
+.review-form-stars { display: flex; gap: 4px; margin-bottom: 14px; font-size: 26px; }
+.review-form-stars button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: #ddd;
+    line-height: 1;
+}
+.review-form-stars button.on { color: #f9c900; }
+.review-form-card input,
+.review-form-card textarea {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+.review-form-card textarea { resize: vertical; min-height: 70px; }
+.review-form-card .btn { width: 100%; justify-content: center; font-size: 14px; padding: 12px; }
+.review-form-note { font-size: 12px; color: #888; margin-top: 8px; }
 </style>
 
 <script type="application/ld+json">
@@ -334,27 +386,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <ul class="nav-menu">
 
-        <li><a href="/#top" id="start-button">Start</a></li>
+        <li><a href="/#top" id="start-button" data-i18n="nav.start">Start</a></li>
 
-        <li><a href="/#uslugi" id="services-button">Usługi</a></li>
+        <li><a href="/#uslugi" id="services-button" data-i18n="nav.uslugi">Usługi</a></li>
 
-        <li><a href="/#ebike" id="ebike-button">E-bike</a></li>
+        <li><a href="/#ebike" id="ebike-button" data-i18n="nav.ebike">E-bike</a></li>
 
         <li class="nav-item-dropdown">
-            <a href="/#wypozyczalnia" id="rent-button">Wypożyczalnia</a>
+            <a href="/#wypozyczalnia" id="rent-button" data-i18n="nav.wypozyczalnia">Wypożyczalnia</a>
             <ul class="nav-dropdown-menu">
                 <li><a href="/wypozyczalnia#cennik">📅 Wynajem długoterminowy</a></li>
                 <li><a href="/wypozyczalnia#wynajem-krotkoterminowy">⏱️ Wynajem krótkoterminowy</a></li>
             </ul>
         </li>
 
-        <li><a href="/czesci-duotts" id="duotts-parts-button">Części DUOTTS</a></li>
+        <li><a href="/czesci-duotts" id="duotts-parts-button" data-i18n="nav.duotts">Części DUOTTS</a></li>
 
-        <li><a href="/#galeria" id="gallery-button">Galeria</a></li>
+        <li><a href="/#galeria" id="gallery-button" data-i18n="nav.galeria">Galeria</a></li>
 
-        <li><a href="/#kontakt" id="contact-button">Kontakt</a></li>
+        <li><a href="/#kontakt" id="contact-button" data-i18n="nav.kontakt">Kontakt</a></li>
 
     </ul>
+
+    <div class="nav-lang" id="nav-lang">
+        <button type="button" data-lang="pl" class="active">PL</button>
+        <button type="button" data-lang="ua">UA</button>
+        <button type="button" data-lang="ru">RU</button>
+    </div>
 
 </nav>
 <header class="hero">
@@ -366,7 +424,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 ⭐⭐⭐⭐⭐ Opinie klientów na Google
 </a>
 
-<h1>
+<h1 data-i18n="hero.h1">
 Profesjonalny serwis rowerowy
 <br>
 Kraków
@@ -374,7 +432,7 @@ Kraków
 
 
 
-<p>
+<p data-i18n="hero.p">
 Naprawa rowerów zwykłych i elektrycznych.
 <br>
 Przeglądy, regulacje oraz kompleksowa konserwacja.
@@ -385,14 +443,14 @@ Przeglądy, regulacje oraz kompleksowa konserwacja.
 <div class="hero-buttons">
 
 
-<a href="tel:+48690202665" class="btn" id="hero-call-button">
+<a href="tel:+48690202665" class="btn" id="hero-call-button" data-i18n="hero.call">
 📞 Zadzwoń
 </a>
-<a href="https://wa.me/48690202665" class="btn" id="whatsapp-button">
+<a href="https://wa.me/48690202665" class="btn" id="whatsapp-button" data-i18n="hero.whatsapp">
 💬 WhatsApp
 </a>
 
-<a href="/#kontakt" class="btn dark" id="book-service-button">
+<a href="/#kontakt" class="btn dark" id="book-service-button" data-i18n="hero.book">
 Umów serwis
 </a>
 
@@ -409,8 +467,8 @@ Umów serwis
 <section class="hub" id="onas">
 
 <div class="hub-lede">
-<h2 style="text-align:left; margin:0;">Czego potrzebujesz?</h2>
-<p>A.V.S. Rent &amp; Service to profesjonalny serwis rowerowy w Krakowie — zajmujemy się naprawą rowerów każdego typu: miejskich, górskich, trekkingowych oraz elektrycznych.</p>
+<h2 style="text-align:left; margin:0;" data-i18n="hub.title">Czego potrzebujesz?</h2>
+<p data-i18n="hub.lede">A.V.S. Rent &amp; Service to profesjonalny serwis rowerowy w Krakowie — zajmujemy się naprawą rowerów każdego typu: miejskich, górskich, trekkingowych oraz elektrycznych.</p>
 </div>
 
 <div class="hub-grid">
@@ -422,8 +480,8 @@ Umów serwis
     </picture>
     <div class="tile-overlay">
         <div class="tile-text">
-            <div class="tile-label">Naprawa i serwis rowerów</div>
-            <div class="tile-sub">Przeglądy, hamulce, przerzutki, koła</div>
+            <div class="tile-label" data-i18n="hub.tile1.label">Naprawa i serwis rowerów</div>
+            <div class="tile-sub" data-i18n="hub.tile1.sub">Przeglądy, hamulce, przerzutki, koła</div>
         </div>
     </div>
 </a>
@@ -435,8 +493,8 @@ Umów serwis
     </picture>
     <div class="tile-overlay">
         <div class="tile-text">
-            <div class="tile-label">Serwis rowerów elektrycznych</div>
-            <div class="tile-sub">Bosch, Giant, Gazelle, Kalkhoff i inne</div>
+            <div class="tile-label" data-i18n="hub.tile2.label">Serwis rowerów elektrycznych</div>
+            <div class="tile-sub" data-i18n="hub.tile2.sub">Bosch, Giant, Gazelle, Kalkhoff i inne</div>
         </div>
     </div>
 </a>
@@ -448,8 +506,8 @@ Umów serwis
     </picture>
     <div class="tile-overlay">
         <div class="tile-text">
-            <div class="tile-label">Wypożyczalnia</div>
-            <div class="tile-sub">od 200 zł / tydzień</div>
+            <div class="tile-label" data-i18n="hub.tile3.label">Wypożyczalnia</div>
+            <div class="tile-sub" data-i18n="hub.tile3.sub">od 200 zł / tydzień</div>
         </div>
     </div>
 </a>
@@ -461,8 +519,8 @@ Umów serwis
     </picture>
     <div class="tile-overlay">
         <div class="tile-text">
-            <div class="tile-label">Części DUOTTS</div>
-            <div class="tile-sub">Oryginalne komponenty</div>
+            <div class="tile-label" data-i18n="hub.tile4.label">Części DUOTTS</div>
+            <div class="tile-sub" data-i18n="hub.tile4.sub">Oryginalne komponenty</div>
         </div>
     </div>
 </a>
@@ -878,18 +936,18 @@ Rzetelna diagnostyka usterek w twoim e-bike.
 <section class="booking section-tint">
 
 
-<h2>
+<h2 data-i18n="cta.title">
 Potrzebujesz serwisu?
 </h2>
 
 
-<p>
+<p data-i18n="cta.sub">
 Umów wizytę już dziś.
 </p>
 
 
 
-<a href="/#kontakt" class="btn dark">
+<a href="/#kontakt" class="btn dark" data-i18n="cta.button">
 Umów wizytę
 </a>
 
@@ -1020,6 +1078,23 @@ Klient A.V.S.
 Klient A.V.S.
 </strong>
 
+</div>
+
+
+<div class="review-form-card" id="review-form-card">
+    <h3>Zostaw opinię</h3>
+    <p class="sub">Wyślemy Twoją opinię do nas przez WhatsApp.</p>
+    <div class="review-form-stars" id="review-form-stars">
+        <button type="button" data-star="1">★</button>
+        <button type="button" data-star="2">★</button>
+        <button type="button" data-star="3">★</button>
+        <button type="button" data-star="4">★</button>
+        <button type="button" data-star="5">★</button>
+    </div>
+    <input type="text" id="review-form-name" placeholder="Imię (opcjonalnie)">
+    <textarea id="review-form-text" placeholder="Twoja opinia..."></textarea>
+    <button type="button" class="btn dark" id="review-form-submit">💬 Wyślij przez WhatsApp</button>
+    <p class="review-form-note">Otworzy się WhatsApp z gotową wiadomością - wystarczy ją wysłać.</p>
 </div>
 
 
@@ -1241,6 +1316,130 @@ document.addEventListener('DOMContentLoaded', function () {
             window.dataLayer.push({ event: 'whatsapp_click', link_id: link.id || null });
         });
     });
+
+    // Leave-a-review form -> WhatsApp (no backend/account needed, matches
+    // how the rest of the site already handles contact)
+    (function () {
+        var starsWrap = document.getElementById('review-form-stars');
+        var submitBtn = document.getElementById('review-form-submit');
+        if (!starsWrap || !submitBtn) return;
+
+        var rating = 0;
+        starsWrap.querySelectorAll('button').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                rating = parseInt(btn.dataset.star, 10);
+                starsWrap.querySelectorAll('button').forEach(function (b) {
+                    b.classList.toggle('on', parseInt(b.dataset.star, 10) <= rating);
+                });
+            });
+        });
+
+        submitBtn.addEventListener('click', function () {
+            var name = document.getElementById('review-form-name').value.trim();
+            var text = document.getElementById('review-form-text').value.trim();
+            if (!text) {
+                alert('Napisz kilka słów opinii.');
+                return;
+            }
+            var stars = rating > 0 ? '⭐'.repeat(rating) + ' (' + rating + '/5)' : 'brak oceny';
+            var message = 'Nowa opinia o A.V.S. Rent & Service:\n' + stars +
+                (name ? '\nImię: ' + name : '') +
+                '\nOpinia: ' + text;
+            window.open('https://wa.me/48690202665?text=' + encodeURIComponent(message), '_blank');
+        });
+    })();
+
+    // Language switcher (PL/UA/RU) - translates the above-the-fold content
+    // (nav, hero, hub overview, closing CTA); the rest of the site stays PL.
+    (function () {
+        var I18N = {
+            ua: {
+                'nav.start': 'Головна',
+                'nav.uslugi': 'Послуги',
+                'nav.ebike': 'Електровелосипеди',
+                'nav.wypozyczalnia': 'Прокат',
+                'nav.duotts': 'Запчастини DUOTTS',
+                'nav.galeria': 'Галерея',
+                'nav.kontakt': 'Контакти',
+                'hero.h1': 'Професійна веломайстерня<br>в Кракові',
+                'hero.p': 'Ремонт звичайних та електричних велосипедів.<br>Огляди, регулювання та комплексне обслуговування.',
+                'hero.call': '📞 Подзвонити',
+                'hero.whatsapp': '💬 WhatsApp',
+                'hero.book': 'Записатися на сервіс',
+                'hub.title': 'Що вам потрібно?',
+                'hub.lede': 'A.V.S. Rent &amp; Service — професійна веломайстерня в Кракові. Ремонтуємо велосипеди будь-якого типу: міські, гірські, трекінгові та електричні.',
+                'hub.tile1.label': 'Ремонт і сервіс велосипедів',
+                'hub.tile1.sub': 'Огляди, гальма, перемикачі, колеса',
+                'hub.tile2.label': 'Сервіс електровелосипедів',
+                'hub.tile2.sub': 'Bosch, Giant, Gazelle, Kalkhoff та інші',
+                'hub.tile3.label': 'Прокат',
+                'hub.tile3.sub': 'від 200 zł / тиждень',
+                'hub.tile4.label': 'Запчастини DUOTTS',
+                'hub.tile4.sub': 'Оригінальні компоненти',
+                'cta.title': 'Потрібен сервіс?',
+                'cta.sub': 'Запишіться вже сьогодні.',
+                'cta.button': 'Записатися'
+            },
+            ru: {
+                'nav.start': 'Главная',
+                'nav.uslugi': 'Услуги',
+                'nav.ebike': 'Электровелосипеды',
+                'nav.wypozyczalnia': 'Прокат',
+                'nav.duotts': 'Запчасти DUOTTS',
+                'nav.galeria': 'Галерея',
+                'nav.kontakt': 'Контакты',
+                'hero.h1': 'Профессиональная веломастерская<br>в Кракове',
+                'hero.p': 'Ремонт обычных и электрических велосипедов.<br>Осмотры, регулировки и комплексное обслуживание.',
+                'hero.call': '📞 Позвонить',
+                'hero.whatsapp': '💬 WhatsApp',
+                'hero.book': 'Записаться на сервис',
+                'hub.title': 'Что вам нужно?',
+                'hub.lede': 'A.V.S. Rent &amp; Service — профессиональная веломастерская в Кракове. Ремонтируем велосипеды любого типа: городские, горные, трекинговые и электрические.',
+                'hub.tile1.label': 'Ремонт и сервис велосипедов',
+                'hub.tile1.sub': 'Осмотры, тормоза, переключатели, колёса',
+                'hub.tile2.label': 'Сервис электровелосипедов',
+                'hub.tile2.sub': 'Bosch, Giant, Gazelle, Kalkhoff и другие',
+                'hub.tile3.label': 'Прокат',
+                'hub.tile3.sub': 'от 200 zł / неделя',
+                'hub.tile4.label': 'Запчасти DUOTTS',
+                'hub.tile4.sub': 'Оригинальные компоненты',
+                'cta.title': 'Нужен сервис?',
+                'cta.sub': 'Запишитесь уже сегодня.',
+                'cta.button': 'Записаться'
+            }
+        };
+
+        var elements = document.querySelectorAll('[data-i18n]');
+        var plDefaults = {};
+        elements.forEach(function (el) {
+            plDefaults[el.getAttribute('data-i18n')] = el.innerHTML;
+        });
+
+        function applyLang(lang) {
+            elements.forEach(function (el) {
+                var key = el.getAttribute('data-i18n');
+                if (lang === 'pl') {
+                    el.innerHTML = plDefaults[key];
+                } else if (I18N[lang] && I18N[lang][key]) {
+                    el.innerHTML = I18N[lang][key];
+                }
+            });
+            document.querySelectorAll('#nav-lang button').forEach(function (btn) {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            try { localStorage.setItem('avs_lang', lang); } catch (e) {}
+        }
+
+        document.querySelectorAll('#nav-lang button').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                applyLang(btn.dataset.lang);
+            });
+        });
+
+        var saved = null;
+        try { saved = localStorage.getItem('avs_lang'); } catch (e) {}
+        if (saved && saved !== 'pl') applyLang(saved);
+    })();
 });
 </script>
 

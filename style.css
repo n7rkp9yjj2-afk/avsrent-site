@@ -1553,3 +1553,158 @@ footer a {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* =========================================================
+   SECTION RHYTHM — utility classes to break up pages that
+   would otherwise be a scroll of identical white rounded
+   text boxes (.about / .fast-service / .ebike / .rental all
+   share that look). Combine on any section: alternate
+   .section-tint / .section-dark for background rhythm,
+   add .no-box to drop the white-card treatment entirely.
+   ========================================================= */
+
+.section-tint {
+    background: #f5f3ea;
+}
+
+.section-dark {
+    background: #111;
+    color: #f2f2f2;
+}
+
+.section-dark h2 {
+    color: #fff;
+}
+
+.section-dark p {
+    color: #e6e6e6;
+}
+
+.section-dark a.inline-link {
+    color: #fdd835;
+}
+
+.section-dark .btn.dark {
+    background: #fdd835;
+    color: #111;
+}
+
+.no-box {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+/* Compact icon row — 3-4 short highlights instead of a wall of text */
+
+.icon-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 22px;
+    max-width: 1000px;
+    margin: 30px auto 0;
+    text-align: center;
+}
+
+.icon-row .icon-item {
+    background: #fff;
+    border-radius: 18px;
+    padding: 26px 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.section-dark .icon-row .icon-item {
+    background: #1b1b1b;
+    box-shadow: none;
+    border: 1px solid #2c2c2c;
+}
+
+.icon-row .icon-item .icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.icon-row .icon-item h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.icon-row .icon-item p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+    color: #555;
+}
+
+.section-dark .icon-row .icon-item p {
+    color: #ccc;
+}
+
+/* Numbered step flow — for "how it works" style content */
+
+.step-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 22px;
+    max-width: 950px;
+    margin: 30px auto 0;
+    text-align: center;
+}
+
+.step-row .step-item {
+    position: relative;
+    padding: 30px 18px 18px;
+}
+
+.step-row .step-item .step-num {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #fdd835;
+    color: #111;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step-row .step-item p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 6px 0 0;
+}
+
+/* Slim single-line callout banner (for small cross-sell teasers) */
+
+.callout-strip {
+    background: #fff8dc;
+    border-radius: 16px;
+    padding: 18px 24px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 16px;
+}
+
+.callout-strip p {
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .icon-row,
+    .step-row {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .icon-row,
+    .step-row {
+        grid-template-columns: 1fr;
+    }
+}

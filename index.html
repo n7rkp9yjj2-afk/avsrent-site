@@ -72,6 +72,172 @@ wynajem rowerów Kraków
 <meta name="twitter:image" content="https://avsrent.pl/images/photo1.jpg">
 
 <link rel="stylesheet" href="style.css?v=68">
+
+<style>
+/* HUB — asymmetric mosaic overview of the four things we offer, replacing
+   the old plain intro + icon-row sections */
+.hub {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 25px 90px;
+}
+.hub-lede { max-width: 640px; margin: 0 0 32px; text-align: left; }
+.hub-lede p { font-size: 17px; line-height: 1.6; margin: 8px 0 0; color: #333; }
+.hub-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 130px;
+    gap: 16px;
+}
+.hub-tile {
+    position: relative;
+    display: block;
+    border-radius: 20px;
+    overflow: hidden;
+}
+.hub-tile picture { position: absolute; inset: 0; display: block; }
+.hub-tile img { width: 100%; height: 100%; object-fit: cover; }
+.hub-tile.t-big { grid-column: span 2; grid-row: span 2; }
+.hub-tile.t-wide { grid-column: span 2; grid-row: span 1; }
+.hub-tile.t-small { grid-column: span 1; grid-row: span 1; }
+.hub-tile .tile-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+    background: linear-gradient(to top, rgba(17,17,17,0.88) 0%, rgba(17,17,17,0.2) 60%, rgba(17,17,17,0) 100%);
+}
+.hub-tile .tile-text { color: #fff; }
+.hub-tile.t-big .tile-label { font-size: 22px; }
+.hub-tile.t-wide .tile-label { font-size: 18px; }
+.hub-tile.t-small .tile-label { font-size: 15px; }
+.tile-label { font-weight: 900; line-height: 1.2; }
+.tile-sub { font-size: 12px; color: #ddd; margin-top: 3px; }
+
+@media (max-width: 860px) {
+    .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 150px; }
+    .hub-tile.t-big { grid-column: span 2; grid-row: span 2; }
+    .hub-tile.t-wide, .hub-tile.t-small { grid-column: span 2; grid-row: span 1; }
+}
+
+/* FAST SERVICE — single inline row of facts, not a stack of icon cards */
+.fs-band { background: #111; padding: 50px 25px; }
+.fs-row {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+}
+.fs-item { flex: 1; min-width: 220px; padding: 0 30px; border-left: 1px solid #2c2c2c; }
+.fs-item:first-child { border-left: none; padding-left: 0; }
+.fs-item .fs-tag { font-size: 12px; font-weight: 900; color: #fdd835; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.fs-item .fs-text { font-size: 19px; font-weight: 900; color: #fff; line-height: 1.25; }
+
+@media (max-width: 600px) {
+    .fs-item { border-left: none; border-top: 1px solid #2c2c2c; padding: 20px 0 0; flex-basis: 100%; }
+    .fs-item:first-child { border-top: none; padding-top: 0; }
+}
+
+/* E-BIKE — overlapping layered composition instead of a plain text block */
+.ebike-feature { padding: 0 0 90px; }
+.ebike-photo { height: 320px; }
+.ebike-photo picture, .ebike-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ebike-panel {
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.14);
+    padding: 36px;
+    max-width: 520px;
+    margin: -110px auto 0;
+    position: relative;
+    text-align: left;
+}
+.ebike-panel h2 { text-align: left; margin: 0 0 14px; }
+.ebike-panel p { text-align: left; margin: 0 0 20px; }
+.ebike-panel .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.ebike-panel .pill { background: #f9f6ea; border: 2px solid #111; border-radius: 999px; padding: 6px 14px; font-weight: 900; font-size: 13px; }
+
+@media (max-width: 700px) {
+    .ebike-panel { margin-top: -70px; padding: 24px; }
+}
+
+/* RENTAL — ticket-stub banner instead of a plain text block */
+.rental-ticket-wrap { padding: 70px 25px; }
+.ticket {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 22px;
+    display: flex;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.15);
+    overflow: hidden;
+    text-align: left;
+}
+.ticket-main { flex: 1.4; padding: 40px; min-width: 0; }
+.ticket-main h2 { text-align: left; margin: 0 0 10px; }
+.ticket-main .price { font-size: 22px; font-weight: 900; margin-bottom: 18px; }
+.ticket-stub {
+    flex: 1;
+    min-width: 0;
+    background: #ede4c8;
+    border-left: 3px dashed #ddd2ae;
+    padding: 40px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+}
+
+@media (max-width: 760px) {
+    .ticket { flex-direction: column; }
+    .ticket-stub { border-left: none; border-top: 3px dashed #ddd2ae; }
+}
+
+/* GALLERY — irregular mosaic on a dark band, echoing the hub's tile language */
+.gallery-dark { background: #111; }
+.gallery-dark h2 { color: #fff; }
+.gallery-mosaic {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 160px;
+    gap: 16px;
+}
+.gallery-mosaic picture { display: block; height: 100%; }
+.gallery-mosaic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.gallery-mosaic img:hover { transform: scale(1.02); }
+.gallery-mosaic picture:first-child { grid-column: span 2; grid-row: span 2; }
+
+@media (max-width: 900px) {
+    .gallery-mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
+    .gallery-mosaic picture:first-child { grid-column: span 2; grid-row: span 1; }
+}
+
+/* REVIEWS — horizontal marquee strip instead of a static card grid */
+#opinie .reviews-track {
+    display: flex;
+    gap: 26px;
+    overflow-x: auto;
+    padding: 6px 2px 16px;
+    scroll-snap-type: x proximity;
+}
+#opinie .review-quote {
+    flex: 0 0 320px;
+    scroll-snap-align: start;
+    border-left: 3px solid #f9c900;
+    padding-left: 20px;
+    text-align: left;
+}
+#opinie .review-quote p { line-height: 1.55; }
+</style>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -220,59 +386,87 @@ Umów serwis
 
 
 
-<section class="about" id="onas">
+<section class="hub" id="onas">
 
+<div class="hub-lede">
+<h2 style="text-align:left; margin:0;">Czego potrzebujesz?</h2>
+<p>A.V.S. Rent &amp; Service to profesjonalny serwis rowerowy w Krakowie — zajmujemy się naprawą rowerów każdego typu: miejskich, górskich, trekkingowych oraz elektrycznych.</p>
+</div>
 
-<h2>
-Serwis rowerowy Kraków
-</h2>
+<div class="hub-grid">
 
-
-
-<p>
-
-A.V.S. Rent & Service to profesjonalny serwis rowerowy
-w Krakowie. Zajmujemy się naprawą rowerów każdego typu:
-miejskich, górskich, trekkingowych oraz elektrycznych.
-
-Wykonujemy przeglądy rowerów, regulację hamulców,
-regulację przerzutek, czyszczenie napędu oraz
-kompleksową konserwację rowerów.
-
-</p>
-
-
-</section>
-
-<section class="fast-service no-box">
-
-<h2>
-Szybkie naprawy rowerów na miejscu
-</h2>
-
-<p>
-Nie każda naprawa wymaga zostawienia roweru na kilka dni.
-</p>
-
-<div class="icon-row">
-    <div class="icon-item">
-        <div class="icon">🔧</div>
-        <h3>Wymiana dętki</h3>
-        <p>Naprawiamy przebicia od ręki, bez umawiania wizyty.</p>
+<a href="#uslugi" class="hub-tile t-big">
+    <picture>
+        <source srcset="images/photo3.webp" type="image/webp">
+        <img src="images/photo3.jpg" alt="Warsztat rowerowy A.V.S. Rent & Service">
+    </picture>
+    <div class="tile-overlay">
+        <div class="tile-text">
+            <div class="tile-label">Naprawa i serwis rowerów</div>
+            <div class="tile-sub">Przeglądy, hamulce, przerzutki, koła</div>
+        </div>
     </div>
-    <div class="icon-item">
-        <div class="icon">🛠️</div>
-        <h3>Regulacja hamulców</h3>
-        <p>Szybka regulacja i drobne naprawy podczas jednej wizyty.</p>
+</a>
+
+<a href="#ebike" class="hub-tile t-wide">
+    <picture>
+        <source srcset="images/photo2.webp" type="image/webp">
+        <img src="images/photo2.jpg" alt="Naprawa rowerów Kraków">
+    </picture>
+    <div class="tile-overlay">
+        <div class="tile-text">
+            <div class="tile-label">Serwis rowerów elektrycznych</div>
+            <div class="tile-sub">Bosch, Giant, Gazelle, Kalkhoff i inne</div>
+        </div>
     </div>
-    <div class="icon-item">
-        <div class="icon">⏱️</div>
-        <h3>Naprawa od ręki</h3>
-        <p>Bez zostawiania roweru na kilka dni w serwisie.</p>
+</a>
+
+<a href="#wypozyczalnia" class="hub-tile t-small">
+    <picture>
+        <source srcset="images/rower-meski.webp" type="image/webp">
+        <img src="images/rower-meski.jpg" alt="Wypożyczalnia rowerów Kraków">
+    </picture>
+    <div class="tile-overlay">
+        <div class="tile-text">
+            <div class="tile-label">Wypożyczalnia</div>
+            <div class="tile-sub">od 200 zł / tydzień</div>
+        </div>
     </div>
+</a>
+
+<a href="/czesci-duotts" class="hub-tile t-small">
+    <picture>
+        <source srcset="images/duotts-wyswietlacz-1.webp" type="image/webp">
+        <img src="images/duotts-wyswietlacz-1.jpg" alt="Części DUOTTS">
+    </picture>
+    <div class="tile-overlay">
+        <div class="tile-text">
+            <div class="tile-label">Części DUOTTS</div>
+            <div class="tile-sub">Oryginalne komponenty</div>
+        </div>
+    </div>
+</a>
+
 </div>
 
 </section>
+
+<div class="fs-band">
+<div class="fs-row">
+    <div class="fs-item">
+        <div class="fs-tag">Od ręki</div>
+        <div class="fs-text">Wymiana dętki</div>
+    </div>
+    <div class="fs-item">
+        <div class="fs-tag">Od ręki</div>
+        <div class="fs-text">Regulacja hamulców</div>
+    </div>
+    <div class="fs-item">
+        <div class="fs-tag">Bez czekania</div>
+        <div class="fs-text">Drobne naprawy w jedną wizytę</div>
+    </div>
+</div>
+</div>
 
 
 
@@ -605,26 +799,26 @@ Rzetelna diagnostyka usterek w twoim e-bike.
 
 
 
-<section class="ebike no-box" id="ebike">
+<section class="ebike-feature" id="ebike">
 
+<div class="ebike-photo">
+    <picture>
+        <source srcset="images/photo5.webp" type="image/webp">
+        <img src="images/photo5.jpg" alt="Serwis rowerów elektrycznych Kraków">
+    </picture>
+</div>
 
-<h2>
-Serwis rowerów elektrycznych Kraków
-</h2>
-
-
-
-<p>
-
-Specjalizujemy się w serwisie rowerów elektrycznych.
-Wykonujemy naprawę rowerów elektrycznych,
-diagnostykę, przeglądy oraz konserwację.
-
-Obsługujemy rowery różnych producentów,
-w tym Bosch, Giant, Gazelle, Kalkhoff oraz inne marki.
-
-</p>
-
+<div class="ebike-panel">
+    <h2>Serwis rowerów elektrycznych Kraków</h2>
+    <p>Specjalizujemy się w serwisie rowerów elektrycznych. Wykonujemy naprawę, diagnostykę, przeglądy oraz konserwację. Obsługujemy rowery różnych producentów:</p>
+    <div class="pill-row">
+        <span class="pill">Bosch</span>
+        <span class="pill">Giant</span>
+        <span class="pill">Gazelle</span>
+        <span class="pill">Kalkhoff</span>
+        <span class="pill">i inne</span>
+    </div>
+</div>
 
 </section>
 
@@ -634,52 +828,25 @@ w tym Bosch, Giant, Gazelle, Kalkhoff oraz inne marki.
 
 
 
-<section class="rental" id="wypozyczalnia">
+<section class="rental-ticket-wrap" id="wypozyczalnia">
+<div class="ticket">
 
-
-<h2>
-Wypożyczalnia rowerów Kraków
-</h2>
-
-
-
-<p>
-
-Oferujemy wynajem rowerów w Krakowie.
-Rowery dostępne do jazdy rekreacyjnej,
-codziennego użytkowania oraz wycieczek.
-Nowość: dwa rowery elektryczne (męski i damski)
-dostępne również w wynajmie krótkoterminowym.
-
-</p>
-
-
-
-<div class="price">
-od 200 zł / tydzień
+<div class="ticket-main">
+    <h2>Wypożyczalnia rowerów Kraków</h2>
+    <div class="price">od 200 zł / tydzień</div>
+    <p>Oferujemy wynajem rowerów w Krakowie. Rowery dostępne do jazdy rekreacyjnej, codziennego użytkowania oraz wycieczek. Nowość: dwa rowery elektryczne (męski i damski) dostępne również w wynajmie krótkoterminowym.</p>
+    <div class="hero-buttons">
+        <a href="/wypozyczalnia" class="btn dark">Zobacz pełną ofertę i cennik</a>
+        <a href="/#kontakt" class="btn">Zapytaj o dostępność</a>
+    </div>
 </div>
 
-<p class="rental-teaser-note">
-🎉 Pierwszy tydzień taniej o 50% przy rezerwacji od 2 tygodni!
-</p>
-
-<p class="rental-teaser-note">
-🚲 Wynajem krótkoterminowy już od 40 zł/godz.
-</p>
-
-<div class="hero-buttons">
-
-<a href="/wypozyczalnia" class="btn dark">
-Zobacz pełną ofertę i cennik
-</a>
-
-<a href="/#kontakt" class="btn">
-Zapytaj o dostępność
-</a>
-
+<div class="ticket-stub">
+    <p class="rental-teaser-note">🎉 Pierwszy tydzień taniej o 50% przy rezerwacji od 2 tygodni!</p>
+    <p class="rental-teaser-note">🚲 Wynajem krótkoterminowy już od 40 zł/godz.</p>
 </div>
 
-
+</div>
 </section>
 
 
@@ -715,7 +882,7 @@ Umów wizytę
 
 
 
-<section class="gallery" id="galeria">
+<section class="gallery gallery-dark" id="galeria">
 
 
 <h2>
@@ -724,7 +891,7 @@ Galeria
 
 
 
-<div class="gallery-grid">
+<div class="gallery-mosaic">
 
 
 <picture>
@@ -774,15 +941,15 @@ Galeria
 
 </section>
 
-<section class="reviews">
+<section class="reviews" id="opinie">
 
 <h2>
 Opinie naszych klientów
 </h2>
-<div class="reviews-grid">
+<div class="reviews-track">
 
 
-<div class="review-card">
+<div class="review-quote">
 
 <div class="stars">
 ⭐⭐⭐⭐⭐
@@ -800,7 +967,7 @@ Klient A.V.S.
 
 
 
-<div class="review-card">
+<div class="review-quote">
 
 <div class="stars">
 ⭐⭐⭐⭐⭐
@@ -808,7 +975,7 @@ Klient A.V.S.
 
 <p>
 Oddałem rower na serwis przed sezonem. Jestem mega zadowolony z serwisu oraz profesjonalnego podejścia. A co więcej, chłopaki mają dobre terminy i trzymają się ich.
-Poleconko 🤝 
+Poleconko 🤝
 </p>
 
 <strong>
@@ -819,7 +986,7 @@ Klient A.V.S.
 
 
 
-<div class="review-card">
+<div class="review-quote">
 
 <div class="stars">
 ⭐⭐⭐⭐⭐
@@ -1009,7 +1176,7 @@ Facebook
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    const galleryImages = document.querySelectorAll('.gallery-grid img');
+    const galleryImages = document.querySelectorAll('.gallery-mosaic img');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const closeBtn = document.getElementById('lightbox-close');

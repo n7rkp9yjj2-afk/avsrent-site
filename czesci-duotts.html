@@ -108,6 +108,94 @@ wyświetlacz rowerowy
     color: #333;
     margin: 0;
 }
+
+/* HERO — asymmetric split with a real product photo */
+.hero-split {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 25px;
+    min-height: unset;
+}
+.hero-split .logo { width: 170px; margin-bottom: 22px; }
+.hero-split-text { flex: 1.1; min-width: 0; }
+.hero-split-text h1 { text-align: left; max-width: none; margin: 0 0 20px; }
+.hero-split-text p { text-align: left; margin: 0 0 30px; }
+.hero-split-photo { flex: 1; min-width: 0; }
+.hero-split-photo img {
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+    width: 100%;
+}
+
+@media (max-width: 860px) {
+    .hero-split { flex-direction: column; padding: 50px 25px 40px; }
+    .hero-split-text h1, .hero-split-text p { text-align: center; }
+    .hero-split .logo { margin-left: auto; margin-right: auto; }
+}
+
+/* TIMELINE — one connected narrative (problem -> approach -> result),
+   replacing what used to be two separate sections */
+.timeline-duotts {
+    background: #111;
+    color: #fff;
+    padding: 90px 25px;
+}
+.timeline-duotts .tl-wrap { max-width: 780px; margin: 0 auto; }
+.timeline-duotts h2 {
+    text-align: left;
+    font-size: 30px;
+    margin: 0 0 50px;
+    max-width: 620px;
+}
+.tl-node {
+    position: relative;
+    padding: 0 0 56px 50px;
+    border-left: 3px solid #2c2c2c;
+}
+.tl-node:last-child { border-left-color: transparent; padding-bottom: 0; }
+.tl-node .tl-dot {
+    position: absolute;
+    left: -18px;
+    top: 0;
+    width: 33px;
+    height: 33px;
+    border-radius: 50%;
+    background: #2c2c2c;
+    color: #fdd835;
+    font-weight: 900;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.tl-node.tl-result .tl-dot { background: #fdd835; color: #111; }
+.tl-node .tl-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8a8368;
+    margin-bottom: 8px;
+}
+.tl-node .tl-body {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #cfcfcf;
+    max-width: 560px;
+}
+.tl-node .tl-body strong { color: #fff; }
+.tl-facts { display: flex; flex-direction: column; gap: 4px; margin-top: 14px; }
+.tl-facts div { font-size: 26px; font-weight: 900; line-height: 1.3; }
+.tl-facts span { color: #fdd835; }
+
+@media (max-width: 600px) {
+    .timeline-duotts h2 { font-size: 24px; }
+    .tl-node .tl-body { font-size: 16px; }
+    .tl-facts div { font-size: 20px; }
+}
 </style>
 </head>
 
@@ -145,7 +233,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </nav>
 
 
-<header class="hero">
+<header class="hero hero-split">
+
+<div class="hero-split-text">
 
 <img src="logo.svg" class="logo" alt="A.V.S. Rent & Service serwis rowerowy Kraków">
 
@@ -170,23 +260,46 @@ w naszym serwisie w Krakowie.
 
 </div>
 
+</div>
+
+<div class="hero-split-photo">
+<picture>
+    <source srcset="images/duotts-wyswietlacz-1.webp" type="image/webp">
+    <img src="images/duotts-wyswietlacz-1.jpg" alt="Wyświetlacz Duotts C29 na kierownicy roweru elektrycznego">
+</picture>
+</div>
+
 </header>
 
 
-<section class="about no-box" id="onas-duotts">
+<section class="timeline-duotts" id="onas-duotts">
+<div class="tl-wrap">
 
-<h2>
-Oryginalne części DUOTTS w Krakowie
-</h2>
+<h2>DUOTTS nie posiada w Polsce oficjalnego punktu serwisowego producenta.</h2>
 
-<p>
-W naszym serwisie A.V.S. Rent & Service przy ul. Na Szaniec 6 w Krakowie
-znajdziesz części zamienne do rowerów elektrycznych marki DUOTTS.
-Pomagamy dobrać właściwy komponent, montujemy zakupione części
-oraz doradzamy w razie awarii. Aktualną dostępność i ceny
-najszybciej sprawdzisz telefonicznie lub przez WhatsApp.
-</p>
+<div class="tl-node">
+    <div class="tl-dot">1</div>
+    <div class="tl-label">Problem</div>
+    <div class="tl-body">Właściciele rowerów DUOTTS zostają sami z awarią — <strong>bez autoryzowanego serwisu</strong>, bez łatwego dostępu do części, bez pewności, kto zna się na tym konkretnym napędzie.</div>
+</div>
 
+<div class="tl-node">
+    <div class="tl-dot">2</div>
+    <div class="tl-label">Nasze podejście</div>
+    <div class="tl-body">W A.V.S. Rent &amp; Service przy ul. Na Szaniec 6 w Krakowie działamy jako <strong>niezależny serwis specjalizujący się w DUOTTS</strong> — obsługujemy wszystkie popularne modele (C29, C29 Pro, C29Max, S26, F26, F26 Lite, N26, E26, E29, F20), pomagamy dobrać właściwy komponent, montujemy zakupione części oraz doradzamy w razie awarii.</div>
+</div>
+
+<div class="tl-node tl-result">
+    <div class="tl-dot">✓</div>
+    <div class="tl-label">Efekt</div>
+    <div class="tl-facts">
+        <div>Diagnoza w <span>15 minut</span></div>
+        <div>Naprawa <span>tego samego dnia</span></div>
+        <div>Wyłącznie <span>oryginalne części</span></div>
+    </div>
+</div>
+
+</div>
 </section>
 
 
@@ -321,45 +434,6 @@ Dostępne części
 Zdjęcia poglądowe. Dokładną kompatybilność i dostępność
 potwierdzamy telefonicznie lub przez WhatsApp.
 </p>
-
-</section>
-
-
-<section class="about no-box" id="serwis-duotts">
-
-<h2>
-Serwis i naprawa rowerów elektrycznych Duotts
-</h2>
-
-<p>
-DUOTTS nie posiada w Polsce oficjalnego punktu serwisowego producenta - dlatego
-diagnostykę i naprawę roweru elektrycznego DUOTTS warto powierzyć serwisowi,
-który zna te rowery od podszewki. Obsługujemy wszystkie popularne modele
-(C29, C29 Pro, C29Max, S26, F26, F26 Lite, N26, E26, E29, F20).
-</p>
-
-<div class="icon-row">
-    <div class="icon-item">
-        <div class="icon">🔧</div>
-        <h3>Doświadczenie</h3>
-        <p>Wieloletnia praktyka w naprawie rowerów elektrycznych.</p>
-    </div>
-    <div class="icon-item">
-        <div class="icon">📦</div>
-        <h3>Części w magazynie</h3>
-        <p>Najczęściej używane części mamy zawsze dostępne na miejscu.</p>
-    </div>
-    <div class="icon-item">
-        <div class="icon">⚡</div>
-        <h3>Szybka diagnoza</h3>
-        <p>Zwykle kilkanaście minut, naprawa często tego samego dnia.</p>
-    </div>
-    <div class="icon-item">
-        <div class="icon">💰</div>
-        <h3>Uczciwe ceny</h3>
-        <p>Koszt naprawy zawsze potwierdzamy przed przystąpieniem do pracy.</p>
-    </div>
-</div>
 
 </section>
 

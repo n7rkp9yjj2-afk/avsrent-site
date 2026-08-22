@@ -175,7 +175,8 @@ wynajem rowerów Kraków
     text-align: left;
 }
 .ticket-main { flex: 1.4; padding: 40px; min-width: 0; }
-.ticket-main h2 { text-align: left; margin: 0 0 10px; }
+.ticket-main h2 { text-align: left; margin: 0 0 10px; font-size: 32px; line-height: 1.2; }
+.ticket-main p { font-size: 16px; line-height: 1.6; }
 .ticket-main .price { font-size: 22px; font-weight: 900; margin-bottom: 18px; }
 .ticket-stub {
     flex: 1;
@@ -192,6 +193,19 @@ wynajem rowerów Kraków
 @media (max-width: 760px) {
     .ticket { flex-direction: column; }
     .ticket-stub { border-left: none; border-top: 3px dashed #ddd2ae; }
+}
+
+@media (max-width: 600px) {
+    .rental-ticket-wrap { padding: 40px 16px; }
+    .ticket { border-radius: 18px; }
+    .ticket-main { padding: 26px 22px; }
+    .ticket-main h2 { font-size: 25px; margin-bottom: 12px; }
+    .ticket-main p { font-size: 15px; }
+    .ticket-main .price { font-size: 19px; margin-bottom: 14px; }
+    .ticket-main .hero-buttons { gap: 10px; }
+    .ticket-main .hero-buttons .btn { padding: 13px 22px; font-size: 14px; flex: 1 1 auto; text-align: center; }
+    .ticket-stub { padding: 22px; gap: 10px; }
+    .ticket-stub .rental-teaser-note { font-size: 15px; margin: 0; }
 }
 
 /* GALLERY — irregular mosaic on a dark band, echoing the hub's tile language */

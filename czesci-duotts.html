@@ -52,6 +52,63 @@ wyświetlacz rowerowy
 <meta name="twitter:image" content="https://avsrent.pl/images/duotts-wyswietlacz-1.jpg">
 
 <link rel="stylesheet" href="style.css?v=67">
+
+<style>
+#faq-duotts details {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    text-align: left;
+}
+
+#faq-duotts summary {
+    font-weight: 700;
+    font-size: 18px;
+    color: #111;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    padding-right: 36px;
+}
+
+#faq-duotts summary::-webkit-details-marker {
+    display: none;
+}
+
+#faq-duotts summary::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: -2px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #fdd835;
+    color: #111;
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#faq-duotts details[open] summary::after {
+    content: "−";
+}
+
+#faq-duotts details[open] summary {
+    margin-bottom: 12px;
+}
+
+#faq-duotts details p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+    margin: 0;
+}
+</style>
 </head>
 
 

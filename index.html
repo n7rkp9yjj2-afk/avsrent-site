@@ -94,6 +94,8 @@ wynajem rowerów Kraków
     display: block;
     border-radius: 20px;
     overflow: hidden;
+    text-decoration: none;
+    color: inherit;
 }
 .hub-tile picture { position: absolute; inset: 0; display: block; }
 .hub-tile img { width: 100%; height: 100%; object-fit: cover; }
@@ -250,6 +252,10 @@ wynajem rowerów Kraków
     text-align: left;
 }
 #opinie .review-quote p { line-height: 1.55; }
+
+@media (max-width: 480px) {
+    #opinie .review-quote { flex-basis: 84vw; padding-left: 16px; }
+}
 </style>
 
 <script type="application/ld+json">

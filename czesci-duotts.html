@@ -141,14 +141,31 @@ wyświetlacz rowerowy
     color: #111;
     border: 2px solid #111;
 }
-.hero-split-photo { flex: 0.85; min-width: 0; align-self: stretch; display: flex; }
-.hero-split-photo img {
+.hero-models-card {
+    flex: 0.85;
+    min-width: 0;
+    background: #fff;
     border-radius: 20px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.18);
-    width: 100%;
-    height: 100%;
-    max-height: 340px;
-    object-fit: cover;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.14);
+    padding: 30px;
+}
+.hero-models-card .eyebrow {
+    display: block;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #8a8368;
+    margin-bottom: 14px;
+}
+.hero-models-card .model-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-models-card .pill {
+    background: #fdf9ee;
+    border: 2px solid #111;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-weight: 900;
+    font-size: 13px;
 }
 
 @media (max-width: 860px) {
@@ -156,7 +173,7 @@ wyświetlacz rowerowy
     .hero-split-text h1, .hero-split-text p { text-align: center; }
     .hero-split-text .hero-buttons { justify-content: center; }
     .hero-split .logo { margin-left: auto; margin-right: auto; }
-    .hero-split-photo img { max-height: 260px; }
+    .hero-models-card { text-align: left; }
 }
 
 /* TIMELINE — one connected narrative (problem -> approach -> result),
@@ -285,11 +302,20 @@ w naszym serwisie w Krakowie.
 
 </div>
 
-<div class="hero-split-photo">
-<picture>
-    <source srcset="images/duotts-wyswietlacz-1.webp" type="image/webp">
-    <img src="images/duotts-wyswietlacz-1.jpg" alt="Wyświetlacz Duotts C29 na kierownicy roweru elektrycznego">
-</picture>
+<div class="hero-models-card">
+<span class="eyebrow">Obsługujemy modele</span>
+<div class="model-pills">
+    <span class="pill">C29</span>
+    <span class="pill">C29 Pro</span>
+    <span class="pill">C29Max</span>
+    <span class="pill">S26</span>
+    <span class="pill">F26</span>
+    <span class="pill">F26 Lite</span>
+    <span class="pill">N26</span>
+    <span class="pill">E26</span>
+    <span class="pill">E29</span>
+    <span class="pill">F20</span>
+</div>
 </div>
 
 </header>

@@ -51,7 +51,7 @@ wyświetlacz rowerowy
 <meta name="twitter:description" content="Serwis, diagnostyka i oryginalne części zamienne do rowerów elektrycznych DUOTTS w Krakowie.">
 <meta name="twitter:image" content="https://avsrent.pl/images/duotts-wyswietlacz-1.jpg">
 
-<link rel="stylesheet" href="style.css?v=69">
+<link rel="stylesheet" href="style.css?v=70">
 <script defer src="/i18n.js?v=1"></script>
 
 <style>
@@ -129,6 +129,7 @@ wyświetlacz rowerowy
     font-size: 42px;
     line-height: 1.15;
     font-weight: 900;
+    overflow-wrap: break-word;
 }
 .hero-split-text p {
     text-align: left;
@@ -172,9 +173,14 @@ wyświetlacz rowerowy
 @media (max-width: 860px) {
     .hero-split { flex-direction: column; padding: 50px 25px 40px; }
     .hero-split-text h1, .hero-split-text p { text-align: center; }
+    .hero-split-text h1 { font-size: 34px; }
     .hero-split-text .hero-buttons { justify-content: center; }
     .hero-split .logo { margin-left: auto; margin-right: auto; }
     .hero-models-card { text-align: left; }
+}
+
+@media (max-width: 480px) {
+    .hero-split-text h1 { font-size: 26px; }
 }
 
 /* TIMELINE — one connected narrative (problem -> approach -> result),

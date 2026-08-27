@@ -1709,6 +1709,19 @@ footer a {
     }
 }
 
+/* Long single words (Ukrainian/Russian compounds like "електровелосипедів")
+   must wrap rather than push the layout wider than the screen. */
+h1, h2, h3,
+.tile-label, .tile-sub,
+.rental-switch-title, .rental-switch-sub,
+.fs-text {
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 600px) {
+    .ebike-panel h2 { font-size: 24px; }
+}
+
 /* LANGUAGE SWITCHER (PL / UA / RU) — shared across all pages */
 .nav-lang {
     display: flex;

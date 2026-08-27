@@ -32,12 +32,12 @@ src="https://www.facebook.com/tr?id=904262645491166&ev=PageView&noscript=1"
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 
-<title>
+<title data-i18n="idx.m.title">
 A.V.S. Rent & Service | Serwis Rowerowy i Wypożyczalnia Rowerów Kraków
 </title>
 
 
-<meta name="description" content="
+<meta name="description" data-i18n-content="idx.m.desc" content="
 A.V.S. Rent & Service Kraków - profesjonalny serwis rowerowy,
 naprawa rowerów zwykłych i elektrycznych, przeglądy,
 konserwacja oraz wypożyczalnia rowerów.
@@ -71,7 +71,8 @@ wynajem rowerów Kraków
 <meta name="twitter:description" content="Profesjonalny serwis rowerowy w Krakowie - naprawa rowerów zwykłych i elektrycznych, przeglądy, konserwacja oraz wypożyczalnia rowerów.">
 <meta name="twitter:image" content="https://avsrent.pl/images/photo1.jpg">
 
-<link rel="stylesheet" href="style.css?v=68">
+<link rel="stylesheet" href="style.css?v=69">
+<script defer src="/i18n.js?v=1"></script>
 
 <style>
 /* HUB — asymmetric mosaic overview of the four things we offer, replacing
@@ -257,20 +258,6 @@ wynajem rowerów Kraków
     #opinie .review-quote { flex-basis: 84vw; padding-left: 16px; }
 }
 
-/* LANGUAGE SWITCHER */
-.nav-lang { display: flex; gap: 6px; align-items: center; }
-.nav-lang button {
-    background: transparent;
-    border: 2px solid #111;
-    color: #111;
-    font-weight: 900;
-    font-size: 12px;
-    padding: 5px 10px;
-    border-radius: 999px;
-    cursor: pointer;
-}
-.nav-lang button.active { background: #111; color: #fdd835; }
-
 /* LEAVE-A-REVIEW FORM — routes through WhatsApp, no backend/account needed,
    consistent with how the rest of the site already handles contact */
 .review-form-card {
@@ -395,8 +382,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li class="nav-item-dropdown">
             <a href="/#wypozyczalnia" id="rent-button" data-i18n="nav.wypozyczalnia">Wypożyczalnia</a>
             <ul class="nav-dropdown-menu">
-                <li><a href="/wypozyczalnia#cennik">📅 Wynajem długoterminowy</a></li>
-                <li><a href="/wypozyczalnia#wynajem-krotkoterminowy">⏱️ Wynajem krótkoterminowy</a></li>
+                <li><a href="/wypozyczalnia#cennik" data-i18n="nav.long">📅 Wynajem długoterminowy</a></li>
+                <li><a href="/wypozyczalnia#wynajem-krotkoterminowy" data-i18n="nav.short">⏱️ Wynajem krótkoterminowy</a></li>
             </ul>
         </li>
 
@@ -420,7 +407,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <img src="logo.svg" class="logo" alt="A.V.S. Rent & Service serwis rowerowy Kraków">
 
-<a href="https://www.google.com/maps?cid=13201839087138270534" target="_blank" class="rating-badge">
+<a href="https://www.google.com/maps?cid=13201839087138270534" target="_blank" class="rating-badge" data-i18n="rating.badge">
 ⭐⭐⭐⭐⭐ Opinie klientów na Google
 </a>
 
@@ -532,16 +519,16 @@ Umów serwis
 <div class="fs-band">
 <div class="fs-row">
     <div class="fs-item">
-        <div class="fs-tag">Od ręki</div>
-        <div class="fs-text">Wymiana dętki</div>
+        <div class="fs-tag" data-i18n="fs.tag.hand">Od ręki</div>
+        <div class="fs-text" data-i18n="fs.text1">Wymiana dętki</div>
     </div>
     <div class="fs-item">
-        <div class="fs-tag">Od ręki</div>
-        <div class="fs-text">Regulacja hamulców</div>
+        <div class="fs-tag" data-i18n="fs.tag.hand">Od ręki</div>
+        <div class="fs-text" data-i18n="fs.text2">Regulacja hamulców</div>
     </div>
     <div class="fs-item">
-        <div class="fs-tag">Bez czekania</div>
-        <div class="fs-text">Drobne naprawy w jedną wizytę</div>
+        <div class="fs-tag" data-i18n="fs.tag.nowait">Bez czekania</div>
+        <div class="fs-text" data-i18n="fs.text3">Drobne naprawy w jedną wizytę</div>
     </div>
 </div>
 </div>
@@ -552,7 +539,7 @@ Umów serwis
 <section class="services" id="uslugi">
 
 
-<h2>
+<h2 data-i18n="svc.title">
 Nasze usługi
 </h2>
 
@@ -567,7 +554,7 @@ Nasze usługi
 <div class="card">
 
 
-<h3>
+<h3 data-i18n="svc.c1.title">
 Przegląd roweru - kompleksowy serwis
 </h3>
 
@@ -580,19 +567,19 @@ Przegląd roweru - kompleksowy serwis
 
 <ul>
 
-<li>Centrowanie kół rowerowych</li>
-<li>Konserwacja piast</li>
-<li>Czyszczenie i smarowanie wkładu suportu</li>
-<li>Mycie roweru</li>
-<li>Czyszczenie napędu</li>
-<li>Regulacja przerzutek</li>
-<li>Regulacja hamulców</li>
+<li data-i18n="svc.c1.li1">Centrowanie kół rowerowych</li>
+<li data-i18n="svc.c1.li2">Konserwacja piast</li>
+<li data-i18n="svc.c1.li3">Czyszczenie i smarowanie wkładu suportu</li>
+<li data-i18n="svc.c1.li4">Mycie roweru</li>
+<li data-i18n="svc.c1.li5">Czyszczenie napędu</li>
+<li data-i18n="svc.c1.li6">Regulacja przerzutek</li>
+<li data-i18n="svc.c1.li7">Regulacja hamulców</li>
 
 </ul>
 
 
 
-<p>
+<p data-i18n="svc.c1.p">
 
 Kompleksowy przegląd roweru pozwala przygotować
 rower do bezpiecznej jazdy.
@@ -601,7 +588,7 @@ rower do bezpiecznej jazdy.
 
 
 
-<p class="note">
+<p class="note" data-i18n="svc.priceNote">
 * Cena nie zawiera kosztu części zamiennych.
 </p>
 
@@ -617,7 +604,7 @@ rower do bezpiecznej jazdy.
 <div class="card">
 
 
-<h3>
+<h3 data-i18n="svc.c2.title">
 Regulacja i naprawa przerzutek rowerowych
 </h3>
 
@@ -628,7 +615,7 @@ od 30 zł
 
 
 
-<p>
+<p data-i18n="svc.c2.p">
 
 Regulacja przerzutek Shimano,
 ustawienie napędu oraz drobne naprawy.
@@ -637,7 +624,7 @@ ustawienie napędu oraz drobne naprawy.
 
 
 
-<p class="note">
+<p class="note" data-i18n="svc.priceNote">
 * Cena nie zawiera kosztu części zamiennych.
 </p>
 
@@ -652,7 +639,7 @@ ustawienie napędu oraz drobne naprawy.
 <div class="card">
 
 
-<h3>
+<h3 data-i18n="svc.c3.title">
 Regulacja i naprawa hamulców rowerowych
 </h3>
 
@@ -663,7 +650,7 @@ od 30 zł
 
 
 
-<p>
+<p data-i18n="svc.c3.p">
 
 Regulacja hamulców V-Brake,
 tarczowych oraz serwis hamulców rowerowych.
@@ -671,7 +658,7 @@ tarczowych oraz serwis hamulców rowerowych.
 </p>
 
 
-<p class="note">
+<p class="note" data-i18n="svc.priceNote">
 * Cena nie zawiera kosztu części zamiennych.
 </p>
 
@@ -684,7 +671,7 @@ tarczowych oraz serwis hamulców rowerowych.
 <div class="card">
 
 
-<h3>
+<h3 data-i18n="svc.c4.title">
 Odpowietrzanie hamulców hydraulicznych
 </h3>
 
@@ -695,7 +682,7 @@ od 80 zł
 
 
 
-<p>
+<p data-i18n="svc.c4.p">
 
 Odpowietrzanie hamulców hydraulicznych
 w rowerach oraz kontrola układu hamulcowego.
@@ -704,14 +691,14 @@ w rowerach oraz kontrola układu hamulcowego.
 
 
 
-<p class="note">
+<p class="note" data-i18n="svc.priceNote">
 * Cena nie zawiera kosztu części zamiennych.
 </p>
 
 
 </div>
 <div class="card">
-<h3>Centrowanie kół rowerowych</h3>
+<h3 data-i18n="svc.c5.title">Centrowanie kół rowerowych</h3>
 
 
 <div class="price">
@@ -720,7 +707,7 @@ od 50 zł
 
 
 
-<p>
+<p data-i18n="svc.c5.p">
 
 Centrowanie kół rowerowych,
 prostowanie obręczy oraz regulacja koła w rowerze.
@@ -729,7 +716,7 @@ prostowanie obręczy oraz regulacja koła w rowerze.
 
 
 
-<p class="note">
+<p class="note" data-i18n="svc.priceNote">
 * Cena nie zawiera kosztu części zamiennych.
 </p>
 
@@ -745,7 +732,7 @@ prostowanie obręczy oraz regulacja koła w rowerze.
 <div class="card">
 
 
-<h3>
+<h3 data-i18n="svc.c6.title">
 Centrowanie koła z silnikiem
 </h3>
 
@@ -756,7 +743,7 @@ od 80 zł
 
 
 
-<p>
+<p data-i18n="svc.c6.p">
 
 Serwis kół rowerowych w rowerach elektrycznych
 oraz regulacja koła z napędem.
@@ -765,7 +752,7 @@ oraz regulacja koła z napędem.
 
 
 
-<p class="note">
+<p class="note" data-i18n="svc.priceNote">
 * Cena nie zawiera kosztu części zamiennych.
 </p>
 
@@ -781,7 +768,7 @@ oraz regulacja koła z napędem.
 <div class="card">
 
 
-<h3>
+<h3 data-i18n="svc.c7.title">
 Czyszczenie i konserwacja napędu
 </h3>
 
@@ -792,7 +779,7 @@ od 60 zł
 
 
 
-<p>
+<p data-i18n="svc.c7.p">
 
 Czyszczenie łańcucha, kasety oraz elementów napędu.
 Konserwacja łańcucha w rowerze.
@@ -801,7 +788,7 @@ Konserwacja łańcucha w rowerze.
 
 
 
-<p class="note">
+<p class="note" data-i18n="svc.priceNote">
 * Cena nie zawiera kosztu części zamiennych.
 </p>
 
@@ -810,7 +797,7 @@ Konserwacja łańcucha w rowerze.
 <div class="card">
 
 
-<h3>
+<h3 data-i18n="svc.c8.title">
 Zaplatanie koła z silnikiem
 </h3>
 
@@ -821,7 +808,7 @@ Zaplatanie koła z silnikiem
 
 
 
-<p>
+<p data-i18n="svc.c8.p">
 
 Dobór szprych, zaplatanie silnika w obręcz, centrowanie koła.
 
@@ -829,7 +816,7 @@ Dobór szprych, zaplatanie silnika w obręcz, centrowanie koła.
 
 
 
-<p class="note">
+<p class="note" data-i18n="svc.priceNote">
 * Cena nie zawiera kosztu części zamiennych.
 </p>
 
@@ -838,7 +825,7 @@ Dobór szprych, zaplatanie silnika w obręcz, centrowanie koła.
 <div class="card">
 
 
-<h3>
+<h3 data-i18n="svc.c9.title">
 Diagnostyka usterek
 </h3>
 
@@ -849,7 +836,7 @@ od 100 zł
 
 
 
-<p>
+<p data-i18n="svc.c9.p">
 
 Rzetelna diagnostyka usterek w twoim e-bike.
 
@@ -887,14 +874,14 @@ Rzetelna diagnostyka usterek w twoim e-bike.
 </div>
 
 <div class="ebike-panel">
-    <h2>Serwis rowerów elektrycznych Kraków</h2>
-    <p>Specjalizujemy się w serwisie rowerów elektrycznych. Wykonujemy naprawę, diagnostykę, przeglądy oraz konserwację. Obsługujemy rowery różnych producentów:</p>
+    <h2 data-i18n="ebike.title">Serwis rowerów elektrycznych Kraków</h2>
+    <p data-i18n="ebike.p">Specjalizujemy się w serwisie rowerów elektrycznych. Wykonujemy naprawę, diagnostykę, przeglądy oraz konserwację. Obsługujemy rowery różnych producentów:</p>
     <div class="pill-row">
         <span class="pill">Bosch</span>
         <span class="pill">Giant</span>
         <span class="pill">Gazelle</span>
         <span class="pill">Kalkhoff</span>
-        <span class="pill">i inne</span>
+        <span class="pill" data-i18n="ebike.pill.other">i inne</span>
     </div>
 </div>
 
@@ -910,18 +897,18 @@ Rzetelna diagnostyka usterek w twoim e-bike.
 <div class="ticket">
 
 <div class="ticket-main">
-    <h2>Wypożyczalnia rowerów Kraków</h2>
-    <div class="price">od 200 zł / tydzień</div>
-    <p>Oferujemy wynajem rowerów w Krakowie. Rowery dostępne do jazdy rekreacyjnej, codziennego użytkowania oraz wycieczek. Nowość: dwa rowery elektryczne (męski i damski) dostępne również w wynajmie krótkoterminowym.</p>
+    <h2 data-i18n="rt.title">Wypożyczalnia rowerów Kraków</h2>
+    <div class="price" data-i18n="rt.price">od 200 zł / tydzień</div>
+    <p data-i18n="rt.p">Oferujemy wynajem rowerów w Krakowie. Rowery dostępne do jazdy rekreacyjnej, codziennego użytkowania oraz wycieczek. Nowość: dwa rowery elektryczne (męski i damski) dostępne również w wynajmie krótkoterminowym.</p>
     <div class="hero-buttons">
-        <a href="/wypozyczalnia" class="btn dark">Zobacz pełną ofertę i cennik</a>
-        <a href="/#kontakt" class="btn">Zapytaj o dostępność</a>
+        <a href="/wypozyczalnia" class="btn dark" data-i18n="rt.btn1">Zobacz pełną ofertę i cennik</a>
+        <a href="/#kontakt" class="btn" data-i18n="rt.btn2">Zapytaj o dostępność</a>
     </div>
 </div>
 
 <div class="ticket-stub">
-    <p class="rental-teaser-note">🎉 Pierwszy tydzień taniej o 50% przy rezerwacji od 2 tygodni!</p>
-    <p class="rental-teaser-note">🚲 Wynajem krótkoterminowy już od 40 zł/godz.</p>
+    <p class="rental-teaser-note" data-i18n="rt.note1">🎉 Pierwszy tydzień taniej o 50% przy rezerwacji od 2 tygodni!</p>
+    <p class="rental-teaser-note" data-i18n="rt.note2">🚲 Wynajem krótkoterminowy już od 40 zł/godz.</p>
 </div>
 
 </div>
@@ -963,7 +950,7 @@ Umów wizytę
 <section class="gallery gallery-dark" id="galeria">
 
 
-<h2>
+<h2 data-i18n="gal.title">
 Galeria
 </h2>
 
@@ -1021,7 +1008,7 @@ Galeria
 
 <section class="reviews" id="opinie">
 
-<h2>
+<h2 data-i18n="rev.title">
 Opinie naszych klientów
 </h2>
 <div class="reviews-track">
@@ -1033,11 +1020,11 @@ Opinie naszych klientów
 ⭐⭐⭐⭐⭐
 </div>
 
-<p>
+<p data-i18n="rev.q1">
 Super fachowcy + ekspresowa obsługa. Wstępnie było mówione o 4 dniach, a na następny dzień dostałem telefon, że wszystko gotowe. Bardzo polecam!
 </p>
 
-<strong>
+<strong data-i18n="rev.author">
 Klient A.V.S.
 </strong>
 
@@ -1051,12 +1038,12 @@ Klient A.V.S.
 ⭐⭐⭐⭐⭐
 </div>
 
-<p>
+<p data-i18n="rev.q2">
 Oddałem rower na serwis przed sezonem. Jestem mega zadowolony z serwisu oraz profesjonalnego podejścia. A co więcej, chłopaki mają dobre terminy i trzymają się ich.
 Poleconko 🤝
 </p>
 
-<strong>
+<strong data-i18n="rev.author">
 Klient A.V.S.
 </strong>
 
@@ -1070,11 +1057,11 @@ Klient A.V.S.
 ⭐⭐⭐⭐⭐
 </div>
 
-<p>
+<p data-i18n="rev.q3">
 Świetny serwis rowerowy! Obsługa bardzo profesjonalna, naprawa wykonana błyskawicznie i dokładnie. Ceny są naprawdę uczciwe i konkurencyjne. Pomogli mi bardzo szybko. Zdecydowanie polecam.
 </p>
 
-<strong>
+<strong data-i18n="rev.author">
 Klient A.V.S.
 </strong>
 
@@ -1082,8 +1069,8 @@ Klient A.V.S.
 
 
 <div class="review-form-card" id="review-form-card">
-    <h3>Zostaw opinię</h3>
-    <p class="sub">Wyślemy Twoją opinię do nas przez WhatsApp.</p>
+    <h3 data-i18n="rev.formTitle">Zostaw opinię</h3>
+    <p class="sub" data-i18n="rev.formSub">Wyślemy Twoją opinię do nas przez WhatsApp.</p>
     <div class="review-form-stars" id="review-form-stars">
         <button type="button" data-star="1">★</button>
         <button type="button" data-star="2">★</button>
@@ -1091,10 +1078,10 @@ Klient A.V.S.
         <button type="button" data-star="4">★</button>
         <button type="button" data-star="5">★</button>
     </div>
-    <input type="text" id="review-form-name" placeholder="Imię (opcjonalnie)">
-    <textarea id="review-form-text" placeholder="Twoja opinia..."></textarea>
-    <button type="button" class="btn dark" id="review-form-submit">💬 Wyślij przez WhatsApp</button>
-    <p class="review-form-note">Otworzy się WhatsApp z gotową wiadomością - wystarczy ją wysłać.</p>
+    <input type="text" id="review-form-name" placeholder="Imię (opcjonalnie)" data-i18n-ph="form.namePh">
+    <textarea id="review-form-text" placeholder="Twoja opinia..." data-i18n-ph="rev.formTextPh"></textarea>
+    <button type="button" class="btn dark" id="review-form-submit" data-i18n="rev.formSubmit">💬 Wyślij przez WhatsApp</button>
+    <p class="review-form-note" data-i18n="rev.formNote">Otworzy się WhatsApp z gotową wiadomością - wystarczy ją wysłać.</p>
 </div>
 
 
@@ -1104,7 +1091,8 @@ Klient A.V.S.
 <a href="https://www.google.com/maps?cid=13201839087138270534"
 target="_blank"
 class="btn dark"
-id="reviews-button">
+id="reviews-button"
+data-i18n="rev.googleBtn">
 
 ⭐ Zobacz wszystkie opinie Google
 
@@ -1118,10 +1106,10 @@ id="reviews-button">
 <section class="contact" id="kontakt">
 
 
-<h2>
+<h2 data-i18n="contact.title">
 Kontakt
 </h2>
-<p>
+<p data-i18n="contact.hours">
 🕒 Godziny otwarcia:
 <br>
 Piątek - środa: 11:00 - 19:00
@@ -1135,7 +1123,8 @@ Czwartek dzień wolny
 <p>
 📍 <a href="https://www.google.com/maps?q=50.058592,19.975532"
 target="_blank"
-id="map-button">
+id="map-button"
+data-i18n="loc.address">
 Kraków, ul. Na Szaniec 6
 </a>
 </p>
@@ -1150,7 +1139,7 @@ Kraków, ul. Na Szaniec 6
 <p>
 📧 <a href="mailto:a.v.s.serwis@gmail.com">a.v.s.serwis@gmail.com</a>
 </p>
-<a href="https://www.google.com/maps/place/A.V.S+Serwis+rowerowy+%7C+Serwis+rower%C3%B3w+elektrycznych+%7C+Wypo%C5%BCyczalnia+rowerowa/@50.0585918,19.9781069,17z/data=!4m8!3m7!1s0x47165b00137a781f:0xb7365ab412be6d46!8m2!3d50.0585918!4d19.9781069!9m1!1b1!16s%2Fg%2F11m6cky2td?entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D" id="leave-review-button" target="_blank">
+<a href="https://www.google.com/maps/place/A.V.S+Serwis+rowerowy+%7C+Serwis+rower%C3%B3w+elektrycznych+%7C+Wypo%C5%BCyczalnia+rowerowa/@50.0585918,19.9781069,17z/data=!4m8!3m7!1s0x47165b00137a781f:0xb7365ab412be6d46!8m2!3d50.0585918!4d19.9781069!9m1!1b1!16s%2Fg%2F11m6cky2td?entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D" id="leave-review-button" target="_blank" data-i18n="contact.reviewBtn">
 ⭐ Zostaw opinię Google
 </a>
 
@@ -1167,7 +1156,7 @@ Kraków, ul. Na Szaniec 6
 <section class="map">
 
 
-<h2>
+<h2 data-i18n="map.title">
 Znajdź nas
 </h2>
 
@@ -1195,7 +1184,8 @@ A.V.S. Rent & Service
 
 <p>
 📍 <a href="https://www.google.com/maps/search/?api=1&query=Na+Szaniec+6,+Kraków"
-target="_blank">
+target="_blank"
+data-i18n="loc.address">
 Kraków, ul. Na Szaniec 6
 </a>
 </p>
@@ -1207,7 +1197,7 @@ Kraków, ul. Na Szaniec 6
 </p>
 
 <p>
-✉ 
+✉
 <a href="mailto:a.v.s.serwis@gmail.com">
 a.v.s.serwis@gmail.com
 </a>
@@ -1220,7 +1210,7 @@ a.v.s.serwis@gmail.com
 
 <div class="footer-social">
 
-<h3>
+<h3 data-i18n="foot.social">
 Znajdź nas
 </h3>
 
@@ -1249,7 +1239,7 @@ Facebook
 
 © 2026 A.V.S. Rent & Service
 ·
-<a href="/polityka-prywatnosci">Polityka prywatności</a>
+<a href="/polityka-prywatnosci" data-i18n="foot.privacy">Polityka prywatności</a>
 
 </div>
 
@@ -1257,7 +1247,7 @@ Facebook
 </footer>
 
 
-<a class="phone-fixed" href="tel:+48690202665">
+<a class="phone-fixed" href="tel:+48690202665" data-i18n="btn.call">
 📞 Zadzwoń
 </a>
 <a href="https://wa.me/48690202665" class="whatsapp-fixed" target="_blank">
@@ -1337,109 +1327,22 @@ document.addEventListener('DOMContentLoaded', function () {
         submitBtn.addEventListener('click', function () {
             var name = document.getElementById('review-form-name').value.trim();
             var text = document.getElementById('review-form-text').value.trim();
+            var t = window.avsT || function () { return null; };
             if (!text) {
-                alert('Napisz kilka słów opinii.');
+                alert(t('rev.jsEmpty') || 'Napisz kilka słów opinii.');
                 return;
             }
-            var stars = rating > 0 ? '⭐'.repeat(rating) + ' (' + rating + '/5)' : 'brak oceny';
-            var message = 'Nowa opinia o A.V.S. Rent & Service:\n' + stars +
-                (name ? '\nImię: ' + name : '') +
-                '\nOpinia: ' + text;
+            var stars = rating > 0
+                ? '⭐'.repeat(rating) + ' (' + rating + '/5)'
+                : (t('rev.jsNoRating') || 'brak oceny');
+            var message = (t('rev.jsMsgHead') || 'Nowa opinia o A.V.S. Rent & Service:') + '\n' + stars +
+                (name ? '\n' + (t('rev.jsName') || 'Imię') + ': ' + name : '') +
+                '\n' + (t('rev.jsOpinion') || 'Opinia') + ': ' + text;
             window.open('https://wa.me/48690202665?text=' + encodeURIComponent(message), '_blank');
         });
     })();
 
-    // Language switcher (PL/UA/RU) - translates the above-the-fold content
-    // (nav, hero, hub overview, closing CTA); the rest of the site stays PL.
-    (function () {
-        var I18N = {
-            ua: {
-                'nav.start': 'Головна',
-                'nav.uslugi': 'Послуги',
-                'nav.ebike': 'Електровелосипеди',
-                'nav.wypozyczalnia': 'Прокат',
-                'nav.duotts': 'Запчастини DUOTTS',
-                'nav.galeria': 'Галерея',
-                'nav.kontakt': 'Контакти',
-                'hero.h1': 'Професійна веломайстерня<br>в Кракові',
-                'hero.p': 'Ремонт звичайних та електричних велосипедів.<br>Огляди, регулювання та комплексне обслуговування.',
-                'hero.call': '📞 Подзвонити',
-                'hero.whatsapp': '💬 WhatsApp',
-                'hero.book': 'Записатися на сервіс',
-                'hub.title': 'Що вам потрібно?',
-                'hub.lede': 'A.V.S. Rent &amp; Service — професійна веломайстерня в Кракові. Ремонтуємо велосипеди будь-якого типу: міські, гірські, трекінгові та електричні.',
-                'hub.tile1.label': 'Ремонт і сервіс велосипедів',
-                'hub.tile1.sub': 'Огляди, гальма, перемикачі, колеса',
-                'hub.tile2.label': 'Сервіс електровелосипедів',
-                'hub.tile2.sub': 'Bosch, Giant, Gazelle, Kalkhoff та інші',
-                'hub.tile3.label': 'Прокат',
-                'hub.tile3.sub': 'від 200 zł / тиждень',
-                'hub.tile4.label': 'Запчастини DUOTTS',
-                'hub.tile4.sub': 'Оригінальні компоненти',
-                'cta.title': 'Потрібен сервіс?',
-                'cta.sub': 'Запишіться вже сьогодні.',
-                'cta.button': 'Записатися'
-            },
-            ru: {
-                'nav.start': 'Главная',
-                'nav.uslugi': 'Услуги',
-                'nav.ebike': 'Электровелосипеды',
-                'nav.wypozyczalnia': 'Прокат',
-                'nav.duotts': 'Запчасти DUOTTS',
-                'nav.galeria': 'Галерея',
-                'nav.kontakt': 'Контакты',
-                'hero.h1': 'Профессиональная веломастерская<br>в Кракове',
-                'hero.p': 'Ремонт обычных и электрических велосипедов.<br>Осмотры, регулировки и комплексное обслуживание.',
-                'hero.call': '📞 Позвонить',
-                'hero.whatsapp': '💬 WhatsApp',
-                'hero.book': 'Записаться на сервис',
-                'hub.title': 'Что вам нужно?',
-                'hub.lede': 'A.V.S. Rent &amp; Service — профессиональная веломастерская в Кракове. Ремонтируем велосипеды любого типа: городские, горные, трекинговые и электрические.',
-                'hub.tile1.label': 'Ремонт и сервис велосипедов',
-                'hub.tile1.sub': 'Осмотры, тормоза, переключатели, колёса',
-                'hub.tile2.label': 'Сервис электровелосипедов',
-                'hub.tile2.sub': 'Bosch, Giant, Gazelle, Kalkhoff и другие',
-                'hub.tile3.label': 'Прокат',
-                'hub.tile3.sub': 'от 200 zł / неделя',
-                'hub.tile4.label': 'Запчасти DUOTTS',
-                'hub.tile4.sub': 'Оригинальные компоненты',
-                'cta.title': 'Нужен сервис?',
-                'cta.sub': 'Запишитесь уже сегодня.',
-                'cta.button': 'Записаться'
-            }
-        };
-
-        var elements = document.querySelectorAll('[data-i18n]');
-        var plDefaults = {};
-        elements.forEach(function (el) {
-            plDefaults[el.getAttribute('data-i18n')] = el.innerHTML;
-        });
-
-        function applyLang(lang) {
-            elements.forEach(function (el) {
-                var key = el.getAttribute('data-i18n');
-                if (lang === 'pl') {
-                    el.innerHTML = plDefaults[key];
-                } else if (I18N[lang] && I18N[lang][key]) {
-                    el.innerHTML = I18N[lang][key];
-                }
-            });
-            document.querySelectorAll('#nav-lang button').forEach(function (btn) {
-                btn.classList.toggle('active', btn.dataset.lang === lang);
-            });
-            try { localStorage.setItem('avs_lang', lang); } catch (e) {}
-        }
-
-        document.querySelectorAll('#nav-lang button').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                applyLang(btn.dataset.lang);
-            });
-        });
-
-        var saved = null;
-        try { saved = localStorage.getItem('avs_lang'); } catch (e) {}
-        if (saved && saved !== 'pl') applyLang(saved);
-    })();
+    // Language switcher (PL/UA/RU) lives in /i18n.js, shared across all pages.
 });
 </script>
 

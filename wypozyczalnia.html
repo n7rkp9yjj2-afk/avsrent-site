@@ -13,11 +13,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>
+<title data-i18n="rent.m.title">
 Wypożyczalnia rowerów elektrycznych Kraków | -50% na pierwszy tydzień | A.V.S. Rent & Service
 </title>
 
-<meta name="description" content="
+<meta name="description" data-i18n-content="rent.m.desc" content="
 Wypożyczalnia rowerów elektrycznych w Krakowie - A.V.S. Rent & Service.
 Wynajem długoterminowy (pierwszy tydzień -50% przy rezerwacji od 2 tygodni) oraz
 krótkoterminowy (już od 40 zł/godz).
@@ -50,7 +50,8 @@ wypożyczenie roweru elektrycznego Kraków
 <meta name="twitter:image" content="https://avsrent.pl/images/promo-banner.png">
 
 
-<link rel="stylesheet" href="style.css?v=68">
+<link rel="stylesheet" href="style.css?v=69">
+<script defer src="/i18n.js?v=1"></script>
 </head>
 
 
@@ -69,32 +70,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <ul class="nav-menu">
-        <li><a href="/#top">Start</a></li>
-        <li><a href="/#uslugi">Usługi</a></li>
-        <li><a href="/#ebike">E-bike</a></li>
+        <li><a href="/#top" data-i18n="nav.start">Start</a></li>
+        <li><a href="/#uslugi" data-i18n="nav.uslugi">Usługi</a></li>
+        <li><a href="/#ebike" data-i18n="nav.ebike">E-bike</a></li>
         <li class="nav-item-dropdown">
-            <a href="/wypozyczalnia" class="active-page">Wypożyczalnia</a>
+            <a href="/wypozyczalnia" class="active-page" data-i18n="nav.wypozyczalnia">Wypożyczalnia</a>
             <ul class="nav-dropdown-menu">
-                <li><a href="/wypozyczalnia#cennik">📅 Wynajem długoterminowy</a></li>
-                <li><a href="/wypozyczalnia#wynajem-krotkoterminowy">⏱️ Wynajem krótkoterminowy</a></li>
+                <li><a href="/wypozyczalnia#cennik" data-i18n="nav.long">📅 Wynajem długoterminowy</a></li>
+                <li><a href="/wypozyczalnia#wynajem-krotkoterminowy" data-i18n="nav.short">⏱️ Wynajem krótkoterminowy</a></li>
             </ul>
         </li>
-        <li><a href="/czesci-duotts">Części DUOTTS</a></li>
-        <li><a href="/#galeria">Galeria</a></li>
-        <li><a href="/#kontakt">Kontakt</a></li>
+        <li><a href="/czesci-duotts" data-i18n="nav.duotts">Części DUOTTS</a></li>
+        <li><a href="/#galeria" data-i18n="nav.galeria">Galeria</a></li>
+        <li><a href="/#kontakt" data-i18n="nav.kontakt">Kontakt</a></li>
     </ul>
+
+    <div class="nav-lang" id="nav-lang">
+        <button type="button" data-lang="pl" class="active">PL</button>
+        <button type="button" data-lang="ua">UA</button>
+        <button type="button" data-lang="ru">RU</button>
+    </div>
 
 </nav>
 
 
 <section class="services" id="wynajem-krotkoterminowy">
 
-<span class="section-kicker">⏱️ Wynajem krótkoterminowy · Nowość</span>
-<h2>
+<span class="section-kicker" data-i18n="rent.stKicker">⏱️ Wynajem krótkoterminowy · Nowość</span>
+<h2 data-i18n="rent.stTitle">
 Rowery na godziny
 </h2>
 
-<p class="cennik-intro">
+<p class="cennik-intro" data-i18n="rent.stIntro">
 Wynajem od 2 godzin, bez rezerwacji na tydzień. Dwa nowe rowery elektryczne
 (męski i damski) idealne na kilka godzin lub cały dzień zwiedzania Krakowa.
 </p>
@@ -106,13 +113,13 @@ Wynajem od 2 godzin, bez rezerwacji na tydzień. Dwa nowe rowery elektryczne
         <source srcset="images/rower-meski.webp" type="image/webp">
         <img src="images/rower-meski.jpg" alt="Rower elektryczny męski LESS.BIKE do wynajmu krótkoterminowego" class="card-img">
     </picture>
-    <h3>Rower elektryczny męski</h3>
+    <h3 data-i18n="rent.stCard1">Rower elektryczny męski</h3>
     <ul class="tariff-list">
-        <li><span>1 godzina</span><strong>40 zł</strong></li>
+        <li><span data-i18n="rent.tariff1">1 godzina</span><strong>40 zł</strong></li>
         <li><span>11:00 - 18:00</span><strong>189 zł</strong></li>
-        <li><span>24 godziny</span><strong>289 zł</strong></li>
+        <li><span data-i18n="rent.tariff3">24 godziny</span><strong>289 zł</strong></li>
     </ul>
-    <p class="note">Minimalny czas wynajmu: 2 godziny</p>
+    <p class="note" data-i18n="rent.stMin">Minimalny czas wynajmu: 2 godziny</p>
 </div>
 
 <div class="card">
@@ -120,13 +127,13 @@ Wynajem od 2 godzin, bez rezerwacji na tydzień. Dwa nowe rowery elektryczne
         <source srcset="images/rower-damski.webp" type="image/webp">
         <img src="images/rower-damski.jpg" alt="Rower elektryczny damski LESS.BIKE do wynajmu krótkoterminowego" class="card-img">
     </picture>
-    <h3>Rower elektryczny damski</h3>
+    <h3 data-i18n="rent.stCard2">Rower elektryczny damski</h3>
     <ul class="tariff-list">
-        <li><span>1 godzina</span><strong>40 zł</strong></li>
+        <li><span data-i18n="rent.tariff1">1 godzina</span><strong>40 zł</strong></li>
         <li><span>11:00 - 18:00</span><strong>189 zł</strong></li>
-        <li><span>24 godziny</span><strong>289 zł</strong></li>
+        <li><span data-i18n="rent.tariff3">24 godziny</span><strong>289 zł</strong></li>
     </ul>
-    <p class="note">Minimalny czas wynajmu: 2 godziny</p>
+    <p class="note" data-i18n="rent.stMin">Minimalny czas wynajmu: 2 godziny</p>
 </div>
 
 </div>
@@ -141,30 +148,30 @@ Wynajem od 2 godzin, bez rezerwacji na tydzień. Dwa nowe rowery elektryczne
         <source srcset="images/promo-banner.webp" type="image/webp">
         <img src="images/promo-banner.png" alt="Wypożyczalnia rowerów elektrycznych A.V.S. Rent & Service - promocja -50% na pierwszy tydzień wynajmu" class="promo-banner-img">
     </picture>
-    <p class="note center-note">* Przy rezerwacji na minimum 2 tygodnie.</p>
+    <p class="note center-note" data-i18n="rent.promoNote">* Przy rezerwacji na minimum 2 tygodnie.</p>
 </div>
 
-<a href="https://www.google.com/maps?cid=13201839087138270534" target="_blank" class="rating-badge">
+<a href="https://www.google.com/maps?cid=13201839087138270534" target="_blank" class="rating-badge" data-i18n="rating.badge">
 ⭐⭐⭐⭐⭐ Opinie klientów na Google
 </a>
 
-<h1>
+<h1 data-i18n="rent.h1">
 Wypożyczalnia rowerów elektrycznych<br>Kraków
 </h1>
 
-<p>
+<p data-i18n="rent.heroP">
 Dwie opcje wynajmu: <strong>długoterminowy</strong> (od tygodnia) oraz
 <strong>krótkoterminowy</strong> (od 2 godzin) - wybierz, co pasuje do Twoich planów.
 </p>
 
 <div class="hero-buttons">
-    <a href="tel:+48690202665" class="btn" id="rental-call-button">
+    <a href="tel:+48690202665" class="btn" id="rental-call-button" data-i18n="btn.call">
         📞 Zadzwoń
     </a>
     <a href="https://wa.me/48690202665" class="btn" id="rental-whatsapp-button">
         💬 WhatsApp
     </a>
-    <a href="#wybor" class="btn dark">
+    <a href="#wybor" class="btn dark" data-i18n="rent.heroBtn3">
         Wybierz rodzaj wynajmu
     </a>
 </div>
@@ -178,14 +185,14 @@ Dwie opcje wynajmu: <strong>długoterminowy</strong> (od tygodnia) oraz
 
     <a href="#cennik" class="rental-switch-card">
         <span class="rental-switch-icon">📅</span>
-        <span class="rental-switch-title">Wynajem długoterminowy</span>
-        <span class="rental-switch-sub">od tygodnia · -50% przy rezerwacji od 2 tyg.</span>
+        <span class="rental-switch-title" data-i18n="rent.sw1Title">Wynajem długoterminowy</span>
+        <span class="rental-switch-sub" data-i18n="rent.sw1Sub">od tygodnia · -50% przy rezerwacji od 2 tyg.</span>
     </a>
 
     <a href="#wynajem-krotkoterminowy" class="rental-switch-card">
         <span class="rental-switch-icon">⏱️</span>
-        <span class="rental-switch-title">Wynajem krótkoterminowy</span>
-        <span class="rental-switch-sub">od 2 godzin · już od 40 zł</span>
+        <span class="rental-switch-title" data-i18n="rent.sw2Title">Wynajem krótkoterminowy</span>
+        <span class="rental-switch-sub" data-i18n="rent.sw2Sub">od 2 godzin · już od 40 zł</span>
     </a>
 
 </div>
@@ -194,7 +201,7 @@ Dwie opcje wynajmu: <strong>długoterminowy</strong> (od tygodnia) oraz
 
 
 <section class="promo-strip">
-    <p>
+    <p data-i18n="rent.promoStrip">
         🎉 Wynajem długoterminowy: zarezerwuj rower na minimum 2 tygodnie, a pierwszy
         tydzień wynajmu kosztuje <strong>o 50% mniej</strong>! Promocja dotyczy wynajmu
         długoterminowego i obowiązuje przy rezerwacji telefonicznej lub przez WhatsApp.
@@ -204,11 +211,11 @@ Dwie opcje wynajmu: <strong>długoterminowy</strong> (od tygodnia) oraz
 
 <section class="callback" id="oddzwonimy">
 
-<h2>
+<h2 data-i18n="rent.cbTitle">
 Zostaw numer - oddzwonimy
 </h2>
 
-<p>
+<p data-i18n="rent.cbP">
 Nie masz czasu dzwonić? Zostaw swój numer telefonu,
 a my skontaktujemy się z Tobą i pomożemy wybrać rower.
 </p>
@@ -220,17 +227,17 @@ a my skontaktujemy się z Tobą i pomożemy wybrać rower.
     <input type="hidden" name="from_name" value="Formularz avsrent.pl">
     <input type="text" name="botcheck" style="display:none">
 
-    <input type="text" id="callback-name" name="name" placeholder="Imię (opcjonalnie)">
+    <input type="text" id="callback-name" name="name" placeholder="Imię (opcjonalnie)" data-i18n-ph="form.namePh">
 
-    <input type="tel" id="callback-phone" name="phone" placeholder="Twój numer telefonu" required>
+    <input type="tel" id="callback-phone" name="phone" placeholder="Twój numer telefonu" data-i18n-ph="rent.cbPhonePh" required>
 
     <label class="consent-label">
         <input type="checkbox" id="callback-consent" name="consent" required>
-        Zgadzam się na przetwarzanie moich danych osobowych w celu kontaktu zwrotnego,
-        zgodnie z <a href="/polityka-prywatnosci" target="_blank">polityką prywatności</a>.
+        <span data-i18n="rent.cbConsent">Zgadzam się na przetwarzanie moich danych osobowych w celu kontaktu zwrotnego,
+        zgodnie z <a href="/polityka-prywatnosci" target="_blank">polityką prywatności</a>.</span>
     </label>
 
-    <button type="submit" class="btn dark" id="callback-submit-btn">
+    <button type="submit" class="btn dark" id="callback-submit-btn" data-i18n="rent.cbSubmit">
         Poproś o oddzwonienie
     </button>
 
@@ -243,22 +250,22 @@ a my skontaktujemy się z Tobą i pomożemy wybrać rower.
 
 <section class="about no-box" id="onas-wynajem">
 
-<h2>
+<h2 data-i18n="rent.hiwTitle">
 Jak działa wypożyczenie?
 </h2>
 
 <div class="step-row">
     <div class="step-item">
         <div class="step-num">1</div>
-        <p>Wybierz model roweru i termin wynajmu.</p>
+        <p data-i18n="rent.hiw1">Wybierz model roweru i termin wynajmu.</p>
     </div>
     <div class="step-item">
         <div class="step-num">2</div>
-        <p>Skontaktuj się z nami telefonicznie lub przez WhatsApp.</p>
+        <p data-i18n="rent.hiw2">Skontaktuj się z nami telefonicznie lub przez WhatsApp.</p>
     </div>
     <div class="step-item">
         <div class="step-num">3</div>
-        <p>Odbierz sprawny, czysty rower przy ul. Na Szaniec 6 w Krakowie.</p>
+        <p data-i18n="rent.hiw3">Odbierz sprawny, czysty rower przy ul. Na Szaniec 6 w Krakowie.</p>
     </div>
 </div>
 
@@ -267,12 +274,12 @@ Jak działa wypożyczenie?
 
 <section class="services" id="cennik">
 
-<span class="section-kicker">📅 Wynajem długoterminowy</span>
-<h2>
+<span class="section-kicker" data-i18n="rent.cenKicker">📅 Wynajem długoterminowy</span>
+<h2 data-i18n="rent.cenTitle">
 Nasze rowery i cennik
 </h2>
 
-<p class="cennik-intro">
+<p class="cennik-intro" data-i18n="rent.cenIntro">
 Wynajem od tygodnia. Wypożyczamy jeden sprawdzony model roweru elektrycznego,
 dostępny w różnych konfiguracjach baterii - dobierz zasięg odpowiedni dla siebie.
 </p>
@@ -280,63 +287,63 @@ dostępny w różnych konfiguracjach baterii - dobierz zasięg odpowiedni dla si
 <div class="service-grid battery-grid">
 
 <div class="card">
-    <h3>1 bateria</h3>
+    <h3 data-i18n="rent.bat1">1 bateria</h3>
     <div class="price">
         200 zł
-        <span class="price-sub">za tydzień wynajmu</span>
+        <span class="price-sub" data-i18n="rent.perWeek">za tydzień wynajmu</span>
     </div>
-    <p class="note">
+    <p class="note" data-i18n="rent.fw1">
         Pierwszy tydzień: <strong>100 zł</strong> (zamiast 200 zł)*
     </p>
 </div>
 
 <div class="card">
-    <h3>2 baterie 15+15 Ah</h3>
+    <h3 data-i18n="rent.bat2">2 baterie 15+15 Ah</h3>
     <div class="price">
         220 zł
-        <span class="price-sub">za tydzień wynajmu</span>
+        <span class="price-sub" data-i18n="rent.perWeek">za tydzień wynajmu</span>
     </div>
-    <p class="note">
+    <p class="note" data-i18n="rent.fw2">
         Pierwszy tydzień: <strong>110 zł</strong> (zamiast 220 zł)*
     </p>
 </div>
 
 <div class="card">
-    <h3>2 baterie 15+25 Ah</h3>
+    <h3 data-i18n="rent.bat3">2 baterie 15+25 Ah</h3>
     <div class="price">
         250 zł
-        <span class="price-sub">za tydzień wynajmu</span>
+        <span class="price-sub" data-i18n="rent.perWeek">za tydzień wynajmu</span>
     </div>
-    <p class="note">
+    <p class="note" data-i18n="rent.fw3">
         Pierwszy tydzień: <strong>125 zł</strong> (zamiast 250 zł)*
     </p>
 </div>
 
 <div class="card">
-    <h3>2 baterie 20+25 Ah</h3>
+    <h3 data-i18n="rent.bat4">2 baterie 20+25 Ah</h3>
     <div class="price">
         270 zł
-        <span class="price-sub">za tydzień wynajmu</span>
+        <span class="price-sub" data-i18n="rent.perWeek">za tydzień wynajmu</span>
     </div>
-    <p class="note">
+    <p class="note" data-i18n="rent.fw4">
         Pierwszy tydzień: <strong>135 zł</strong> (zamiast 270 zł)*
     </p>
 </div>
 
 <div class="card">
-    <h3>2 baterie 20+35 Ah</h3>
+    <h3 data-i18n="rent.bat5">2 baterie 20+35 Ah</h3>
     <div class="price">
         300 zł
-        <span class="price-sub">za tydzień wynajmu</span>
+        <span class="price-sub" data-i18n="rent.perWeek">za tydzień wynajmu</span>
     </div>
-    <p class="note">
+    <p class="note" data-i18n="rent.fw5">
         Pierwszy tydzień: <strong>150 zł</strong> (zamiast 300 zł)*
     </p>
 </div>
 
 </div>
 
-<p class="note center-note">
+<p class="note center-note" data-i18n="rent.cenNote">
 * Promocja -50% na pierwszy tydzień dotyczy rezerwacji na minimum 2 tygodnie.
 Ceny orientacyjne - dokładną dostępność i warunki wynajmu potwierdzamy telefonicznie lub przez WhatsApp.
 </p>
@@ -346,7 +353,7 @@ Ceny orientacyjne - dokładną dostępność i warunki wynajmu potwierdzamy tele
 
 <section class="gallery" id="galeria-rowery">
 
-<h2>
+<h2 data-i18n="rent.galTitle">
 Nasze rowery
 </h2>
 
@@ -370,7 +377,7 @@ Nasze rowery
 
 <section class="reviews">
 
-<h2>
+<h2 data-i18n="rev.title">
 Opinie naszych klientów
 </h2>
 
@@ -378,36 +385,36 @@ Opinie naszych klientów
 
 <div class="review-card">
     <div class="stars">⭐⭐⭐⭐⭐</div>
-    <p>
+    <p data-i18n="rev.q1">
         Super fachowcy + ekspresowa obsługa. Wstępnie było mówione o 4 dniach,
         a na następny dzień dostałem telefon, że wszystko gotowe. Bardzo polecam!
     </p>
-    <strong>Klient A.V.S.</strong>
+    <strong data-i18n="rev.author">Klient A.V.S.</strong>
 </div>
 
 <div class="review-card">
     <div class="stars">⭐⭐⭐⭐⭐</div>
-    <p>
+    <p data-i18n="rev.q2">
         Oddałem rower na serwis przed sezonem. Jestem mega zadowolony z serwisu
         oraz profesjonalnego podejścia. A co więcej, chłopaki mają dobre terminy
         i trzymają się ich. Poleconko 🤝
     </p>
-    <strong>Klient A.V.S.</strong>
+    <strong data-i18n="rev.author">Klient A.V.S.</strong>
 </div>
 
 <div class="review-card">
     <div class="stars">⭐⭐⭐⭐⭐</div>
-    <p>
+    <p data-i18n="rev.q3">
         Świetny serwis rowerowy! Obsługa bardzo profesjonalna, naprawa wykonana
         błyskawicznie i dokładnie. Ceny są naprawdę uczciwe i konkurencyjne.
         Zdecydowanie polecam.
     </p>
-    <strong>Klient A.V.S.</strong>
+    <strong data-i18n="rev.author">Klient A.V.S.</strong>
 </div>
 
 </div>
 
-<a href="https://www.google.com/maps?cid=13201839087138270534" target="_blank" class="btn dark">
+<a href="https://www.google.com/maps?cid=13201839087138270534" target="_blank" class="btn dark" data-i18n="rev.googleBtn">
 ⭐ Zobacz wszystkie opinie Google
 </a>
 
@@ -416,18 +423,18 @@ Opinie naszych klientów
 
 <section class="booking section-tint">
 
-<h2>
+<h2 data-i18n="rent.bookTitle">
 Zarezerwuj rower już dziś
 </h2>
 
-<p>
+<p data-i18n="rent.bookP">
 Wynajem długoterminowy: <strong>-50% na pierwszy tydzień</strong> przy rezerwacji od 2 tygodni!
 Wynajem krótkoterminowy: <strong>już od 40 zł/godz.</strong>
 Zadzwoń lub napisz, a pomożemy wybrać odpowiednią opcję.
 </p>
 
 <div class="hero-buttons">
-    <a href="tel:+48690202665" class="btn dark">
+    <a href="tel:+48690202665" class="btn dark" data-i18n="btn.call">
         📞 Zadzwoń
     </a>
     <a href="https://wa.me/48690202665" class="btn dark">
@@ -441,7 +448,7 @@ Zadzwoń lub napisz, a pomożemy wybrać odpowiednią opcję.
 <section class="about no-box">
 
 <div class="callout-strip">
-<p>
+<p data-i18n="rent.callout">
 🔧 Potrzebujesz też serwisu roweru? Zajmujemy się naprawą, przeglądami
 i konserwacją rowerów - zarówno zwykłych, jak i elektrycznych.
 <a href="/#uslugi" class="inline-link">Zobacz nasze usługi serwisowe →</a>
@@ -453,11 +460,11 @@ i konserwacją rowerów - zarówno zwykłych, jak i elektrycznych.
 
 <section class="contact" id="kontakt">
 
-<h2>
+<h2 data-i18n="contact.title">
 Kontakt
 </h2>
 
-<p>
+<p data-i18n="contact.hours">
 🕒 Godziny otwarcia:
 <br>
 Piątek - środa: 11:00 - 19:00
@@ -466,7 +473,7 @@ Czwartek dzień wolny
 </p>
 
 <p>
-📍 <a href="https://www.google.com/maps?q=50.058592,19.975532" target="_blank">
+📍 <a href="https://www.google.com/maps?q=50.058592,19.975532" target="_blank" data-i18n="loc.address">
     Kraków, ul. Na Szaniec 6
 </a>
 </p>
@@ -489,7 +496,7 @@ Czwartek dzień wolny
 <div class="footer-contact">
     <h3>A.V.S. Rent & Service</h3>
     <p>
-        📍 <a href="https://www.google.com/maps/search/?api=1&query=Na+Szaniec+6,+Kraków" target="_blank">
+        📍 <a href="https://www.google.com/maps/search/?api=1&query=Na+Szaniec+6,+Kraków" target="_blank" data-i18n="loc.address">
             Kraków, ul. Na Szaniec 6
         </a>
     </p>
@@ -502,7 +509,7 @@ Czwartek dzień wolny
 </div>
 
 <div class="footer-social">
-    <h3>Znajdź nas</h3>
+    <h3 data-i18n="foot.social">Znajdź nas</h3>
     <a href="https://www.instagram.com/a.v.s.rent">Instagram</a>
     <a href="https://www.facebook.com/profile.php?id=61592269135060" target="_blank">Facebook</a>
     <a href="https://wa.me/48690202665" target="_blank">💬 WhatsApp</a>
@@ -513,13 +520,13 @@ Czwartek dzień wolny
 <div class="footer-bottom">
     © 2026 A.V.S. Rent & Service
     ·
-    <a href="/polityka-prywatnosci">Polityka prywatności</a>
+    <a href="/polityka-prywatnosci" data-i18n="foot.privacy">Polityka prywatności</a>
 </div>
 
 </footer>
 
 
-<a class="phone-fixed" href="tel:+48690202665">📞 Zadzwoń</a>
+<a class="phone-fixed" href="tel:+48690202665" data-i18n="btn.call">📞 Zadzwoń</a>
 
 <div class="lightbox-overlay" id="lightbox">
     <span class="lightbox-close" id="lightbox-close">&times;</span>
@@ -582,13 +589,17 @@ document.addEventListener('DOMContentLoaded', function () {
         callbackForm.addEventListener('submit', function (e) {
             e.preventDefault();
 
+            var t = window.avsT || function () { return null; };
+            var PL_SUBMIT = 'Poproś o oddzwonienie';
+            var PL_ERR = 'Coś poszło nie tak. Spróbuj ponownie lub zadzwoń: +48 690 202 665.';
+
             const phone = document.getElementById('callback-phone').value.trim();
             if (!phone) {
                 return;
             }
 
             callbackBtn.disabled = true;
-            callbackBtn.textContent = 'Wysyłanie...';
+            callbackBtn.textContent = t('rent.jsSending') || 'Wysyłanie...';
             callbackStatus.textContent = '';
             callbackStatus.className = 'callback-note';
 
@@ -605,20 +616,20 @@ document.addEventListener('DOMContentLoaded', function () {
                     window.dataLayer.push({ event: 'callback_form_submit' });
                     callbackForm.reset();
                     callbackForm.style.display = 'none';
-                    callbackStatus.textContent = 'Dziękujemy! Oddzwonimy najszybciej jak to możliwe.';
+                    callbackStatus.textContent = t('rent.jsOk') || 'Dziękujemy! Oddzwonimy najszybciej jak to możliwe.';
                     callbackStatus.className = 'callback-note callback-success';
                 } else {
-                    callbackStatus.textContent = 'Coś poszło nie tak. Spróbuj ponownie lub zadzwoń: +48 690 202 665.';
+                    callbackStatus.textContent = t('rent.jsErr') || PL_ERR;
                     callbackStatus.className = 'callback-note callback-error';
                     callbackBtn.disabled = false;
-                    callbackBtn.textContent = 'Poproś o oddzwonienie';
+                    callbackBtn.textContent = t('rent.cbSubmit') || PL_SUBMIT;
                 }
             })
             .catch(function () {
-                callbackStatus.textContent = 'Coś poszło nie tak. Spróbuj ponownie lub zadzwoń: +48 690 202 665.';
+                callbackStatus.textContent = t('rent.jsErr') || PL_ERR;
                 callbackStatus.className = 'callback-note callback-error';
                 callbackBtn.disabled = false;
-                callbackBtn.textContent = 'Poproś o oddzwonienie';
+                callbackBtn.textContent = t('rent.cbSubmit') || PL_SUBMIT;
             });
         });
     }

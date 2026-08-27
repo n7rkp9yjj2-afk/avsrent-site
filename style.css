@@ -1708,3 +1708,28 @@ footer a {
         grid-template-columns: 1fr;
     }
 }
+
+/* LANGUAGE SWITCHER (PL / UA / RU) — shared across all pages */
+.nav-lang {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+.nav-lang button {
+    background: transparent;
+    border: 2px solid #111;
+    color: #111;
+    font-weight: 900;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1;
+}
+.nav-lang button.active {
+    background: #111;
+    color: #fdd835;
+}
+@media (max-width: 768px) {
+    .nav-lang { order: 3; }
+}

@@ -13,7 +13,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>
+<title data-i18n="priv.m.title">
 Polityka prywatności | A.V.S. Rent & Service
 </title>
 
@@ -24,7 +24,8 @@ Polityka prywatności | A.V.S. Rent & Service
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo.svg">
 
-<link rel="stylesheet" href="style.css?v=68">
+<link rel="stylesheet" href="style.css?v=69">
+<script defer src="/i18n.js?v=1"></script>
 </head>
 
 
@@ -43,82 +44,88 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <ul class="nav-menu">
-        <li><a href="/#top">Start</a></li>
-        <li><a href="/#uslugi">Usługi</a></li>
-        <li><a href="/#ebike">E-bike</a></li>
+        <li><a href="/#top" data-i18n="nav.start">Start</a></li>
+        <li><a href="/#uslugi" data-i18n="nav.uslugi">Usługi</a></li>
+        <li><a href="/#ebike" data-i18n="nav.ebike">E-bike</a></li>
         <li class="nav-item-dropdown">
-            <a href="/wypozyczalnia">Wypożyczalnia</a>
+            <a href="/wypozyczalnia" data-i18n="nav.wypozyczalnia">Wypożyczalnia</a>
             <ul class="nav-dropdown-menu">
-                <li><a href="/wypozyczalnia#cennik">📅 Wynajem długoterminowy</a></li>
-                <li><a href="/wypozyczalnia#wynajem-krotkoterminowy">⏱️ Wynajem krótkoterminowy</a></li>
+                <li><a href="/wypozyczalnia#cennik" data-i18n="nav.long">📅 Wynajem długoterminowy</a></li>
+                <li><a href="/wypozyczalnia#wynajem-krotkoterminowy" data-i18n="nav.short">⏱️ Wynajem krótkoterminowy</a></li>
             </ul>
         </li>
-        <li><a href="/czesci-duotts">Części DUOTTS</a></li>
-        <li><a href="/#galeria">Galeria</a></li>
-        <li><a href="/#kontakt">Kontakt</a></li>
+        <li><a href="/czesci-duotts" data-i18n="nav.duotts">Części DUOTTS</a></li>
+        <li><a href="/#galeria" data-i18n="nav.galeria">Galeria</a></li>
+        <li><a href="/#kontakt" data-i18n="nav.kontakt">Kontakt</a></li>
     </ul>
+
+    <div class="nav-lang" id="nav-lang">
+        <button type="button" data-lang="pl" class="active">PL</button>
+        <button type="button" data-lang="ua">UA</button>
+        <button type="button" data-lang="ru">RU</button>
+    </div>
 
 </nav>
 
 
 <section class="legal" id="polityka">
 
-<h1>
+<h1 data-i18n="priv.h1">
 Polityka prywatności
 </h1>
 
-<p>
+<p data-i18n="priv.intro">
 Niniejsza polityka prywatności określa zasady przetwarzania danych osobowych
 Użytkowników serwisu avsrent.pl, prowadzonego przez A.V.S. Rent &amp; Service
 z siedzibą w Krakowie, ul. Na Szaniec 6.
 </p>
 
-<h2>
+<h2 data-i18n="priv.h2a">
 Administrator danych
 </h2>
 
-<p>
+<p data-i18n="priv.pa">
 Administratorem danych osobowych jest A.V.S. Rent &amp; Service, ul. Na Szaniec 6,
 Kraków. Kontakt: <a href="mailto:a.v.s.serwis@gmail.com">a.v.s.serwis@gmail.com</a>,
 tel. <a href="tel:+48690202665">+48 690 202 665</a>.
 </p>
 
-<h2>
+<h2 data-i18n="priv.h2b">
 Jakie dane zbieramy
 </h2>
 
-<p>
+<p data-i18n="priv.pb">
 Poprzez formularz kontaktowy "Zostaw numer - oddzwonimy" zbieramy imię (opcjonalnie)
 oraz numer telefonu. Dane te są wykorzystywane wyłącznie w celu kontaktu
 zwrotnego związanego z zapytaniem o wynajem lub serwis rowerowy.
 </p>
 
-<h2>
+<h2 data-i18n="priv.h2c">
 Cel i podstawa przetwarzania
 </h2>
 
-<p>
+<p data-i18n="priv.pc">
 Dane przetwarzane są w celu udzielenia odpowiedzi na zapytanie oraz przygotowania
 oferty wynajmu lub serwisu roweru, na podstawie art. 6 ust. 1 lit. a i b RODO
 (zgoda oraz działania podejmowane przed zawarciem umowy, na żądanie osoby,
 której dane dotyczą).
 </p>
 
-<h2>
+<h2 data-i18n="priv.h2d">
 Okres przechowywania danych
 </h2>
 
-<p>
+<p data-i18n="priv.pd">
 Dane przechowywane są przez okres niezbędny do obsługi zapytania, nie dłużej
 niż 12 miesięcy od ostatniego kontaktu, chyba że dłuższy okres wynika
 z obowiązujących przepisów prawa.
 </p>
 
-<h2>
+<h2 data-i18n="priv.h2e">
 Prawa Użytkownika
 </h2>
 
-<p>
+<p data-i18n="priv.pe">
 Osobie, której dane dotyczą, przysługuje prawo dostępu do danych, ich sprostowania,
 usunięcia, ograniczenia przetwarzania, przenoszenia danych oraz wniesienia
 sprzeciwu wobec przetwarzania, a także prawo wniesienia skargi do Prezesa
@@ -126,21 +133,21 @@ Urzędu Ochrony Danych Osobowych. Zgodę na przetwarzanie danych można wycofać
 w dowolnym momencie, kontaktując się z administratorem danymi podanymi powyżej.
 </p>
 
-<h2>
+<h2 data-i18n="priv.h2f">
 Odbiorcy danych
 </h2>
 
-<p>
+<p data-i18n="priv.pf">
 Dane przekazywane przez formularz kontaktowy są obsługiwane za pośrednictwem
 usługi Web3Forms, działającej jako podmiot przetwarzający dane w celu
 dostarczenia wiadomości do administratora.
 </p>
 
-<h2>
+<h2 data-i18n="priv.h2g">
 Pliki cookies
 </h2>
 
-<p>
+<p data-i18n="priv.pg">
 Serwis korzysta z Google Tag Manager w celach statystycznych. Szczegółowe
 informacje o plikach cookies wykorzystywanych przez te usługi dostępne są
 w politykach prywatności ich dostawców.
@@ -156,7 +163,7 @@ w politykach prywatności ich dostawców.
 <div class="footer-contact">
     <h3>A.V.S. Rent & Service</h3>
     <p>
-        📍 <a href="https://www.google.com/maps/search/?api=1&query=Na+Szaniec+6,+Kraków" target="_blank">
+        📍 <a href="https://www.google.com/maps/search/?api=1&query=Na+Szaniec+6,+Kraków" target="_blank" data-i18n="loc.address">
             Kraków, ul. Na Szaniec 6
         </a>
     </p>
@@ -169,7 +176,7 @@ w politykach prywatności ich dostawców.
 </div>
 
 <div class="footer-social">
-    <h3>Znajdź nas</h3>
+    <h3 data-i18n="foot.social">Znajdź nas</h3>
     <a href="https://www.instagram.com/a.v.s.rent">Instagram</a>
     <a href="https://www.facebook.com/profile.php?id=61592269135060" target="_blank">Facebook</a>
     <a href="https://wa.me/48690202665" target="_blank">💬 WhatsApp</a>
@@ -184,7 +191,7 @@ w politykach prywatności ich dostawców.
 </footer>
 
 
-<a class="phone-fixed" href="tel:+48690202665">📞 Zadzwoń</a>
+<a class="phone-fixed" href="tel:+48690202665" data-i18n="btn.call">📞 Zadzwoń</a>
 <a href="https://wa.me/48690202665" class="whatsapp-fixed" target="_blank">💬 WhatsApp</a>
 
 </body>

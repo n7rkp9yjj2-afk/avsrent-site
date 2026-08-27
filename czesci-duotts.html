@@ -13,11 +13,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>
+<title data-i18n="duotts.m.title">
 Serwis i części do roweru elektrycznego DUOTTS | A.V.S. Rent & Service Kraków
 </title>
 
-<meta name="description" content="
+<meta name="description" data-i18n-content="duotts.m.desc" content="
 Serwis i oryginalne części zamienne do rowerów elektrycznych DUOTTS - wyświetlacze,
 manetki gazu, sterowniki, oświetlenie, czujniki. Diagnostyka i naprawa
 w A.V.S. Rent & Service w Krakowie.
@@ -51,7 +51,8 @@ wyświetlacz rowerowy
 <meta name="twitter:description" content="Serwis, diagnostyka i oryginalne części zamienne do rowerów elektrycznych DUOTTS w Krakowie.">
 <meta name="twitter:image" content="https://avsrent.pl/images/duotts-wyswietlacz-1.jpg">
 
-<link rel="stylesheet" href="style.css?v=68">
+<link rel="stylesheet" href="style.css?v=69">
+<script defer src="/i18n.js?v=1"></script>
 
 <style>
 #faq-duotts details {
@@ -258,20 +259,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <ul class="nav-menu">
-        <li><a href="/#top">Start</a></li>
-        <li><a href="/#uslugi">Usługi</a></li>
-        <li><a href="/#ebike">E-bike</a></li>
+        <li><a href="/#top" data-i18n="nav.start">Start</a></li>
+        <li><a href="/#uslugi" data-i18n="nav.uslugi">Usługi</a></li>
+        <li><a href="/#ebike" data-i18n="nav.ebike">E-bike</a></li>
         <li class="nav-item-dropdown">
-            <a href="/wypozyczalnia">Wypożyczalnia</a>
+            <a href="/wypozyczalnia" data-i18n="nav.wypozyczalnia">Wypożyczalnia</a>
             <ul class="nav-dropdown-menu">
-                <li><a href="/wypozyczalnia#cennik">📅 Wynajem długoterminowy</a></li>
-                <li><a href="/wypozyczalnia#wynajem-krotkoterminowy">⏱️ Wynajem krótkoterminowy</a></li>
+                <li><a href="/wypozyczalnia#cennik" data-i18n="nav.long">📅 Wynajem długoterminowy</a></li>
+                <li><a href="/wypozyczalnia#wynajem-krotkoterminowy" data-i18n="nav.short">⏱️ Wynajem krótkoterminowy</a></li>
             </ul>
         </li>
-        <li><a href="/czesci-duotts" class="active-page">Części DUOTTS</a></li>
-        <li><a href="/#galeria">Galeria</a></li>
-        <li><a href="/#kontakt">Kontakt</a></li>
+        <li><a href="/czesci-duotts" class="active-page" data-i18n="nav.duotts">Części DUOTTS</a></li>
+        <li><a href="/#galeria" data-i18n="nav.galeria">Galeria</a></li>
+        <li><a href="/#kontakt" data-i18n="nav.kontakt">Kontakt</a></li>
     </ul>
+
+    <div class="nav-lang" id="nav-lang">
+        <button type="button" data-lang="pl" class="active">PL</button>
+        <button type="button" data-lang="ua">UA</button>
+        <button type="button" data-lang="ru">RU</button>
+    </div>
 
 </nav>
 
@@ -282,11 +289,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <img src="logo.svg" class="logo" alt="A.V.S. Rent & Service serwis rowerowy Kraków">
 
-<h1>
+<h1 data-i18n="duotts.h1">
 Serwis i części do roweru elektrycznego<br>DUOTTS
 </h1>
 
-<p>
+<p data-i18n="duotts.heroP">
 Wyświetlacze, manetki gazu, sterowniki, oświetlenie i inne komponenty
 do rowerów elektrycznych DUOTTS. Wszystkie części dostępne do zakupu
 w naszym serwisie w Krakowie.
@@ -294,7 +301,7 @@ w naszym serwisie w Krakowie.
 
 <div class="hero-buttons">
 
-<a href="tel:+48690202665" class="btn dark" id="duotts-call-button">
+<a href="tel:+48690202665" class="btn dark" id="duotts-call-button" data-i18n="btn.call">
 📞 Zadzwoń
 </a>
 <a href="https://wa.me/48690202665" class="btn outline" id="duotts-whatsapp-button">
@@ -306,7 +313,7 @@ w naszym serwisie w Krakowie.
 </div>
 
 <div class="hero-models-card">
-<span class="eyebrow">Obsługujemy modele</span>
+<span class="eyebrow" data-i18n="duotts.models">Obsługujemy modele</span>
 <div class="model-pills">
     <span class="pill">C29</span>
     <span class="pill">C29 Pro</span>
@@ -327,27 +334,27 @@ w naszym serwisie w Krakowie.
 <section class="timeline-duotts" id="onas-duotts">
 <div class="tl-wrap">
 
-<h2>DUOTTS nie posiada w Polsce oficjalnego punktu serwisowego producenta.</h2>
+<h2 data-i18n="duotts.tlTitle">DUOTTS nie posiada w Polsce oficjalnego punktu serwisowego producenta.</h2>
 
 <div class="tl-node">
     <div class="tl-dot">1</div>
-    <div class="tl-label">Problem</div>
-    <div class="tl-body">Właściciele rowerów DUOTTS zostają sami z awarią — <strong>bez autoryzowanego serwisu</strong>, bez łatwego dostępu do części, bez pewności, kto zna się na tym konkretnym napędzie.</div>
+    <div class="tl-label" data-i18n="duotts.tlLabel1">Problem</div>
+    <div class="tl-body" data-i18n="duotts.tlBody1">Właściciele rowerów DUOTTS zostają sami z awarią — <strong>bez autoryzowanego serwisu</strong>, bez łatwego dostępu do części, bez pewności, kto zna się na tym konkretnym napędzie.</div>
 </div>
 
 <div class="tl-node">
     <div class="tl-dot">2</div>
-    <div class="tl-label">Nasze podejście</div>
-    <div class="tl-body">W A.V.S. Rent &amp; Service przy ul. Na Szaniec 6 w Krakowie działamy jako <strong>niezależny serwis specjalizujący się w DUOTTS</strong> — obsługujemy wszystkie popularne modele (C29, C29 Pro, C29Max, S26, F26, F26 Lite, N26, E26, E29, F20), pomagamy dobrać właściwy komponent, montujemy zakupione części oraz doradzamy w razie awarii.</div>
+    <div class="tl-label" data-i18n="duotts.tlLabel2">Nasze podejście</div>
+    <div class="tl-body" data-i18n="duotts.tlBody2">W A.V.S. Rent &amp; Service przy ul. Na Szaniec 6 w Krakowie działamy jako <strong>niezależny serwis specjalizujący się w DUOTTS</strong> — obsługujemy wszystkie popularne modele (C29, C29 Pro, C29Max, S26, F26, F26 Lite, N26, E26, E29, F20), pomagamy dobrać właściwy komponent, montujemy zakupione części oraz doradzamy w razie awarii.</div>
 </div>
 
 <div class="tl-node tl-result">
     <div class="tl-dot">✓</div>
-    <div class="tl-label">Efekt</div>
+    <div class="tl-label" data-i18n="duotts.tlLabel3">Efekt</div>
     <div class="tl-facts">
-        <div>Diagnoza w <span>15 minut</span></div>
-        <div>Naprawa <span>tego samego dnia</span></div>
-        <div>Wyłącznie <span>oryginalne części</span></div>
+        <div data-i18n="duotts.tlFact1">Diagnoza w <span>15 minut</span></div>
+        <div data-i18n="duotts.tlFact2">Naprawa <span>tego samego dnia</span></div>
+        <div data-i18n="duotts.tlFact3">Wyłącznie <span>oryginalne części</span></div>
     </div>
 </div>
 
@@ -357,7 +364,7 @@ w naszym serwisie w Krakowie.
 
 <section class="services" id="czesci">
 
-<h2>
+<h2 data-i18n="duotts.partsTitle">
 Dostępne części
 </h2>
 
@@ -370,10 +377,10 @@ Dostępne części
             <img src="images/duotts-wyswietlacz-1.jpg" alt="Wyświetlacz Duotts C29 do roweru elektrycznego DUOTTS" class="card-img">
         </picture>
     </div>
-    <h3>Wyświetlacz Duotts C29</h3>
+    <h3 data-i18n="duotts.p1.title">Wyświetlacz Duotts C29</h3>
     <div class="price">190 zł</div>
-    <p>Wyświetlacz roweru elektrycznego Duotts C29 (ekran S869).</p>
-    <p class="note">Dostępny do zakupu w naszym serwisie. Kliknij zdjęcie, aby zobaczyć galerię.</p>
+    <p data-i18n="duotts.p1.desc">Wyświetlacz roweru elektrycznego Duotts C29 (ekran S869).</p>
+    <p class="note" data-i18n="duotts.noteBuyGallery">Dostępny do zakupu w naszym serwisie. Kliknij zdjęcie, aby zobaczyć galerię.</p>
 </div>
 
 <div class="card">
@@ -383,10 +390,10 @@ Dostępne części
             <img src="images/duotts-panel-tw869-1.jpg" alt="Wyświetlacz S26 do roweru elektrycznego DUOTTS" class="card-img">
         </picture>
     </div>
-    <h3>Wyświetlacz Duotts S26</h3>
+    <h3 data-i18n="duotts.p2.title">Wyświetlacz Duotts S26</h3>
     <div class="price">230 zł</div>
-    <p>Wyświetlacz roweru elektrycznego Duotts S26 z centralnym mocowaniem na kierownicy.</p>
-    <p class="note">Dostępny do zakupu w naszym serwisie. Kliknij zdjęcie, aby zobaczyć galerię.</p>
+    <p data-i18n="duotts.p2.desc">Wyświetlacz roweru elektrycznego Duotts S26 z centralnym mocowaniem na kierownicy.</p>
+    <p class="note" data-i18n="duotts.noteBuyGallery">Dostępny do zakupu w naszym serwisie. Kliknij zdjęcie, aby zobaczyć galerię.</p>
 </div>
 
 <div class="card">
@@ -396,10 +403,10 @@ Dostępne części
             <img src="images/duotts-manetka-gazu.jpg" alt="Manetka gazu obrotowa do roweru elektrycznego DUOTTS" class="card-img">
         </picture>
     </div>
-    <h3>Manetka gazu obrotowa</h3>
+    <h3 data-i18n="duotts.p3.title">Manetka gazu obrotowa</h3>
     <div class="price">65 zł</div>
-    <p>Obrotowa manetka gazu (przepustnica) do sterowania napędem elektrycznym roweru Duotts.</p>
-    <p class="note">Dostępna do zakupu w naszym serwisie.</p>
+    <p data-i18n="duotts.p3.desc">Obrotowa manetka gazu (przepustnica) do sterowania napędem elektrycznym roweru Duotts.</p>
+    <p class="note" data-i18n="duotts.noteBuy">Dostępna do zakupu w naszym serwisie.</p>
 </div>
 
 <div class="card">
@@ -409,10 +416,10 @@ Dostępne części
             <img src="images/duotts-lampka-przod.jpg" alt="Lampka przednia LED do roweru elektrycznego DUOTTS" class="card-img">
         </picture>
     </div>
-    <h3>Lampka przednia</h3>
+    <h3 data-i18n="duotts.p4.title">Lampka przednia</h3>
     <div class="price">65 zł</div>
-    <p>Przednia lampa LED z odblaskiem, kompatybilna z instalacją elektryczną roweru elektrycznego Duotts.</p>
-    <p class="note">Dostępna do zakupu w naszym serwisie.</p>
+    <p data-i18n="duotts.p4.desc">Przednia lampa LED z odblaskiem, kompatybilna z instalacją elektryczną roweru elektrycznego Duotts.</p>
+    <p class="note" data-i18n="duotts.noteBuy">Dostępna do zakupu w naszym serwisie.</p>
 </div>
 
 <div class="card">
@@ -422,10 +429,10 @@ Dostępne części
             <img src="images/duotts-lampka-tyl.jpg" alt="Lampka tylna LED do roweru elektrycznego DUOTTS" class="card-img">
         </picture>
     </div>
-    <h3>Lampka tylna</h3>
+    <h3 data-i18n="duotts.p5.title">Lampka tylna</h3>
     <div class="price">65 zł</div>
-    <p>Tylna lampa LED z odblaskiem, kompatybilna z instalacją elektryczną roweru elektrycznego Duotts.</p>
-    <p class="note">Dostępna do zakupu w naszym serwisie.</p>
+    <p data-i18n="duotts.p5.desc">Tylna lampa LED z odblaskiem, kompatybilna z instalacją elektryczną roweru elektrycznego Duotts.</p>
+    <p class="note" data-i18n="duotts.noteBuy">Dostępna do zakupu w naszym serwisie.</p>
 </div>
 
 <div class="card">
@@ -435,10 +442,10 @@ Dostępne części
             <img src="images/duotts-przelacznik-1.jpg" alt="Przełącznik klaksonu i świateł do roweru elektrycznego DUOTTS" class="card-img">
         </picture>
     </div>
-    <h3>Przełącznik klaksonu i świateł</h3>
+    <h3 data-i18n="duotts.p6.title">Przełącznik klaksonu i świateł</h3>
     <div class="price">55 zł</div>
-    <p>Przycisk klaksonu oraz świateł montowany na kierownicy roweru elektrycznego Duotts.</p>
-    <p class="note">Dostępny do zakupu w naszym serwisie.</p>
+    <p data-i18n="duotts.p6.desc">Przycisk klaksonu oraz świateł montowany na kierownicy roweru elektrycznego Duotts.</p>
+    <p class="note" data-i18n="duotts.noteBuy">Dostępny do zakupu w naszym serwisie.</p>
 </div>
 
 <div class="card">
@@ -448,10 +455,10 @@ Dostępne części
             <img src="images/duotts-kontroler-1.jpg" alt="Sterownik silnika BLDC do roweru elektrycznego DUOTTS" class="card-img">
         </picture>
     </div>
-    <h3>Sterownik silnika (kontroler BLDC)</h3>
+    <h3 data-i18n="duotts.p7.title">Sterownik silnika (kontroler BLDC)</h3>
     <div class="price">270 zł</div>
-    <p>Sterownik silnika bezszczotkowego (kontroler BLDC) do roweru elektrycznego Duotts, wraz z wiązką przewodów.</p>
-    <p class="note">Dostępny do zakupu w naszym serwisie. Kliknij zdjęcie, aby zobaczyć galerię.</p>
+    <p data-i18n="duotts.p7.desc">Sterownik silnika bezszczotkowego (kontroler BLDC) do roweru elektrycznego Duotts, wraz z wiązką przewodów.</p>
+    <p class="note" data-i18n="duotts.noteBuyGallery">Dostępny do zakupu w naszym serwisie. Kliknij zdjęcie, aby zobaczyć galerię.</p>
 </div>
 
 <div class="card">
@@ -461,10 +468,10 @@ Dostępne części
             <img src="images/duotts-kabel-glowny-1.jpg" alt="Kabel główny (wiązka przewodów) do roweru elektrycznego DUOTTS" class="card-img">
         </picture>
     </div>
-    <h3>Kabel główny</h3>
+    <h3 data-i18n="duotts.p8.title">Kabel główny</h3>
     <div class="price">160 zł</div>
-    <p>Główna wiązka przewodów (kabel główny) do roweru elektrycznego Duotts, łącząca sterownik, wyświetlacz, manetkę i akumulator.</p>
-    <p class="note">Dostępny do zakupu w naszym serwisie. Kliknij zdjęcie, aby zobaczyć galerię.</p>
+    <p data-i18n="duotts.p8.desc">Główna wiązka przewodów (kabel główny) do roweru elektrycznego Duotts, łącząca sterownik, wyświetlacz, manetkę i akumulator.</p>
+    <p class="note" data-i18n="duotts.noteBuyGallery">Dostępny do zakupu w naszym serwisie. Kliknij zdjęcie, aby zobaczyć galerię.</p>
 </div>
 
 <div class="card">
@@ -474,15 +481,15 @@ Dostępne części
             <img src="images/duotts-czujnik-pas-1.jpg" alt="Czujnik pedałowania PAS do roweru elektrycznego DUOTTS" class="card-img">
         </picture>
     </div>
-    <h3>Czujnik pedałowania (PAS)</h3>
+    <h3 data-i18n="duotts.p9.title">Czujnik pedałowania (PAS)</h3>
     <div class="price">65 zł</div>
-    <p>Czujnik wspomagania pedałowania (sensor PAS) do roweru elektrycznego Duotts, montowany przy suporcie.</p>
-    <p class="note">Dostępny do zakupu w naszym serwisie.</p>
+    <p data-i18n="duotts.p9.desc">Czujnik wspomagania pedałowania (sensor PAS) do roweru elektrycznego Duotts, montowany przy suporcie.</p>
+    <p class="note" data-i18n="duotts.noteBuy">Dostępny do zakupu w naszym serwisie.</p>
 </div>
 
 </div>
 
-<p class="note center-note">
+<p class="note center-note" data-i18n="duotts.partsNote">
 Zdjęcia poglądowe. Dokładną kompatybilność i dostępność
 potwierdzamy telefonicznie lub przez WhatsApp.
 </p>
@@ -492,13 +499,13 @@ potwierdzamy telefonicznie lub przez WhatsApp.
 
 <section class="about" id="faq-duotts">
 
-<h2>
+<h2 data-i18n="duotts.faqTitle">
 Najczęstsze pytania o serwis i części Duotts
 </h2>
 
 <details>
-<summary>Czujnik PAS nie działa - co może być przyczyną?</summary>
-<p>
+<summary data-i18n="duotts.faqQ1">Czujnik PAS nie działa - co może być przyczyną?</summary>
+<p data-i18n="duotts.faqA1">
 Najczęściej to poluzowany magnes na wale korby, uszkodzony kabel czujnika
 albo przesunięty czujnik pedałowania. Jeśli wspomaganie nie włącza się mimo
 pedałowania, sprawdzimy czujnik PAS i w razie potrzeby wymienimy go na
@@ -507,16 +514,16 @@ oryginalną część DUOTTS.
 </details>
 
 <details>
-<summary>Wyświetlacz Duotts (S26 lub C29) nie włącza się - co zrobić?</summary>
-<p>
+<summary data-i18n="duotts.faqQ2">Wyświetlacz Duotts (S26 lub C29) nie włącza się - co zrobić?</summary>
+<p data-i18n="duotts.faqA2">
 Zwykle winny jest kabel główny, złącze przy sterowniku albo sam wyświetlacz.
 Diagnozujemy usterkę na miejscu i w razie potrzeby wymieniamy uszkodzony element.
 </p>
 </details>
 
 <details>
-<summary>Jakie są objawy awarii kontrolera BLDC?</summary>
-<p>
+<summary data-i18n="duotts.faqQ3">Jakie są objawy awarii kontrolera BLDC?</summary>
+<p data-i18n="duotts.faqA3">
 Brak wspomagania, przerywana praca silnika, kod błędu na wyświetlaczu lub
 brak reakcji na manetkę gazu - to typowe sygnały uszkodzonego sterownika.
 Sprawdzimy kontroler i przewody, zanim zdecydujemy o wymianie.
@@ -524,8 +531,8 @@ Sprawdzimy kontroler i przewody, zanim zdecydujemy o wymianie.
 </details>
 
 <details>
-<summary>Czy naprawiacie rowery Duotts bez autoryzacji producenta?</summary>
-<p>
+<summary data-i18n="duotts.faqQ4">Czy naprawiacie rowery Duotts bez autoryzacji producenta?</summary>
+<p data-i18n="duotts.faqA4">
 Tak - DUOTTS nie ma w Polsce oficjalnego serwisu, dlatego naprawiamy te rowery
 jako niezależny serwis specjalizujący się w napędach elektrycznych, korzystając
 z oryginalnych części zamiennych.
@@ -533,16 +540,16 @@ z oryginalnych części zamiennych.
 </details>
 
 <details>
-<summary>Czy montujecie zakupione części?</summary>
-<p>
+<summary data-i18n="duotts.faqQ5">Czy montujecie zakupione części?</summary>
+<p data-i18n="duotts.faqA5">
 Tak, każdą zakupioną u nas część możemy od razu zamontować w naszym serwisie
 przy ul. Na Szaniec 6 w Krakowie.
 </p>
 </details>
 
 <details>
-<summary>Gdzie kupić oryginalne części do roweru elektrycznego Duotts?</summary>
-<p>
+<summary data-i18n="duotts.faqQ6">Gdzie kupić oryginalne części do roweru elektrycznego Duotts?</summary>
+<p data-i18n="duotts.faqA6">
 W naszym serwisie A.V.S. Rent & Service w Krakowie - na tej stronie znajdziesz
 aktualną dostępność i ceny, a dokładną kompatybilność potwierdzimy telefonicznie
 lub przez WhatsApp.
@@ -554,17 +561,17 @@ lub przez WhatsApp.
 
 <section class="booking section-tint">
 
-<h2>
+<h2 data-i18n="duotts.bookTitle">
 Potrzebujesz konkretnej części?
 </h2>
 
-<p>
+<p data-i18n="duotts.bookP">
 Zadzwoń lub napisz do nas - sprawdzimy dostępność i pomożemy dobrać
 właściwy komponent do Twojego roweru DUOTTS.
 </p>
 
 <div class="hero-buttons">
-    <a href="tel:+48690202665" class="btn dark">
+    <a href="tel:+48690202665" class="btn dark" data-i18n="btn.call">
         📞 Zadzwoń
     </a>
     <a href="https://wa.me/48690202665" class="btn dark">
@@ -577,11 +584,11 @@ właściwy komponent do Twojego roweru DUOTTS.
 
 <section class="contact" id="kontakt">
 
-<h2>
+<h2 data-i18n="contact.title">
 Kontakt
 </h2>
 
-<p>
+<p data-i18n="contact.hours">
 🕒 Godziny otwarcia:
 <br>
 Piątek - środa: 11:00 - 19:00
@@ -590,7 +597,7 @@ Czwartek dzień wolny
 </p>
 
 <p>
-📍 <a href="https://www.google.com/maps?q=50.058592,19.975532" target="_blank">
+📍 <a href="https://www.google.com/maps?q=50.058592,19.975532" target="_blank" data-i18n="loc.address">
 Kraków, ul. Na Szaniec 6
 </a>
 </p>
@@ -613,7 +620,7 @@ Kraków, ul. Na Szaniec 6
 <div class="footer-contact">
     <h3>A.V.S. Rent & Service</h3>
     <p>
-        📍 <a href="https://www.google.com/maps/search/?api=1&query=Na+Szaniec+6,+Kraków" target="_blank">
+        📍 <a href="https://www.google.com/maps/search/?api=1&query=Na+Szaniec+6,+Kraków" target="_blank" data-i18n="loc.address">
             Kraków, ul. Na Szaniec 6
         </a>
     </p>
@@ -626,7 +633,7 @@ Kraków, ul. Na Szaniec 6
 </div>
 
 <div class="footer-social">
-    <h3>Znajdź nas</h3>
+    <h3 data-i18n="foot.social">Znajdź nas</h3>
     <a href="https://www.instagram.com/a.v.s.rent">Instagram</a>
     <a href="https://www.facebook.com/profile.php?id=61592269135060" target="_blank">Facebook</a>
     <a href="https://wa.me/48690202665" target="_blank">💬 WhatsApp</a>
@@ -637,13 +644,13 @@ Kraków, ul. Na Szaniec 6
 <div class="footer-bottom">
     © 2026 A.V.S. Rent & Service
     ·
-    <a href="/polityka-prywatnosci">Polityka prywatności</a>
+    <a href="/polityka-prywatnosci" data-i18n="foot.privacy">Polityka prywatności</a>
 </div>
 
 </footer>
 
 
-<a class="phone-fixed" href="tel:+48690202665">📞 Zadzwoń</a>
+<a class="phone-fixed" href="tel:+48690202665" data-i18n="btn.call">📞 Zadzwoń</a>
 <a href="https://wa.me/48690202665" class="whatsapp-fixed" target="_blank">💬 WhatsApp</a>
 
 <div class="lightbox-overlay" id="lightbox">
@@ -1025,7 +1032,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     priceEl.textContent = fmtPrice(part.price);
                 } else {
                     card.classList.add('out-of-stock');
-                    priceEl.textContent = 'Zapytaj o dostępność';
+                    priceEl.textContent = (window.avsT && window.avsT('duotts.jsAsk')) || 'Zapytaj o dostępność';
                 }
 
                 var ldScript = document.getElementById('ld-' + part.slug);

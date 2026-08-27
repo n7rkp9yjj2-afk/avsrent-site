@@ -1,5 +1,5 @@
 /* ==========================================================================
-   A.V.S. Rent & Service — site-wide language switcher (PL / UA / RU)
+   A.V.S. Rent & Service — site-wide language switcher (PL / UA / RU / EN)
 
    Static, no build step. Loaded on every page with `defer`.
 
@@ -12,10 +12,10 @@
 
    PL is the source of truth: PL strings live in the HTML, are captured on
    load, and are restored verbatim when the user switches back to PL. The
-   dictionaries below only carry UA and RU. A missing key falls back to PL,
+   dictionaries below carry UA, RU and EN. A missing key falls back to PL,
    so partial coverage never blanks an element.
 
-   window.avsT(key) returns the UA/RU string for the currently selected
+   window.avsT(key) returns the localized string for the currently selected
    language, or null when PL is active / the key is unknown — inline page
    scripts use it for JS-generated strings (alerts, form status) and keep
    their own PL literal as the fallback.
@@ -534,17 +534,273 @@
             'e404.btn2': 'Прокат велосипедов',
             'e404.h2': 'Нужна помощь?',
             'e404.p2': 'Позвоните или напишите нам — с радостью поможем.'
+        },
+
+        en: {
+            /* ---- shared: navigation ---- */
+            'nav.start': 'Home',
+            'nav.uslugi': 'Services',
+            'nav.ebike': 'E-bikes',
+            'nav.wypozyczalnia': 'Bike rental',
+            'nav.long': '📅 Long-term rental',
+            'nav.short': '⏱️ Short-term rental',
+            'nav.duotts': 'DUOTTS parts',
+            'nav.galeria': 'Gallery',
+            'nav.kontakt': 'Contact',
+
+            /* ---- shared: buttons, contact, footer ---- */
+            'btn.call': '📞 Call us',
+            'rating.badge': '⭐⭐⭐⭐⭐ Customer reviews on Google',
+            'contact.title': 'Contact',
+            'contact.hours': `🕒 Opening hours:
+<br>
+Friday – Wednesday: 11:00 – 19:00
+<br>
+Thursday: closed`,
+            'loc.address': 'Kraków, ul. Na Szaniec 6',
+            'contact.reviewBtn': '⭐ Leave a Google review',
+            'map.title': 'Find us',
+            'foot.social': 'Follow us',
+            'foot.privacy': 'Privacy policy',
+            'form.namePh': 'Name (optional)',
+
+            /* ---- index: hero + hub ---- */
+            'idx.m.title': 'A.V.S. Rent & Service | Bike Workshop & Bike Rental in Kraków',
+            'idx.m.desc': 'A.V.S. Rent & Service Kraków — professional bike workshop: repair of regular and electric bikes, inspections, servicing and bike rental.',
+            'hero.h1': 'Professional bike workshop<br>in Kraków',
+            'hero.p': 'Repair of regular and electric bikes.<br>Inspections, adjustments and full servicing.',
+            'hero.call': '📞 Call us',
+            'hero.book': 'Book a service',
+            'hub.title': 'What do you need?',
+            'hub.lede': 'A.V.S. Rent &amp; Service is a professional bike workshop in Kraków. We repair bikes of every type: city, mountain, trekking and electric.',
+            'hub.tile1.label': 'Bike repair and service',
+            'hub.tile1.sub': 'Inspections, brakes, gears, wheels',
+            'hub.tile2.label': 'Electric bike service',
+            'hub.tile2.sub': 'Bosch, Giant, Gazelle, Kalkhoff and more',
+            'hub.tile3.label': 'Bike rental',
+            'hub.tile3.sub': 'from 200 zł / week',
+            'hub.tile4.label': 'DUOTTS parts',
+            'hub.tile4.sub': 'Original components',
+
+            /* ---- index: fast-service band ---- */
+            'fs.tag.hand': 'On the spot',
+            'fs.tag.nowait': 'No waiting',
+            'fs.text1': 'Inner tube replacement',
+            'fs.text2': 'Brake adjustment',
+            'fs.text3': 'Minor repairs in a single visit',
+
+            /* ---- index: services ---- */
+            'svc.title': 'Our services',
+            'svc.priceNote': '* Price does not include the cost of spare parts.',
+            'svc.c1.title': 'Bike inspection — full service',
+            'svc.c1.li1': 'Wheel truing',
+            'svc.c1.li2': 'Hub servicing',
+            'svc.c1.li3': 'Cleaning and greasing the bottom bracket',
+            'svc.c1.li4': 'Bike wash',
+            'svc.c1.li5': 'Drivetrain cleaning',
+            'svc.c1.li6': 'Gear adjustment',
+            'svc.c1.li7': 'Brake adjustment',
+            'svc.c1.p': 'A full inspection gets your bike ready for safe riding.',
+            'svc.c2.title': 'Gear adjustment and repair',
+            'svc.c2.p': 'Shimano derailleur adjustment, drivetrain setup and minor repairs.',
+            'svc.c3.title': 'Brake adjustment and repair',
+            'svc.c3.p': 'V-Brake and disc brake adjustment, plus full brake servicing.',
+            'svc.c4.title': 'Hydraulic brake bleeding',
+            'svc.c4.p': 'Bleeding hydraulic brakes and checking the braking system.',
+            'svc.c5.title': 'Wheel truing',
+            'svc.c5.p': 'Wheel truing, rim straightening and wheel adjustment.',
+            'svc.c6.title': 'Truing a motor wheel',
+            'svc.c6.p': 'Servicing e-bike wheels and adjusting the driven wheel.',
+            'svc.c7.title': 'Drivetrain cleaning and servicing',
+            'svc.c7.p': 'Cleaning the chain, cassette and drivetrain parts. Chain lubrication.',
+            'svc.c8.title': 'Building a motor wheel (lacing)',
+            'svc.c8.p': 'Spoke selection, lacing the motor into the rim, wheel truing.',
+            'svc.c9.title': 'Fault diagnostics',
+            'svc.c9.p': 'Thorough fault diagnostics for your e-bike.',
+
+            /* ---- index: e-bike ---- */
+            'ebike.title': 'Electric bike service in Kraków',
+            'ebike.p': 'We specialise in electric bike service: repair, diagnostics, inspections and maintenance. We work with bikes from various manufacturers:',
+            'ebike.pill.other': 'and more',
+
+            /* ---- index: rental ticket ---- */
+            'rt.title': 'Bike rental in Kraków',
+            'rt.price': 'from 200 zł / week',
+            'rt.p': 'We rent out bikes in Kraków — for leisure rides, everyday use and trips. New: two electric bikes (men’s and women’s) also available for short-term rental.',
+            'rt.btn1': 'See the full offer and prices',
+            'rt.btn2': 'Ask about availability',
+            'rt.note1': '🎉 First week 50% off when you book for 2 weeks or more!',
+            'rt.note2': '🚲 Short-term rental from just 40 zł/hr.',
+
+            /* ---- index: closing CTA ---- */
+            'cta.title': 'Need a service?',
+            'cta.sub': 'Book your visit today.',
+            'cta.button': 'Book a visit',
+
+            /* ---- index: gallery ---- */
+            'gal.title': 'Gallery',
+
+            /* ---- shared: reviews ---- */
+            'rev.title': 'What our customers say',
+            'rev.author': 'A.V.S. customer',
+            'rev.q1': 'Great pros + express service. I was initially told 4 days, but the next day I got a call saying everything was ready. Highly recommend!',
+            'rev.q2': 'I brought my bike in for a pre-season service. I’m really happy with the service and the professional approach. What’s more, the guys give realistic timeframes and stick to them. Recommended 🤝',
+            'rev.q3': 'Excellent bike workshop! Very professional service, the repair was done quickly and thoroughly. Prices are genuinely fair and competitive. Definitely recommend.',
+            'rev.googleBtn': '⭐ See all Google reviews',
+            'rev.formTitle': 'Leave a review',
+            'rev.formSub': 'We’ll send your review to us via WhatsApp.',
+            'rev.formTextPh': 'Your review...',
+            'rev.formSubmit': '💬 Send via WhatsApp',
+            'rev.formNote': 'WhatsApp will open with a ready-made message — just send it.',
+            'rev.jsEmpty': 'Please write a few words of feedback.',
+            'rev.jsMsgHead': 'New review of A.V.S. Rent & Service:',
+            'rev.jsNoRating': 'no rating',
+            'rev.jsName': 'Name',
+            'rev.jsOpinion': 'Review',
+
+            /* ---- wypozyczalnia ---- */
+            'rent.m.title': 'Electric Bike Rental Kraków | -50% on the first week | A.V.S. Rent & Service',
+            'rent.m.desc': 'Electric bike rental in Kraków — A.V.S. Rent & Service. Long-term rental (first week -50% when booking 2 weeks or more) and short-term (from just 40 zł/hr).',
+            'rent.stKicker': '⏱️ Short-term rental · New',
+            'rent.stTitle': 'Bikes by the hour',
+            'rent.stIntro': 'Rental from 2 hours, no weekly booking required. Two new electric bikes (men’s and women’s) — perfect for a few hours or a full day of sightseeing in Kraków.',
+            'rent.stCard1': 'Men’s electric bike',
+            'rent.stCard2': 'Women’s electric bike',
+            'rent.tariff1': '1 hour',
+            'rent.tariff3': '24 hours',
+            'rent.stMin': 'Minimum rental time: 2 hours',
+            'rent.promoNote': '* When booking for a minimum of 2 weeks.',
+            'rent.h1': 'Electric bike rental<br>Kraków',
+            'rent.heroP': 'Two rental options: <strong>long-term</strong> (from a week) and <strong>short-term</strong> (from 2 hours) — choose what fits your plans.',
+            'rent.heroBtn3': 'Choose a rental type',
+            'rent.sw1Title': 'Long-term rental',
+            'rent.sw1Sub': 'from a week · -50% when booking 2+ weeks',
+            'rent.sw2Title': 'Short-term rental',
+            'rent.sw2Sub': 'from 2 hours · from just 40 zł',
+            'rent.promoStrip': '🎉 Long-term rental: book a bike for at least 2 weeks and the first week costs <strong>50% less</strong>! The promotion applies to long-term rental and to bookings made by phone or WhatsApp.',
+            'rent.cbTitle': 'Leave your number — we’ll call you back',
+            'rent.cbP': 'No time to call? Leave your phone number and we’ll get in touch and help you choose a bike.',
+            'rent.cbPhonePh': 'Your phone number',
+            'rent.cbConsent': 'I consent to the processing of my personal data for the purpose of a callback, in accordance with the <a href="/polityka-prywatnosci" target="_blank">privacy policy</a>.',
+            'rent.cbSubmit': 'Request a callback',
+            'rent.jsSending': 'Sending...',
+            'rent.jsOk': 'Thank you! We’ll call you back as soon as possible.',
+            'rent.jsErr': 'Something went wrong. Please try again or call: +48 690 202 665.',
+            'rent.hiwTitle': 'How does the rental work?',
+            'rent.hiw1': 'Choose a bike model and rental period.',
+            'rent.hiw2': 'Get in touch with us by phone or WhatsApp.',
+            'rent.hiw3': 'Pick up a clean, fully working bike at ul. Na Szaniec 6 in Kraków.',
+            'rent.cenKicker': '📅 Long-term rental',
+            'rent.cenTitle': 'Our bikes and prices',
+            'rent.cenIntro': 'Rental from a week. We rent out one proven electric bike model, available in various battery configurations — pick the range that suits you.',
+            'rent.bat1': '1 battery',
+            'rent.bat2': '2 batteries 15+15 Ah',
+            'rent.bat3': '2 batteries 15+25 Ah',
+            'rent.bat4': '2 batteries 20+25 Ah',
+            'rent.bat5': '2 batteries 20+35 Ah',
+            'rent.perWeek': 'per week of rental',
+            'rent.fw1': 'First week: <strong>100 zł</strong> (instead of 200 zł)*',
+            'rent.fw2': 'First week: <strong>110 zł</strong> (instead of 220 zł)*',
+            'rent.fw3': 'First week: <strong>125 zł</strong> (instead of 250 zł)*',
+            'rent.fw4': 'First week: <strong>135 zł</strong> (instead of 270 zł)*',
+            'rent.fw5': 'First week: <strong>150 zł</strong> (instead of 300 zł)*',
+            'rent.cenNote': '* The -50% first-week promotion applies to bookings of at least 2 weeks. Prices are approximate — exact availability and rental terms are confirmed by phone or WhatsApp.',
+            'rent.galTitle': 'Our bikes',
+            'rent.bookTitle': 'Book a bike today',
+            'rent.bookP': 'Long-term rental: <strong>-50% on the first week</strong> when booking 2+ weeks! Short-term rental: <strong>from just 40 zł/hr.</strong> Call or message us and we’ll help you pick the right option.',
+            'rent.callout': '🔧 Need a bike service too? We handle repairs, inspections and maintenance for bikes — both regular and electric. <a href="/#uslugi" class="inline-link">See our service options →</a>',
+
+            /* ---- czesci-duotts ---- */
+            'duotts.m.title': 'DUOTTS Electric Bike Service & Parts | A.V.S. Rent & Service Kraków',
+            'duotts.m.desc': 'Service and original spare parts for DUOTTS electric bikes — displays, throttles, controllers, lighting, sensors. Diagnostics and repair at A.V.S. Rent & Service in Kraków.',
+            'duotts.h1': 'Service and parts for the<br>DUOTTS electric bike',
+            'duotts.heroP': 'Displays, throttles, controllers, lighting and other components for DUOTTS electric bikes. All parts available to buy at our workshop in Kraków.',
+            'duotts.models': 'Models we service',
+            'duotts.tlTitle': 'DUOTTS has no official manufacturer service point in Poland.',
+            'duotts.tlLabel1': 'The problem',
+            'duotts.tlBody1': 'DUOTTS bike owners are left alone with a breakdown — <strong>with no authorised service</strong>, no easy access to parts, and no certainty about who actually knows this particular drive system.',
+            'duotts.tlLabel2': 'Our approach',
+            'duotts.tlBody2': 'At A.V.S. Rent &amp; Service on ul. Na Szaniec 6 in Kraków we operate as an <strong>independent workshop specialising in DUOTTS</strong> — we service all the popular models (C29, C29 Pro, C29Max, S26, F26, F26 Lite, N26, E26, E29, F20), help you pick the right component, fit the parts you buy and advise you in case of a fault.',
+            'duotts.tlLabel3': 'The result',
+            'duotts.tlFact1': 'Diagnosis in <span>15 minutes</span>',
+            'duotts.tlFact2': 'Repair <span>the same day</span>',
+            'duotts.tlFact3': 'Only <span>original parts</span>',
+            'duotts.partsTitle': 'Available parts',
+            'duotts.noteBuy': 'Available to buy at our workshop.',
+            'duotts.noteBuyGallery': 'Available to buy at our workshop. Click the photo to see the gallery.',
+            'duotts.jsAsk': 'Ask about availability',
+            'duotts.p1.title': 'Duotts C29 display',
+            'duotts.p1.desc': 'Display for the Duotts C29 electric bike (S869 screen).',
+            'duotts.p2.title': 'Duotts S26 display',
+            'duotts.p2.desc': 'Display for the Duotts S26 electric bike with a central handlebar mount.',
+            'duotts.p3.title': 'Rotary throttle',
+            'duotts.p3.desc': 'Rotary throttle for controlling the Duotts electric bike’s motor.',
+            'duotts.p4.title': 'Front light',
+            'duotts.p4.desc': 'Front LED light with a reflector, compatible with the Duotts electric bike’s wiring.',
+            'duotts.p5.title': 'Rear light',
+            'duotts.p5.desc': 'Rear LED light with a reflector, compatible with the Duotts electric bike’s wiring.',
+            'duotts.p6.title': 'Horn and light switch',
+            'duotts.p6.desc': 'Horn and light button, mounted on the handlebar of the Duotts electric bike.',
+            'duotts.p7.title': 'Motor controller (BLDC)',
+            'duotts.p7.desc': 'Brushless motor controller (BLDC) for the Duotts electric bike, complete with a wiring harness.',
+            'duotts.p8.title': 'Main cable',
+            'duotts.p8.desc': 'Main wiring harness (main cable) for the Duotts electric bike, connecting the controller, display, throttle and battery.',
+            'duotts.p9.title': 'Pedal sensor (PAS)',
+            'duotts.p9.desc': 'Pedal-assist sensor (PAS) for the Duotts electric bike, mounted by the bottom bracket.',
+            'duotts.partsNote': 'Photos are for illustration. Exact compatibility and availability are confirmed by phone or WhatsApp.',
+            'duotts.faqTitle': 'Frequently asked questions about Duotts service and parts',
+            'duotts.faqQ1': 'The PAS sensor isn’t working — what could be the cause?',
+            'duotts.faqA1': 'Most often it’s a loose magnet on the crank spindle, a damaged sensor cable or a misaligned pedal sensor. If the assist doesn’t engage despite pedalling, we’ll check the PAS sensor and, if needed, replace it with an original DUOTTS part.',
+            'duotts.faqQ2': 'The Duotts display (S26 or C29) won’t turn on — what should I do?',
+            'duotts.faqA2': 'Usually the culprit is the main cable, the connector at the controller or the display itself. We diagnose the fault on site and replace the damaged part if needed.',
+            'duotts.faqQ3': 'What are the symptoms of a faulty BLDC controller?',
+            'duotts.faqA3': 'No assist, intermittent motor operation, an error code on the display or no response to the throttle — these are typical signs of a faulty controller. We check the controller and wiring before deciding on a replacement.',
+            'duotts.faqQ4': 'Do you repair Duotts bikes without manufacturer authorisation?',
+            'duotts.faqA4': 'Yes — DUOTTS has no official service in Poland, so we repair these bikes as an independent workshop specialising in electric drive systems, using original spare parts.',
+            'duotts.faqQ5': 'Do you fit the parts I buy?',
+            'duotts.faqA5': 'Yes, any part you buy from us can be fitted straight away at our workshop on ul. Na Szaniec 6 in Kraków.',
+            'duotts.faqQ6': 'Where can I buy original parts for a Duotts electric bike?',
+            'duotts.faqA6': 'At our A.V.S. Rent & Service workshop in Kraków — this page shows current availability and prices, and we’ll confirm exact compatibility by phone or WhatsApp.',
+            'duotts.bookTitle': 'Need a specific part?',
+            'duotts.bookP': 'Call or message us — we’ll check availability and help you choose the right component for your DUOTTS.',
+
+            /* ---- polityka-prywatnosci ---- */
+            'priv.m.title': 'Privacy policy | A.V.S. Rent & Service',
+            'priv.h1': 'Privacy policy',
+            'priv.intro': 'This privacy policy sets out the rules for processing the personal data of users of the avsrent.pl website, operated by A.V.S. Rent &amp; Service, based in Kraków, ul. Na Szaniec 6.',
+            'priv.h2a': 'Data controller',
+            'priv.pa': 'The controller of personal data is A.V.S. Rent &amp; Service, ul. Na Szaniec 6, Kraków. Contact: <a href="mailto:a.v.s.serwis@gmail.com">a.v.s.serwis@gmail.com</a>, tel. <a href="tel:+48690202665">+48 690 202 665</a>.',
+            'priv.h2b': 'What data we collect',
+            'priv.pb': 'Through the "Leave your number — we’ll call you back" contact form we collect a name (optional) and a phone number. This data is used solely for a callback related to a rental or bike service enquiry.',
+            'priv.h2c': 'Purpose and legal basis of processing',
+            'priv.pc': 'Data is processed in order to respond to an enquiry and prepare a rental or bike service offer, on the basis of Art. 6(1)(a) and (b) GDPR (consent and steps taken prior to entering into a contract at the request of the data subject).',
+            'priv.h2d': 'Data retention period',
+            'priv.pd': 'Data is stored for the period necessary to handle the enquiry, no longer than 12 months from the last contact, unless a longer period is required by applicable law.',
+            'priv.h2e': 'Your rights',
+            'priv.pe': 'The data subject has the right to access their data, rectify it, erase it, restrict processing, transfer the data and object to processing, as well as the right to lodge a complaint with the supervisory authority for personal data protection. Consent to data processing may be withdrawn at any time by contacting the controller using the details above.',
+            'priv.h2f': 'Data recipients',
+            'priv.pf': 'Data submitted via the contact form is handled through the Web3Forms service, which acts as a data processor to deliver the message to the controller.',
+            'priv.h2g': 'Cookies',
+            'priv.pg': 'The site uses Google Tag Manager for statistical purposes. Detailed information about the cookies used by these services is available in the privacy policies of their providers.',
+
+            /* ---- 404 ---- */
+            'e404.m.title': 'Page not found (404) | A.V.S. Rent & Service',
+            'e404.p': 'Oops, this page doesn’t exist or has been moved.',
+            'e404.btn1': 'Back to the home page',
+            'e404.btn2': 'Bike rental',
+            'e404.h2': 'Need help?',
+            'e404.p2': 'Call or message us — we’ll be glad to help.'
         }
     };
 
-    var LANG_HTML_ATTR = { pl: 'pl', ua: 'uk', ru: 'ru' };
+    var LANG_HTML_ATTR = { pl: 'pl', ua: 'uk', ru: 'ru', en: 'en' };
 
     function currentLang() {
         try { return localStorage.getItem('avs_lang') || 'pl'; } catch (e) { return 'pl'; }
     }
 
     // Exposed for inline page scripts that build strings in JS.
-    // Returns the UA/RU string for the active language, or null (caller keeps its PL literal).
+    // Returns the localized string for the active language, or null (caller keeps its PL literal).
     window.avsT = function (key) {
         var lang = currentLang();
         if (lang !== 'pl' && I18N[lang] && I18N[lang][key] != null) return I18N[lang][key];
@@ -575,7 +831,7 @@
         }
 
         function apply(lang) {
-            if (lang !== 'ua' && lang !== 'ru') lang = 'pl';
+            if (lang !== 'pl' && !I18N[lang]) lang = 'pl';
             var dict = lang === 'pl' ? null : I18N[lang];
 
             textEls.forEach(function (el) {
@@ -603,6 +859,6 @@
         });
 
         var saved = currentLang();
-        if (saved === 'ua' || saved === 'ru') apply(saved);
+        if (saved !== 'pl' && I18N[saved]) apply(saved);
     });
 })();

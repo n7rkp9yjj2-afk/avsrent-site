@@ -1112,5 +1112,56 @@ document.addEventListener('DOMContentLoaded', function () {
 }
 </script>
 
+<script>
+(function () {
+    // Keep the scroll position when returning here with the browser Back
+    // button from a product subpage — land back on the parts, not at the top.
+    var KEY = 'duottsHubScrollY';
+
+    function save() {
+        try { sessionStorage.setItem(KEY, String(window.scrollY || window.pageYOffset || 0)); } catch (e) {}
+    }
+    window.addEventListener('pagehide', save);
+    window.addEventListener('beforeunload', save);
+
+    window.addEventListener('pageshow', function (evt) {
+        var navEntry = (window.performance && performance.getEntriesByType &&
+                        performance.getEntriesByType('navigation')[0]) || null;
+        var isBackForward = evt.persisted ||
+                            (navEntry && navEntry.type === 'back_forward') ||
+                            (performance.navigation && performance.navigation.type === 2);
+        if (!isBackForward) { try { sessionStorage.removeItem(KEY); } catch (e) {} return; }
+
+        var y;
+        try { y = sessionStorage.getItem(KEY); } catch (e) {}
+        if (y === null || y === undefined) return;
+        y = parseInt(y, 10);
+        if (isNaN(y)) return;
+
+        // The site sets `scroll-behavior: smooth`, which would animate (and
+        // fight) every restore step — force instant jumps while we settle.
+        var root = document.documentElement;
+        var prevBehavior = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+
+        // The page height grows as the i18n innerHTML swap and images settle,
+        // so keep re-applying the target until it sticks.
+        var frames = 0;
+        (function stick() {
+            window.scrollTo(0, y);
+            if (++frames < 60 && Math.abs((window.scrollY || 0) - y) > 2) {
+                requestAnimationFrame(stick);
+            } else {
+                root.style.scrollBehavior = prevBehavior;
+            }
+        })();
+        window.addEventListener('load', function () {
+            window.scrollTo(0, y);
+            root.style.scrollBehavior = prevBehavior;
+        });
+    });
+})();
+</script>
+
 </body>
 </html>

@@ -38,7 +38,7 @@
 
             /* ---- shared: buttons, contact, footer ---- */
             'btn.call': '📞 Подзвонити',
-            'rating.badge': '⭐⭐⭐⭐⭐ Відгуки клієнтів у Google',
+            'rating.badge': '★★★★★ Відгуки клієнтів у Google',
             'contact.title': 'Контакти',
             'contact.hours': `🕒 Години роботи:
 <br>
@@ -46,7 +46,7 @@
 <br>
 Четвер — вихідний`,
             'loc.address': 'Краків, вул. Na Szaniec 6',
-            'contact.reviewBtn': '⭐ Залишити відгук у Google',
+            'contact.reviewBtn': '★ Залишити відгук у Google',
             'map.title': 'Як нас знайти',
             'foot.social': 'Ми в мережі',
             'foot.privacy': 'Політика конфіденційності',
@@ -134,7 +134,7 @@
             'rev.q1': 'Класні фахівці + блискавичне обслуговування. Спочатку казали про 4 дні, а вже наступного дня зателефонували, що все готово. Дуже рекомендую!',
             'rev.q2': `Віддав велосипед на сервіс перед сезоном. Дуже задоволений сервісом і професійним підходом. До того ж хлопці дають реальні терміни й дотримуються їх. Рекомендую 🤝`,
             'rev.q3': 'Чудова веломайстерня! Обслуговування дуже професійне, ремонт зроблено швидко й якісно. Ціни справді чесні та конкурентні. Однозначно рекомендую.',
-            'rev.googleBtn': '⭐ Усі відгуки в Google',
+            'rev.googleBtn': '★ Усі відгуки в Google',
             'rev.formTitle': 'Залишити відгук',
             'rev.formSub': 'Ми надішлемо ваш відгук нам через WhatsApp.',
             'rev.formTextPh': 'Ваш відгук...',
@@ -384,7 +384,7 @@
 
             /* ---- shared: buttons, contact, footer ---- */
             'btn.call': '📞 Позвонить',
-            'rating.badge': '⭐⭐⭐⭐⭐ Отзывы клиентов в Google',
+            'rating.badge': '★★★★★ Отзывы клиентов в Google',
             'contact.title': 'Контакты',
             'contact.hours': `🕒 Часы работы:
 <br>
@@ -392,7 +392,7 @@
 <br>
 Четверг — выходной`,
             'loc.address': 'Краков, ул. Na Szaniec 6',
-            'contact.reviewBtn': '⭐ Оставить отзыв в Google',
+            'contact.reviewBtn': '★ Оставить отзыв в Google',
             'map.title': 'Как нас найти',
             'foot.social': 'Мы в сети',
             'foot.privacy': 'Политика конфиденциальности',
@@ -480,7 +480,7 @@
             'rev.q1': 'Классные специалисты + молниеносное обслуживание. Сначала говорили о 4 днях, а уже на следующий день позвонили, что всё готово. Очень рекомендую!',
             'rev.q2': `Отдал велосипед на сервис перед сезоном. Очень доволен сервисом и профессиональным подходом. К тому же ребята дают реальные сроки и соблюдают их. Рекомендую 🤝`,
             'rev.q3': 'Отличная веломастерская! Обслуживание очень профессиональное, ремонт сделан быстро и качественно. Цены действительно честные и конкурентные. Однозначно рекомендую.',
-            'rev.googleBtn': '⭐ Все отзывы в Google',
+            'rev.googleBtn': '★ Все отзывы в Google',
             'rev.formTitle': 'Оставить отзыв',
             'rev.formSub': 'Мы отправим ваш отзыв нам через WhatsApp.',
             'rev.formTextPh': 'Ваш отзыв...',
@@ -730,7 +730,7 @@
 
             /* ---- shared: buttons, contact, footer ---- */
             'btn.call': '📞 Call us',
-            'rating.badge': '⭐⭐⭐⭐⭐ Customer reviews on Google',
+            'rating.badge': '★★★★★ Customer reviews on Google',
             'contact.title': 'Contact',
             'contact.hours': `🕒 Opening hours:
 <br>
@@ -738,7 +738,7 @@ Friday – Wednesday: 11:00 – 19:00
 <br>
 Thursday: closed`,
             'loc.address': 'Kraków, ul. Na Szaniec 6',
-            'contact.reviewBtn': '⭐ Leave a Google review',
+            'contact.reviewBtn': '★ Leave a Google review',
             'map.title': 'Find us',
             'foot.social': 'Follow us',
             'foot.privacy': 'Privacy policy',
@@ -826,7 +826,7 @@ Thursday: closed`,
             'rev.q1': 'Great pros + express service. I was initially told 4 days, but the next day I got a call saying everything was ready. Highly recommend!',
             'rev.q2': 'I brought my bike in for a pre-season service. I’m really happy with the service and the professional approach. What’s more, the guys give realistic timeframes and stick to them. Recommended 🤝',
             'rev.q3': 'Excellent bike workshop! Very professional service, the repair was done quickly and thoroughly. Prices are genuinely fair and competitive. Definitely recommend.',
-            'rev.googleBtn': '⭐ See all Google reviews',
+            'rev.googleBtn': '★ See all Google reviews',
             'rev.formTitle': 'Leave a review',
             'rev.formSub': 'We’ll send your review to us via WhatsApp.',
             'rev.formTextPh': 'Your review...',

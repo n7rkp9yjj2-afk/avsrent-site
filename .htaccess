@@ -1,5 +1,13 @@
 RewriteEngine On
 
+# Site split (2026-09): wynajem stays on this domain, serwis + czesci DUOTTS
+# moved to a new domain. Redirect the old in-site URLs so nothing 404s.
+RewriteRule ^wypozyczalnia/?$ / [R=301,L]
+
+# TODO: podmienic TWOJA-NOWA-DOMENA.pl na docelowa domene serwisu po jej zakupie
+RewriteRule ^czesci-duotts/?$ https://TWOJA-NOWA-DOMENA.pl/czesci-duotts [R=301,L]
+RewriteRule ^duotts-(.+)/?$ https://TWOJA-NOWA-DOMENA.pl/duotts-$1 [R=301,L]
+
 # убрать .html из адresu (redirect 301, zeby nie bylo duplikatow w Google)
 RewriteCond %{THE_REQUEST} /([^.]+)\.html[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L]

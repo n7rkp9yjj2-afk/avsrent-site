@@ -1,0 +1,247 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #111; background: #f9c900; }
+    a { color: #111; text-decoration: none; }
+    a:hover { opacity: 0.75; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 25px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #111;
+      color: #fdd835;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 15px;
+      background: #111;
+      color: #f9c900;
+      border: none;
+      cursor: pointer;
+    }
+    .btn.ghost {
+      background: transparent;
+      color: #111;
+      border: 2px solid #111;
+    }
+    .btn.on-dark {
+      background: #fdd835;
+      color: #111;
+    }
+    .photo-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: repeating-linear-gradient(45deg, #ffffff, #ffffff 12px, #f4f1e6 12px, #f4f1e6 24px);
+      border: 2px dashed #c9c2a3;
+      border-radius: 18px;
+      color: #8a8368;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 20px;
+    }
+  </style>
+</helmet>
+
+<div>
+
+  <!-- NAV -->
+  <div style="background:#111; padding:16px 0;">
+    <div class="wrap" style="display:flex; align-items:center; justify-content:space-between; gap:20px;">
+      <div style="font-weight:900; font-size:18px; color:#f9c900; letter-spacing:0.02em;">A.V.S. Rent &amp; Service</div>
+      <div style="display:flex; gap:26px; font-size:14px; font-weight:700; color:#e8e8e8;">
+        <span>Usługi</span>
+        <span>Wypożyczalnia</span>
+        <span style="color:#fdd835;">Części DUOTTS</span>
+        <span>Kontakt</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO — asymmetric split, yellow -->
+  <div style="background:#f9c900; padding:80px 0 70px;">
+    <div class="wrap" style="display:flex; align-items:center; gap:60px;">
+      <div style="flex:1.1; min-width:0;">
+        <span class="eyebrow">Serwis i części DUOTTS</span>
+        <h1 style="font-size:52px; line-height:1.05; font-weight:900; margin:0 0 22px; text-align:left;">
+          Serwis i części do roweru elektrycznego DUOTTS
+        </h1>
+        <p style="font-size:19px; line-height:1.6; max-width:480px; margin:0 0 32px; color:#1a1a1a;">
+          Wyświetlacze, manetki gazu, sterowniki, oświetlenie i inne komponenty do rowerów
+          elektrycznych DUOTTS. Wszystkie części dostępne do zakupu w naszym serwisie w Krakowie.
+        </p>
+        <div style="display:flex; gap:14px;">
+          <a href="#" class="btn">📞 Zadzwoń</a>
+          <a href="#" class="btn ghost">💬 WhatsApp</a>
+        </div>
+      </div>
+      <div style="flex:1; min-width:0;">
+        <div class="photo-placeholder" style="height:360px;">Zdjęcie: wyświetlacz Duotts C29<br>na kierownicy roweru</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRO — asymmetric, opposite direction, white, text vs. big fact -->
+  <div style="background:#ffffff; padding:90px 0;">
+    <div class="wrap" style="display:flex; align-items:center; gap:60px;">
+      <div style="flex:1; min-width:0;">
+        <div style="font-size:96px; line-height:1; font-weight:900; color:#f9c900; -webkit-text-stroke:2px #111;">
+          9
+        </div>
+        <div style="font-size:20px; font-weight:900; margin-top:8px;">lat naprawiamy rowery<br>elektryczne w Krakowie</div>
+      </div>
+      <div style="flex:1.2; min-width:0;">
+        <h2 style="font-size:30px; font-weight:900; text-align:left; margin:0 0 18px;">
+          Oryginalne części DUOTTS w Krakowie
+        </h2>
+        <p style="font-size:18px; line-height:1.7; margin:0; color:#333; max-width:520px;">
+          W naszym serwisie A.V.S. Rent &amp; Service przy ul. Na Szaniec 6 w Krakowie znajdziesz
+          części zamienne do rowerów elektrycznych marki DUOTTS. Pomagamy dobrać właściwy komponent,
+          montujemy zakupione części oraz doradzamy w razie awarii.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT GRID — the one place a symmetric card grid is correct -->
+  <div style="background:#f4f1e6; padding:90px 0;">
+    <div class="wrap">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:36px; flex-wrap:wrap; gap:10px;">
+        <h2 style="font-size:30px; font-weight:900; text-align:left; margin:0;">Dostępne części</h2>
+        <span style="font-size:15px; color:#6b6b6b;">9 komponentów w magazynie</span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:22px;">
+        <sc-for list="{{products}}" as="p" hint-placeholder-count="4">
+          <div style="background:#fff; border-radius:20px; padding:20px; box-shadow:0 10px 25px rgba(0,0,0,0.08); display:flex; flex-direction:column; gap:12px;">
+            <div class="photo-placeholder" style="height:130px; border-radius:12px; font-size:12px;">{{p.photoLabel}}</div>
+            <div style="font-weight:900; font-size:16px;">{{p.name}}</div>
+            <div style="font-weight:900; font-size:20px; color:#111;">{{p.price}}</div>
+            <div style="font-size:13px; color:#666; line-height:1.5;">{{p.desc}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERWIS / REPAIR — dark, big display type, no card grid -->
+  <div style="background:#111; padding:100px 0;">
+    <div class="wrap">
+      <span class="eyebrow" style="background:#fdd835; color:#111;">Serwis i naprawa</span>
+      <p style="font-size:19px; line-height:1.6; color:#cfcfcf; max-width:640px; margin:0 0 56px;">
+        DUOTTS nie posiada w Polsce oficjalnego punktu serwisowego producenta — dlatego naprawę
+        warto powierzyć serwisowi, który zna te rowery od podszewki.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <div style="font-size:56px; font-weight:900; color:#fff; line-height:1.15;">
+          Diagnoza w <span style="color:#fdd835;">15 minut</span>
+        </div>
+        <div style="font-size:56px; font-weight:900; color:#fff; line-height:1.15; padding-left:60px;">
+          Naprawa <span style="color:#fdd835;">tego samego dnia</span>
+        </div>
+        <div style="font-size:56px; font-weight:900; color:#fff; line-height:1.15; padding-left:120px;">
+          Wyłącznie <span style="color:#fdd835;">oryginalne części</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ — left-aligned list/accordion, white -->
+  <div style="background:#ffffff; padding:90px 0;">
+    <div class="wrap" style="max-width:760px;">
+      <h2 style="font-size:30px; font-weight:900; text-align:left; margin:0 0 30px;">
+        Najczęstsze pytania o serwis i części Duotts
+      </h2>
+      <div style="display:flex; flex-direction:column; gap:2px;">
+        <sc-for list="{{faqs}}" as="f" hint-placeholder-count="3">
+          <div style="border-bottom:1px solid #eee; padding:22px 0;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:16px;">
+              <div style="font-weight:900; font-size:18px;">{{f.q}}</div>
+              <div style="flex:none; width:30px; height:30px; border-radius:50%; background:{{f.markColor}}; color:{{f.markText}}; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:18px;">{{f.mark}}</div>
+            </div>
+            <sc-if value="{{f.open}}" hint-placeholder-val="{{true}}">
+              <p style="font-size:15px; line-height:1.6; color:#444; margin:14px 0 0;">{{f.a}}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA — bold centered accent band, visually distinct weight -->
+  <div style="background:#fdd835; padding:80px 0; text-align:center;">
+    <div class="wrap">
+      <h2 style="font-size:40px; font-weight:900; margin:0 0 16px;">Potrzebujesz konkretnej części?</h2>
+      <p style="font-size:18px; margin:0 0 32px; color:#1a1a1a;">Zadzwoń lub napisz do nas — sprawdzimy dostępność i pomożemy dobrać właściwy komponent.</p>
+      <div style="display:flex; gap:14px; justify-content:center;">
+        <a href="#" class="btn">📞 Zadzwoń</a>
+        <a href="#" class="btn ghost">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT / FOOTER — dark, column layout, not centered box -->
+  <div style="background:#111; padding:60px 0;">
+    <div class="wrap" style="display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:30px; color:#cfcfcf; font-size:14px; line-height:1.8;">
+      <div>
+        <div style="font-weight:900; font-size:17px; color:#f9c900; margin-bottom:10px;">A.V.S. Rent &amp; Service</div>
+        <div>Serwis i wypożyczalnia rowerów<br>elektrycznych, Kraków</div>
+      </div>
+      <div>
+        <div style="font-weight:900; color:#fff; margin-bottom:10px;">Godziny</div>
+        <div>Piątek–środa: 11:00–19:00<br>Czwartek: dzień wolny</div>
+      </div>
+      <div>
+        <div style="font-weight:900; color:#fff; margin-bottom:10px;">Adres</div>
+        <div>ul. Na Szaniec 6<br>Kraków</div>
+      </div>
+      <div>
+        <div style="font-weight:900; color:#fff; margin-bottom:10px;">Kontakt</div>
+        <div>+48 690 202 665<br>a.v.s.serwis@gmail.com</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+
+<script data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      products: [
+        { photoLabel: 'Zdjęcie: Wyświetlacz C29', name: 'Wyświetlacz Duotts C29', price: '190 zł', desc: 'Ekran S869, pełny zestaw z kablem.' },
+        { photoLabel: 'Zdjęcie: Wyświetlacz S26', name: 'Wyświetlacz Duotts S26', price: '230 zł', desc: 'Centralne mocowanie na kierownicy.' },
+        { photoLabel: 'Zdjęcie: kontroler BLDC', name: 'Sterownik silnika (BLDC)', price: '270 zł', desc: 'Kontroler wraz z wiązką przewodów.' },
+        { photoLabel: 'Zdjęcie: manetka gazu', name: 'Manetka gazu obrotowa', price: '65 zł', desc: 'Sterowanie napędem elektrycznym.' }
+      ],
+      faqs: [
+        { q: 'Czujnik PAS nie działa — co może być przyczyną?', a: 'Najczęściej to poluzowany magnes na wale korby, uszkodzony kabel czujnika albo przesunięty czujnik pedałowania.', open: true, mark: '−', markColor: '#111', markText: '#fdd835' },
+        { q: 'Wyświetlacz Duotts nie włącza się — co zrobić?', a: '', open: false, mark: '+', markColor: '#f4f1e6', markText: '#111' },
+        { q: 'Czy naprawiacie rowery bez autoryzacji producenta?', a: '', open: false, mark: '+', markColor: '#f4f1e6', markText: '#111' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1769,6 +1769,23 @@ h1, h2, h3,
     .ebike-panel h2 { font-size: 24px; }
 }
 
+/* INLINE ICONS — replace emoji glyphs (phone/chat/pin/mail/clock) */
+.ico {
+    width: 16px;
+    height: 16px;
+    vertical-align: -3px;
+    margin-right: 4px;
+    flex-shrink: 0;
+}
+.btn .ico,
+.phone-fixed .ico,
+.whatsapp-fixed .ico,
+.rating-badge .ico,
+.rental-switch-card .ico {
+    vertical-align: 0;
+    margin-right: 0;
+}
+
 /* LANGUAGE SWITCHER (PL / UA / RU) — shared across all pages */
 .nav-lang {
     display: flex;

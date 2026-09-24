@@ -574,21 +574,6 @@ body.home .v-footer-bottom {
     color: var(--v-dark-muted);
 }
 
-/* ---------- floating call / WhatsApp buttons ---------- */
-body.home .phone-fixed {
-    background: var(--v-accent);
-    color: var(--v-ink);
-    font-family: var(--v-body);
-    box-shadow: 0 10px 28px rgba(20,22,26,.25);
-}
-body.home .whatsapp-fixed {
-    background: var(--v-bg);
-    color: var(--v-ink);
-    border-color: var(--v-ink);
-    font-family: var(--v-body);
-    box-shadow: 0 10px 28px rgba(20,22,26,.2);
-}
-
 /* ==========================================================================
    Responsive
    ========================================================================== */
@@ -721,12 +706,10 @@ body.home .whatsapp-fixed {
     body.home .v-map { padding: 64px 0; }
     body.home .v-map iframe { height: 320px; border-radius: 24px; }
 
-    body.home .v-footer { padding: 56px 0 100px; }
+    body.home .v-footer { padding: 56px 0 40px; }
     body.home .v-footer-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-bottom: 32px; }
     body.home .v-footer h3 { font-size: 28px; }
 
-    body.home .phone-fixed,
-    body.home .whatsapp-fixed { bottom: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -252,7 +252,7 @@ body.home .v-strip {
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 10px 48px;
+    gap: 10px 28px;
     font-weight: 700;
     font-size: 17px;
 }
@@ -383,6 +383,44 @@ body.home .v-row-promo strong {
     line-height: 1.2;
 }
 body.home .v-note { border-top: 2px solid var(--v-ink); padding-top: 18px; font-size: 14px; line-height: 1.55; color: var(--v-muted); }
+
+/* ---------- model + range (weekly list) ---------- */
+body.home .v-model { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding-bottom: 20px; }
+body.home .v-model-name { font-family: var(--v-display); font-weight: 800; font-size: 28px; letter-spacing: -0.02em; line-height: 1.1; }
+body.home .v-model-specs { font-size: 15px; font-weight: 500; color: var(--v-muted); }
+body.home .v-row-range { display: block; margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--v-accent-ink); }
+
+/* ---------- terms & FAQ ---------- */
+body.home .v-faq-grid { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 80px; align-items: start; }
+body.home .v-faq-head h2 { font-size: clamp(36px, 4vw, 56px); margin-bottom: 20px; }
+body.home .v-faq-item { border-top: 2px solid var(--v-ink); }
+body.home .v-faq-item:last-child { border-bottom: 2px solid var(--v-ink); }
+body.home .v-faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 44px;
+    padding: 20px 0;
+    font-family: var(--v-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+body.home .v-faq-item summary::-webkit-details-marker { display: none; }
+body.home .v-faq-item summary::after { content: '+'; flex: none; font-size: 30px; font-weight: 500; line-height: 1; transition: transform .2s; }
+body.home .v-faq-item[open] summary::after { transform: rotate(45deg); }
+body.home .v-faq-item summary:focus-visible { outline: 3px solid var(--v-accent); outline-offset: 4px; }
+body.home .v-faq-a { padding: 0 0 24px; max-width: 680px; font-size: 17px; line-height: 1.6; color: var(--v-soft); }
+body.home .v-faq-a p + table, body.home .v-faq-a table + p { margin-top: 12px; }
+body.home .v-faq-table { width: 100%; max-width: 440px; border-collapse: collapse; }
+body.home .v-faq-table th, body.home .v-faq-table td { padding: 8px 0; border-bottom: 1px solid var(--v-line); text-align: left; font-weight: 500; }
+body.home .v-faq-table td { text-align: right; font-weight: 700; color: var(--v-ink); white-space: nowrap; padding-left: 16px; }
+
+body.home .v-reviews-intro { margin-top: 14px; max-width: 620px; font-size: 17px; line-height: 1.55; color: var(--v-dark-muted); }
 
 /* ---------- steps ---------- */
 body.home .v-steps { background: var(--v-sand); padding: 96px 0; }
@@ -560,6 +598,8 @@ body.home .whatsapp-fixed {
     body.home .navbar { padding: 0 48px; gap: 20px; }
     body.home .nav-menu { gap: 24px; }
     body.home .v-strip { padding: 14px 48px; }
+    body.home .v-strip { gap: 8px 32px; }
+    body.home .v-strip .v-dot { display: none; }
     body.home .v-hero-grid { grid-template-columns: minmax(0, 1fr) 460px; gap: 56px; }
     body.home .v-hero-photo img { height: 540px; }
     body.home .v-chip { left: -24px; }
@@ -570,6 +610,7 @@ body.home .whatsapp-fixed {
 }
 
 @media (max-width: 1040px) {
+    body.home .v-faq-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     body.home .v-sec { padding: 88px 0; }
 
     /* nav: logo + language on the first row, links scroll on the second */
@@ -646,7 +687,10 @@ body.home .whatsapp-fixed {
     body.home .v-weeks-copy { gap: 22px; }
     body.home .v-promo-big { font-size: 44px; }
     body.home .v-row { grid-template-columns: minmax(0, 1fr) auto; padding: 20px 0; }
+    body.home .v-row-name { grid-column: 1 / -1; }
     body.home .v-row h3 { grid-column: 1 / -1; font-size: 22px; }
+    body.home .v-faq-item summary { font-size: 19px; padding: 16px 0; }
+    body.home .v-faq-a { font-size: 16px; }
     body.home .v-row-price { font-size: 26px; }
     body.home .v-row-price span { font-size: 12px; }
     body.home .v-row-promo { grid-column: 2; grid-row: 2; align-self: center; }

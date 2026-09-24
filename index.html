@@ -28,7 +28,7 @@ Wypożyczalnia rowerów elektrycznych Kraków | -50% na pierwszy tydzień | A.V.
 <meta name="description" data-i18n-content="rent.m.desc" content="
 Wypożyczalnia rowerów elektrycznych w Krakowie - A.V.S. Rent & Service.
 Wynajem długoterminowy (pierwszy tydzień -50% przy rezerwacji od 2 tygodni) oraz
-krótkoterminowy (już od 40 zł/godz).
+krótkoterminowy (2 godziny — 80 zł).
 ">
 
 <meta name="keywords" data-i18n-content="rent.m.keywords" content="
@@ -65,8 +65,8 @@ wypożyczenie roweru elektrycznego Kraków
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=72">
-<link rel="stylesheet" href="home.css?v=1">
-<script defer src="/i18n.js?v=5"></script>
+<link rel="stylesheet" href="home.css?v=2">
+<script defer src="/i18n.js?v=6"></script>
 <script defer src="/consent.js?v=1"></script>
 
 <script type="application/ld+json">
@@ -114,7 +114,7 @@ wypożyczenie roweru elektrycznego Kraków
     }
   ],
 
-  "priceRange": "$$",
+  "priceRange": "80–300 PLN",
 
   "areaServed": "Kraków",
 
@@ -123,6 +123,79 @@ wypożyczenie roweru elektrycznego Kraków
   "sameAs": [
     "https://www.instagram.com/a.v.s.rent",
     "https://www.facebook.com/profile.php?id=61592269135060"
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Jaka jest kaucja?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kaucja wynosi 200 zł – tyle samo niezależnie od okresu wynajmu i konfiguracji baterii. Zwracamy ją przy oddaniu roweru."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Jakie dokumenty są potrzebne?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wystarczy dokument tożsamości. Przy odbiorze roweru podpisujemy umowę najmu."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ile km przejadę na jednej baterii?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zależy od konfiguracji baterii: 1 bateria: do 70 km; 2 baterie 15+15 Ah: do 100 km; 2 baterie 15+25 Ah: do 120 km; 2 baterie 20+25 Ah: do 150 km; 2 baterie 20+35 Ah: do 180 km. To wartości maksymalne – realny zasięg zależy od wagi, trybu wspomagania, terenu i pogody."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gdzie ładować baterię i ile to trwa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ładowarkę wydajemy razem z rowerem, więc baterię naładujesz w domu. Pełne ładowanie jednej baterii trwa ok. 6 godzin."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Co jeśli rower się zepsuje?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Serwis jest po naszej stronie – mamy własny warsztat rowerowy. Zadzwoń lub napisz, a jeśli naprawa potrwa dłużej, dostaniesz rower zastępczy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy rower nadaje się do pracy kuriera?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak – sprawdzi się w pracy dla Glovo, Wolt, Uber Eats i innych aplikacji. Uchwyt na telefon wydajemy razem z rowerem, a z dwiema bateriami zasięg sięga nawet 180 km."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy mogę przedłużyć wynajem?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak – wystarczy zadzwonić lub napisać do nas (telefon, WhatsApp)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Jak mogę zapłacić?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BLIK, kartą, gotówką lub przelewem."
+      }
+    }
   ]
 }
 </script>
@@ -146,6 +219,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <ul class="nav-menu">
         <li><a href="/#cennik" data-i18n="nav.long"> Wynajem długoterminowy</a></li>
         <li><a href="/#wynajem-krotkoterminowy" data-i18n="nav.short"> Wynajem krótkoterminowy</a></li>
+        <li><a href="/#warunki" data-i18n="nav.faq">Warunki i FAQ</a></li>
         <li><a href="/#galeria-rowery" data-i18n="nav.galeria">Galeria</a></li>
         <li><a href="/#kontakt" data-i18n="nav.kontakt">Kontakt</a></li>
     </ul>
@@ -217,11 +291,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ============ STRIP ============ -->
 <div class="v-strip">
-    <a href="#wynajem-krotkoterminowy" data-i18n="rent.sw2Sub">od 2 godzin · już od 40 zł</a>
+    <a href="#wynajem-krotkoterminowy" data-i18n="rent.sw2Sub">na godziny · 2 h — 80 zł</a>
     <span class="v-dot" aria-hidden="true"></span>
     <a href="#cennik" data-i18n="rent.sw1Sub">od tygodnia · -50% przy rezerwacji od 2 tyg.</a>
     <span class="v-dot" aria-hidden="true"></span>
     <a href="https://www.google.com/maps?q=50.058592,19.975532" target="_blank" rel="noopener" data-i18n="loc.address">Kraków, ul. Na Szaniec 6</a>
+    <span class="v-dot" aria-hidden="true"></span>
+    <span data-i18n="rent.stripHours">Pn–Śr, Pt–Nd 11:00–19:00</span>
 </div>
 
 
@@ -255,38 +331,59 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="v-price-list">
 
+        <div class="v-model">
+            <p class="v-model-name">Coswheel T20</p>
+            <p class="v-model-specs" data-i18n="rent.modelSpecs">do 25 km/h · ok. 30 kg z bateriami · ładowarka w zestawie</p>
+        </div>
+
         <div class="v-row">
-            <h3 data-i18n="rent.bat1">1 bateria</h3>
+            <div class="v-row-name">
+                <h3 data-i18n="rent.bat1">1 bateria</h3>
+                <span class="v-row-range" data-i18n="rent.range1">zasięg do 70 km</span>
+            </div>
             <div class="v-row-price">200 zł <span data-i18n="rent.perWeek">za tydzień wynajmu</span></div>
             <p class="v-row-promo" data-i18n="rent.fw1">Pierwszy tydzień: <strong>100 zł</strong> (zamiast 200 zł)*</p>
         </div>
 
         <div class="v-row">
-            <h3 data-i18n="rent.bat2">2 baterie 15+15 Ah</h3>
+            <div class="v-row-name">
+                <h3 data-i18n="rent.bat2">2 baterie 15+15 Ah</h3>
+                <span class="v-row-range" data-i18n="rent.range2">zasięg do 100 km</span>
+            </div>
             <div class="v-row-price">220 zł <span data-i18n="rent.perWeek">za tydzień wynajmu</span></div>
             <p class="v-row-promo" data-i18n="rent.fw2">Pierwszy tydzień: <strong>110 zł</strong> (zamiast 220 zł)*</p>
         </div>
 
         <div class="v-row">
-            <h3 data-i18n="rent.bat3">2 baterie 15+25 Ah</h3>
+            <div class="v-row-name">
+                <h3 data-i18n="rent.bat3">2 baterie 15+25 Ah</h3>
+                <span class="v-row-range" data-i18n="rent.range3">zasięg do 120 km</span>
+            </div>
             <div class="v-row-price">250 zł <span data-i18n="rent.perWeek">za tydzień wynajmu</span></div>
             <p class="v-row-promo" data-i18n="rent.fw3">Pierwszy tydzień: <strong>125 zł</strong> (zamiast 250 zł)*</p>
         </div>
 
         <div class="v-row">
-            <h3 data-i18n="rent.bat4">2 baterie 20+25 Ah</h3>
+            <div class="v-row-name">
+                <h3 data-i18n="rent.bat4">2 baterie 20+25 Ah</h3>
+                <span class="v-row-range" data-i18n="rent.range4">zasięg do 150 km</span>
+            </div>
             <div class="v-row-price">270 zł <span data-i18n="rent.perWeek">za tydzień wynajmu</span></div>
             <p class="v-row-promo" data-i18n="rent.fw4">Pierwszy tydzień: <strong>135 zł</strong> (zamiast 270 zł)*</p>
         </div>
 
         <div class="v-row">
-            <h3 data-i18n="rent.bat5">2 baterie 20+35 Ah</h3>
+            <div class="v-row-name">
+                <h3 data-i18n="rent.bat5">2 baterie 20+35 Ah</h3>
+                <span class="v-row-range" data-i18n="rent.range5">zasięg do 180 km</span>
+            </div>
             <div class="v-row-price">300 zł <span data-i18n="rent.perWeek">za tydzień wynajmu</span></div>
             <p class="v-row-promo" data-i18n="rent.fw5">Pierwszy tydzień: <strong>150 zł</strong> (zamiast 300 zł)*</p>
         </div>
 
         <p class="v-note" data-i18n="rent.cenNote">
         * Promocja -50% na pierwszy tydzień dotyczy rezerwacji na minimum 2 tygodnie.
+        Zasięg to wartość maksymalna – zależy od wagi, trybu wspomagania i pogody.
         Ceny orientacyjne - dokładną dostępność i warunki wynajmu potwierdzamy telefonicznie lub przez WhatsApp.
         </p>
 
@@ -310,11 +407,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         (męski i damski) idealne na kilka godzin lub cały dzień zwiedzania Krakowa.
         </p>
         <ul class="v-tariffs">
-            <li><span data-i18n="rent.tariff1">1 godzina</span><strong>40 zł</strong></li>
+            <li><span data-i18n="rent.tariff1">2 godziny (minimum)</span><strong>80 zł</strong></li>
             <li><span>11:00 - 18:00</span><strong>189 zł</strong></li>
             <li><span data-i18n="rent.tariff3">24 godziny</span><strong>289 zł</strong></li>
         </ul>
-        <p class="v-tariff-note" data-i18n="rent.stMin">Minimalny czas wynajmu: 2 godziny</p>
+        <p class="v-tariff-note" data-i18n="rent.stMin">Każda kolejna godzina: 40 zł</p>
     </div>
 
     <div class="v-bikes">
@@ -365,6 +462,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 
+<!-- ============ WARUNKI I FAQ ============ -->
+<section class="v-sec v-faq" id="warunki">
+<div class="v-wrap v-faq-grid">
+
+    <div class="v-faq-head">
+        <h2 data-i18n="faq.title">Warunki wynajmu i FAQ</h2>
+        <p class="v-intro" data-i18n="faq.intro">Najważniejsze informacje przed wynajmem. Masz inne pytanie? Zadzwoń lub napisz na WhatsApp.</p>
+    </div>
+
+    <div class="v-faq-list">
+        <details class="v-faq-item">
+            <summary data-i18n="faq.q1">Jaka jest kaucja?</summary>
+            <div class="v-faq-a" data-i18n="faq.a1">Kaucja wynosi <strong>200 zł</strong> – tyle samo niezależnie od okresu wynajmu i konfiguracji baterii. Zwracamy ją przy oddaniu roweru.</div>
+        </details>
+        <details class="v-faq-item">
+            <summary data-i18n="faq.q2">Jakie dokumenty są potrzebne?</summary>
+            <div class="v-faq-a" data-i18n="faq.a2">Wystarczy dokument tożsamości. Przy odbiorze roweru podpisujemy umowę najmu.</div>
+        </details>
+        <details class="v-faq-item">
+            <summary data-i18n="faq.q3">Ile km przejadę na jednej baterii?</summary>
+            <div class="v-faq-a" data-i18n="faq.a3"><p>Zależy od konfiguracji baterii:</p><table class="v-faq-table"><tr><th>1 bateria</th><td>do 70 km</td></tr><tr><th>2 baterie 15+15 Ah</th><td>do 100 km</td></tr><tr><th>2 baterie 15+25 Ah</th><td>do 120 km</td></tr><tr><th>2 baterie 20+25 Ah</th><td>do 150 km</td></tr><tr><th>2 baterie 20+35 Ah</th><td>do 180 km</td></tr></table><p>To wartości maksymalne – realny zasięg zależy od wagi, trybu wspomagania, terenu i pogody.</p></div>
+        </details>
+        <details class="v-faq-item">
+            <summary data-i18n="faq.q4">Gdzie ładować baterię i ile to trwa?</summary>
+            <div class="v-faq-a" data-i18n="faq.a4">Ładowarkę wydajemy razem z rowerem, więc baterię naładujesz w domu. Pełne ładowanie jednej baterii trwa ok. 6 godzin.</div>
+        </details>
+        <details class="v-faq-item">
+            <summary data-i18n="faq.q5">Co jeśli rower się zepsuje?</summary>
+            <div class="v-faq-a" data-i18n="faq.a5">Serwis jest po naszej stronie – mamy własny warsztat rowerowy. Zadzwoń lub napisz, a jeśli naprawa potrwa dłużej, dostaniesz rower zastępczy.</div>
+        </details>
+        <details class="v-faq-item">
+            <summary data-i18n="faq.q6">Czy rower nadaje się do pracy kuriera?</summary>
+            <div class="v-faq-a" data-i18n="faq.a6">Tak – sprawdzi się w pracy dla Glovo, Wolt, Uber Eats i innych aplikacji. Uchwyt na telefon wydajemy razem z rowerem, a z dwiema bateriami zasięg sięga nawet 180 km.</div>
+        </details>
+        <details class="v-faq-item">
+            <summary data-i18n="faq.q7">Czy mogę przedłużyć wynajem?</summary>
+            <div class="v-faq-a" data-i18n="faq.a7">Tak – wystarczy zadzwonić lub napisać do nas (telefon, WhatsApp).</div>
+        </details>
+        <details class="v-faq-item">
+            <summary data-i18n="faq.q8">Jak mogę zapłacić?</summary>
+            <div class="v-faq-a" data-i18n="faq.a8">BLIK, kartą, gotówką lub przelewem.</div>
+        </details>
+    </div>
+
+</div>
+</section>
+
+
 <!-- ============ GALERIA ============ -->
 <section class="v-sec v-gallery" id="galeria-rowery">
 <div class="v-wrap">
@@ -393,9 +538,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="v-wrap">
 
     <div class="v-reviews-head">
-        <h2 data-i18n="rev.title">
-        Opinie naszych klientów
-        </h2>
+        <div>
+            <h2 data-i18n="rev.title">
+            Opinie klientów serwisu A.V.S.
+            </h2>
+            <p class="v-reviews-intro" data-i18n="rev.intro">Wypożyczalnię prowadzi zespół serwisu rowerowego A.V.S. – rowery z wypożyczalni sami serwisujemy i naprawiamy.</p>
+        </div>
         <a href="https://www.google.com/maps?cid=13201839087138270534" target="_blank" rel="noopener" class="v-btn v-btn-light" data-i18n="rev.googleBtn">
         ★ Zobacz wszystkie opinie Google
         </a>
@@ -448,7 +596,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </h2>
         <p class="v-intro" data-i18n="rent.bookP">
         Wynajem długoterminowy: <strong>-50% na pierwszy tydzień</strong> przy rezerwacji od 2 tygodni!
-        Wynajem krótkoterminowy: <strong>już od 40 zł/godz.</strong>
+        Wynajem krótkoterminowy: <strong>2 godziny — 80 zł</strong>, każda kolejna godzina 40 zł.
         Zadzwoń lub napisz, a pomożemy wybrać odpowiednią opcję.
         </p>
         <div class="v-actions">

@@ -148,6 +148,8 @@
 
             /* ---- wypozyczalnia ---- */
             'rent.m.title': 'Прокат електровелосипедів у Кракові | -50% на перший тиждень | A.V.S. Rent & Service',
+            'rent.chipNum': 'від 100 zł',
+            'rent.chipSub': '/ тиждень',
             'rent.m.desc': 'Прокат електровелосипедів у Кракові — A.V.S. Rent & Service. Довгострокова оренда (перший тиждень -50% при бронюванні від 2 тижнів) та короткострокова (вже від 40 zł/год).',
             'rent.stKicker': ' Короткострокова оренда · Новинка',
             'rent.stTitle': 'Велосипеди на години',
@@ -494,6 +496,8 @@
 
             /* ---- wypozyczalnia ---- */
             'rent.m.title': 'Прокат электровелосипедов в Кракове | -50% на первую неделю | A.V.S. Rent & Service',
+            'rent.chipNum': 'от 100 zł',
+            'rent.chipSub': '/ неделя',
             'rent.m.desc': 'Прокат электровелосипедов в Кракове — A.V.S. Rent & Service. Долгосрочная аренда (первая неделя -50% при брони от 2 недель) и краткосрочная (уже от 40 zł/час).',
             'rent.m.keywords': 'аренда электровелосипеда, прокат электровелосипедов, электровелосипед напрокат, электровелосипед в аренду, аренда электровелосипеда краков, аренда велосипеда, прокат велосипеда, велосипед в аренду, велосипед напрокат, долгосрочная аренда велосипедов, долгосрочный прокат велосипедов, прокат велосипеда на месяц, прокат и ремонт велосипедов, пункт проката велосипедов, электробайк аренда, электровелосипед прокат, аренда велосипеда для курьера, аренда велосипеда на месяц, аренда велосипеда на неделю, аренда электровелосипеда для доставки, аренда электровелосипеда для курьеров, аренда электровелосипеда на месяц, аренда электровелосипеда на неделю, взять в аренду электровелосипед, электровелосипед для курьера, электровелосипед курьер, электровелосипеды для курьеров, лучший электровелосипед для курьера, электрический велосипед для курьера, велосипед для доставки еды, доставка еды на велосипеде, электровелосипед для глово, электровелосипед для вольт, электровелосипед для болт фуд',
             'rent.stKicker': ' Краткосрочная аренда · Новинка',
@@ -841,6 +845,8 @@ Thursday: closed`,
 
             /* ---- wypozyczalnia ---- */
             'rent.m.title': 'Electric Bike Rental Kraków | -50% on the first week | A.V.S. Rent & Service',
+            'rent.chipNum': 'from 100 zł',
+            'rent.chipSub': '/ week',
             'rent.m.desc': 'Electric bike rental in Kraków — A.V.S. Rent & Service. Long-term rental (first week -50% when booking 2 weeks or more) and short-term (from just 40 zł/hr).',
             'rent.m.keywords': 'electric bike rental krakow, electric bike rental, e bike rental, electric bicycle rental, rent a ebike, e bike for rent, rental e bike, electric cycle rent, electric bike to rent, rent bike electric, e bike rental near me, delivery e bike rental, rent electric cycle, electric rental bikes, bike rental electric, rent an ebike near me, electric cycle for rent, ebikes for rent, electric cycle on rent, rent e bike monthly, electric bikes to rent near me, long term electric bike rental, long term e bike rental, rent electric bike for uber, ebike for delivery, e bike rental for couriers, delivery bike rental, electric bike for uber eats, weekly e bike rental, rent electric bike for delivery, best ebike for delivery, e bike rental for food delivery, ebike monthly rental, best ebike for food delivery, electric bike for food delivery, electric cycle for delivery, rent bike for delivery, best electric bike for uber eats, bike rental for uber eats, ebikes for delivery, bike rental for delivery, electric bicycle for delivery, electric bike uber eats, electric bike for ubereats, e bike rental delivery, delivery bike for rent, ebikes for food delivery, electric bike long term rental, best electric delivery bikes, delivery bike to rent, delivery rental bikes, rent a bike for ubereats, electric bike for delivery purpose, electric bike for goods delivery, electric bike for glovo',
             'rent.stKicker': ' Short-term rental · New',

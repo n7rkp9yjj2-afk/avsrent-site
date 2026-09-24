@@ -3,6 +3,13 @@
 
 <head>
 <meta charset="UTF-8">
+<!-- Consent Mode v2: everything denied until the visitor chooses (banner: /consent.js) -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
+try{var c=JSON.parse(localStorage.getItem('avs_consent'));if(c&&c.v===1&&c.all){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}}catch(e){}
+</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -28,8 +35,9 @@ Polityka prywatności | A.V.S. Rent & Service
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=71">
-<script defer src="/i18n.js?v=4"></script>
+<link rel="stylesheet" href="style.css?v=72">
+<script defer src="/i18n.js?v=5"></script>
+<script defer src="/consent.js?v=1"></script>
 </head>
 
 
@@ -149,11 +157,17 @@ dostarczenia wiadomości do administratora.
 Pliki cookies
 </h2>
 
-<p data-i18n="priv.pg">
-Serwis korzysta z Google Tag Manager w celach statystycznych. Szczegółowe
-informacje o plikach cookies wykorzystywanych przez te usługi dostępne są
-w politykach prywatności ich dostawców.
-</p>
+<div data-i18n="priv.pg">
+<p>Serwis korzysta z plików cookies i podobnych technologii (pamięć przeglądarki).</p>
+<ul>
+<li><strong>Niezbędne</strong> – zapamiętanie wybranego języka strony oraz Twojej decyzji w sprawie cookies. Nie wymagają zgody.</li>
+<li><strong>Statystyczne</strong> – Google Tag Manager i Google Analytics: liczba odwiedzin i sposób korzystania ze strony.</li>
+<li><strong>Marketingowe</strong> – Google Ads i Meta Pixel (Facebook, Instagram): pomiar skuteczności reklam i wyświetlanie reklam osobom, które odwiedziły stronę.</li>
+<li><strong>Mapa Google</strong> – interaktywna mapa z naszą lokalizacją; Google może przy tym zapisywać własne pliki cookies.</li>
+</ul>
+<p>Narzędzia statystyczne, marketingowe i mapa działają wyłącznie za Twoją zgodą (art. 6 ust. 1 lit. a RODO), wyrażoną przyciskiem „Akceptuję wszystkie” w banerze. Bez zgody Meta Pixel i mapa nie są ładowane, a narzędzia Google działają w trybie ograniczonym (Consent Mode), bez zapisywania plików cookies. Dostawcami są Google Ireland Ltd. oraz Meta Platforms Ireland Ltd.; dane mogą być przekazywane do USA na podstawie Data Privacy Framework lub standardowych klauzul umownych.</p>
+<p>Zgodę możesz w każdej chwili zmienić lub wycofać, klikając „Ustawienia cookies” w stopce strony, a także usuwając pliki cookies w ustawieniach przeglądarki. Wycofanie zgody nie wpływa na zgodność z prawem przetwarzania dokonanego przed jej wycofaniem.</p>
+</div>
 
 </section>
 

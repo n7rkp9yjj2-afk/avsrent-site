@@ -65,8 +65,8 @@ wypożyczenie roweru elektrycznego Kraków
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=73">
-<link rel="stylesheet" href="home.css?v=3">
-<script defer src="/i18n.js?v=7"></script>
+<link rel="stylesheet" href="home.css?v=4">
+<script defer src="/i18n.js?v=8"></script>
 <script defer src="/consent.js?v=1"></script>
 
 <script type="application/ld+json">
@@ -259,13 +259,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <strong>krótkoterminowy</strong> (od 2 godzin) - wybierz, co pasuje do Twoich planów.
         </p>
 
-        <div class="v-actions">
+        <div class="v-actions" id="hero-actions">
             <a href="tel:+48690202665" class="v-btn" id="rental-call-button" data-i18n="btn.call">
                 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Zadzwoń
             </a>
-            <a href="https://wa.me/48690202665" class="v-btn v-btn-ghost" id="rental-whatsapp-button">
+            <a href="https://wa.me/48690202665?text=Dzie%C5%84%20dobry%21%20Pisz%C4%99%20ze%20strony%20avsrent.pl%20w%20sprawie%20wynajmu%20roweru." class="v-btn v-btn-ghost" id="rental-whatsapp-button">
                 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp
             </a>
+        </div>
+
+        <!-- WhatsApp booking card: shown by JS; without JS the plain buttons above stay -->
+        <div class="v-book" id="v-book" hidden>
+            <div class="v-book-modes" role="group" aria-label="Rodzaj wynajmu">
+                <button type="button" class="v-book-mode" data-mode="weeks" aria-pressed="true" data-i18n="bk.weeks">Na tygodnie</button>
+                <button type="button" class="v-book-mode" data-mode="hours" aria-pressed="false" data-i18n="bk.hours">Na godziny</button>
+            </div>
+            <div class="v-book-opts" id="v-book-opts" role="group" aria-label="Wariant"></div>
+            <div class="v-book-row">
+                <label class="v-book-date" for="v-book-date"><span data-i18n="bk.from">Od kiedy</span>
+                    <input type="date" id="v-book-date">
+                </label>
+                <div class="v-book-price" aria-live="polite">
+                    <strong><span id="v-book-amount"></span> <small id="v-book-unit"></small></strong>
+                    <span class="v-book-note" id="v-book-note"></span>
+                </div>
+            </div>
+            <div class="v-book-actions">
+                <a class="v-btn v-book-wa" id="booking-whatsapp" href="https://wa.me/48690202665?text=Dzie%C5%84%20dobry%21%20Pisz%C4%99%20ze%20strony%20avsrent.pl%20w%20sprawie%20wynajmu%20roweru." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> <span data-i18n="bk.btn">Zarezerwuj przez WhatsApp</span></a>
+                <a class="v-btn v-btn-ghost" id="booking-call" href="tel:+48690202665" data-i18n="btn.call"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Zadzwoń</a>
+            </div>
+            <p class="v-book-preview"><span data-i18n="bk.preview">Wiadomość:</span> <span id="v-book-msg"></span></p>
         </div>
 
     </div>
@@ -603,7 +626,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="tel:+48690202665" class="v-btn" data-i18n="btn.call">
                 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Zadzwoń
             </a>
-            <a href="https://wa.me/48690202665" class="v-btn v-btn-ghost">
+            <a href="https://wa.me/48690202665?text=Dzie%C5%84%20dobry%21%20Pisz%C4%99%20ze%20strony%20avsrent.pl%20w%20sprawie%20wynajmu%20roweru." class="v-btn v-btn-ghost">
                 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp
             </a>
         </div>
@@ -708,7 +731,7 @@ Czwartek dzień wolny
             <h4 data-i18n="foot.social">Znajdź nas</h4>
             <a href="https://www.instagram.com/a.v.s.rent" target="_blank" rel="noopener">Instagram</a>
             <a href="https://www.facebook.com/profile.php?id=61592269135060" target="_blank" rel="noopener">Facebook</a>
-            <a href="https://wa.me/48690202665" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="https://wa.me/48690202665?text=Dzie%C5%84%20dobry%21%20Pisz%C4%99%20ze%20strony%20avsrent.pl%20w%20sprawie%20wynajmu%20roweru." target="_blank" rel="noopener">WhatsApp</a>
         </div>
 
     </div>
@@ -726,7 +749,7 @@ Czwartek dzień wolny
 <!-- mobile contact bar (<=768px) -->
 <nav class="avs-mbar" aria-label="Kontakt">
     <a href="tel:+48690202665" class="avs-mbar-call" data-i18n="btn.call"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Zadzwoń</a>
-    <a href="https://wa.me/48690202665" class="avs-mbar-wa" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
+    <a href="https://wa.me/48690202665?text=Dzie%C5%84%20dobry%21%20Pisz%C4%99%20ze%20strony%20avsrent.pl%20w%20sprawie%20wynajmu%20roweru." class="avs-mbar-wa" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
 </nav>
 
 <div class="lightbox-overlay" id="lightbox">
@@ -834,6 +857,99 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     }
+
+    // ---- WhatsApp booking card (hero) ----
+    // Options and prices are read from the price lists below (#cennik, #wynajem-krotkoterminowy),
+    // so the card never disagrees with them and picks up their translations.
+    var T = function (k, pl) { return (window.avsT && window.avsT(k)) || pl; };
+    var PLS = {"bk.fw": "1. tydzień {x} zł przy wynajmie od 2 tyg.", "bk.msgWeeks": "Dzień dobry! Chcę wynająć rower na tygodnie ({opt}).", "bk.msgHours": "Dzień dobry! Chcę wynająć rower na godziny ({opt}).", "bk.dateWeeks": "Od {d}.", "bk.dateHours": "Dzień: {d}.", "bk.msgGeneral": "Dzień dobry! Piszę ze strony avsrent.pl w sprawie wynajmu roweru."};
+    function tt(k) { return T(k, PLS[k]); }
+    var WA = 'https://wa.me/48690202665?text=';
+
+    function setGeneralWaLinks() {
+        document.querySelectorAll('a[href*="wa.me/48690202665"]').forEach(function (a) {
+            if (a.id === 'booking-whatsapp') return;
+            a.href = WA + encodeURIComponent(tt('bk.msgGeneral'));
+        });
+    }
+
+    var book = document.getElementById('v-book');
+    if (book) {
+        var state = { mode: 'weeks', idx: 0 };
+        var optsBox = document.getElementById('v-book-opts');
+        var dateIn = document.getElementById('v-book-date');
+        var waBtn = document.getElementById('booking-whatsapp');
+        var d = new Date();
+        dateIn.min = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+
+        function num(el) { return parseInt((el.textContent || '').replace(/[^0-9]/g, ''), 10) || 0; }
+        function options(mode) {
+            if (mode === 'weeks') {
+                return [].map.call(document.querySelectorAll('#cennik .v-row'), function (r) {
+                    return { label: r.querySelector('h3').textContent.trim(), price: num(r.querySelector('.v-row-price').firstChild) };
+                });
+            }
+            return [].map.call(document.querySelectorAll('#wynajem-krotkoterminowy .v-tariffs li'), function (li) {
+                // "2 godziny (minimum)" -> "2 godziny": the note under the price already says it
+                return { label: li.querySelector('span').textContent.replace(/\s*\([^)]*\)\s*$/, '').trim(), price: num(li.querySelector('strong')) };
+            });
+        }
+        function fmtDate(v) { var p = v.split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : ''; }
+        function message(opt) {
+            var m = tt(state.mode === 'weeks' ? 'bk.msgWeeks' : 'bk.msgHours').replace('{opt}', opt.label);
+            if (dateIn.value) m += ' ' + tt(state.mode === 'weeks' ? 'bk.dateWeeks' : 'bk.dateHours').replace('{d}', fmtDate(dateIn.value));
+            return m + ' (avsrent.pl)';
+        }
+        function render() {
+            var list = options(state.mode);
+            if (state.idx >= list.length) state.idx = 0;
+            optsBox.innerHTML = '';
+            list.forEach(function (o, i) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'v-book-opt';
+                b.setAttribute('aria-pressed', i === state.idx ? 'true' : 'false');
+                b.innerHTML = '<span></span> <b></b>';
+                // pills stay short ("15+15 Ah"); the message keeps the full name
+                var cap = o.label.match(/\d+\+\d+ ?Ah/);
+                b.firstChild.textContent = cap ? cap[0] : o.label;
+                b.lastChild.textContent = o.price + ' zł';
+                b.addEventListener('click', function () { state.idx = i; render(); });
+                optsBox.appendChild(b);
+            });
+            book.querySelectorAll('.v-book-mode').forEach(function (b) {
+                b.setAttribute('aria-pressed', b.getAttribute('data-mode') === state.mode ? 'true' : 'false');
+            });
+            var opt = list[state.idx];
+            document.getElementById('v-book-amount').textContent = opt.price + ' zł';
+            document.getElementById('v-book-unit').textContent = state.mode === 'weeks' ? T('rent.chipSub', '/ tydzień') : '';
+            var note = '';
+            if (state.mode === 'weeks') note = tt('bk.fw').replace('{x}', Math.round(opt.price / 2));
+            else if (state.idx === 0) note = (document.querySelector('#wynajem-krotkoterminowy .v-tariff-note') || {}).textContent || '';
+            document.getElementById('v-book-note').textContent = note.trim();
+            var msg = message(opt);
+            document.getElementById('v-book-msg').textContent = msg;
+            waBtn.href = WA + encodeURIComponent(msg);
+        }
+
+        book.querySelectorAll('.v-book-mode').forEach(function (b) {
+            b.addEventListener('click', function () { state.mode = b.getAttribute('data-mode'); state.idx = 0; render(); });
+        });
+        dateIn.addEventListener('input', render);
+        waBtn.addEventListener('click', function () {
+            var opt = options(state.mode)[state.idx];
+            window.dataLayer.push({ event: 'whatsapp_booking', mode: state.mode, option: opt.label, price: opt.price, date: dateIn.value || null });
+        });
+
+        book.hidden = false;
+        var plain = document.getElementById('hero-actions');
+        if (plain) plain.hidden = true;
+        render();
+    }
+    setGeneralWaLinks();
+    // /i18n.js flips <html lang> after swapping the texts — rebuild in the new language.
+    new MutationObserver(function () { if (book) render(); setGeneralWaLinks(); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
     // Language switcher (PL/UA/RU/EN) lives in /i18n.js, shared across all pages.
 });

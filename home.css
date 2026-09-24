@@ -169,7 +169,7 @@ body.home .v-hero-grid {
     padding-top: 40px;
     padding-bottom: 40px;
 }
-body.home .v-hero-copy { display: flex; flex-direction: column; gap: 32px; align-items: flex-start; }
+body.home .v-hero-copy { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
 body.home .v-pill {
     display: inline-flex;
     align-items: center;
@@ -185,7 +185,7 @@ body.home .v-pill {
 }
 body.home .v-pill:hover { border-color: var(--v-ink); }
 body.home .v-hero h1 {
-    font-size: clamp(40px, 5.4vw, 76px);
+    font-size: clamp(40px, 4.6vw, 64px);
     line-height: .98;
     letter-spacing: -0.04em;
 }
@@ -198,6 +198,87 @@ html:lang(ru) body.home .v-hero h1 {
 }
 body.home .v-lead { font-size: 21px; line-height: 1.55; color: var(--v-soft); max-width: 540px; }
 body.home .v-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* ---------- hero: WhatsApp booking card ---------- */
+body.home .v-book {
+    width: 100%;
+    max-width: 580px;
+    background: #FFFDF8;
+    border: 1px solid var(--v-line);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 12px 32px rgba(20,22,26,.06);
+}
+body.home .v-book[hidden], body.home .v-actions[hidden] { display: none; }
+body.home .v-book-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--v-sand); }
+body.home .v-book-mode {
+    min-height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    font-family: var(--v-body);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--v-soft);
+    cursor: pointer;
+}
+body.home .v-book-mode[aria-pressed="true"] { background: #fff; color: var(--v-ink); box-shadow: 0 1px 4px rgba(20,22,26,.14); }
+body.home .v-book-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+body.home .v-book-opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 14px;
+    border: 1.5px solid var(--v-line);
+    border-radius: 999px;
+    background: #fff;
+    font-family: var(--v-body);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--v-ink);
+    cursor: pointer;
+}
+body.home .v-book-opt:hover { border-color: var(--v-ink); }
+body.home .v-book-opt b { font-weight: 800; }
+body.home .v-book-opt[aria-pressed="true"] { background: var(--v-ink); border-color: var(--v-ink); color: #fff; }
+body.home .v-book-opt[aria-pressed="true"] b { color: var(--v-accent); }
+body.home .v-book-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+body.home .v-book-date {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--v-muted);
+}
+body.home .v-book-date input {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1.5px solid var(--v-line);
+    border-radius: 12px;
+    background: #fff;
+    font-family: var(--v-body);
+    font-size: 16px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--v-ink);
+}
+body.home .v-book-price { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+body.home .v-book-price strong { font-family: var(--v-display); font-weight: 800; font-size: 40px; letter-spacing: -0.03em; line-height: 1; }
+body.home .v-book-price strong small { font-family: var(--v-body); font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--v-muted); }
+body.home .v-book-note { margin-top: 6px; max-width: 260px; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--v-accent-ink); }
+body.home .v-book-note:empty { display: none; }
+body.home .v-book-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+body.home .v-book-actions .v-btn { flex: 1 1 140px; height: 52px; padding: 0 20px; white-space: nowrap; }
+body.home .v-book-actions .v-book-wa { flex: 2 1 260px; }
+body.home .v-book-wa { background: var(--v-accent); border-color: var(--v-accent); color: var(--v-ink); font-weight: 700; }
+body.home .v-book-preview { font-size: 13px; line-height: 1.5; color: var(--v-muted); overflow-wrap: anywhere; }
 
 body.home .v-hero-photo { position: relative; }
 body.home .v-hero-photo img {
@@ -650,6 +731,9 @@ body.home .v-footer-bottom {
     body.home .v-lead { font-size: 18px; }
     body.home .v-actions { width: 100%; }
     body.home .v-actions .v-btn { flex: 1 1 auto; }
+    body.home .v-book { padding: 16px; }
+    body.home .v-book-price { align-items: flex-start; text-align: left; }
+    body.home .v-book-price strong { font-size: 34px; }
     body.home .v-hero-photo img { height: 380px; border-radius: 28px; }
     body.home .v-chip { padding: 12px 18px; border-radius: 18px; }
     body.home .v-chip-num { font-size: 32px; }

@@ -1466,6 +1466,9 @@ footer a {
 }
 
 .lightbox-close {
+    background: none;
+    border: 0;
+    padding: 4px 10px;
     position: absolute;
     top: 20px;
     right: 30px;

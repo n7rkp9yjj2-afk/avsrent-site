@@ -12,7 +12,7 @@
    dictionaries from /i18n.js, and writes /ua/<page>, /ru/<page>, /en/<page>
    with:
      - [data-i18n] innerHTML, [data-i18n-content] content, [data-i18n-ph]
-       placeholder and [data-i18n-alt] alt already translated
+       placeholder, [data-i18n-alt] alt and [data-i18n-aria] aria-label translated
      - <html lang>, og:locale, canonical and og:url for that language
      - site links ("/#...", "/rower-dla-kuriera", ...) pointing at the same
        language
@@ -121,6 +121,7 @@ for (const [lang, cfg] of Object.entries(LANGS)) {
     h = swapAttr(h, 'data-i18n-content', 'content', dict, missing);
     h = swapAttr(h, 'data-i18n-ph', 'placeholder', dict, missing);
     h = swapAttr(h, 'data-i18n-alt', 'alt', dict, missing);
+    h = swapAttr(h, 'data-i18n-aria', 'aria-label', dict, missing);
 
     const canon = `<link rel="canonical" href="${plUrl}">`;
     const ogUrl = `<meta property="og:url" content="${plUrl}">`;

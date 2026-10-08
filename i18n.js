@@ -56,6 +56,8 @@
             'rev.googleBtn': '★ Усі відгуки в Google',
             /* ---- wypozyczalnia ---- */
             'rent.m.title': 'Прокат електровелосипедів у Кракові | -50% на перший тиждень | A.V.S. Rent & Service',
+            'gal.close': "Закрити",
+            'gal.dialog': "Збільшене фото",
             'rent.moreKurier': "Велосипед для роботи кур’єром — деталі →",
             'rent.moreHours': "Погодинна оренда та ідеї маршрутів →",
             'foot.offer': "Пропозиція",
@@ -274,6 +276,8 @@
             'rev.googleBtn': '★ Все отзывы в Google',
             /* ---- wypozyczalnia ---- */
             'rent.m.title': 'Прокат электровелосипедов в Кракове | -50% на первую неделю | A.V.S. Rent & Service',
+            'gal.close': "Закрыть",
+            'gal.dialog': "Увеличенное фото",
             'rent.moreKurier': "Велосипед для работы курьером — подробнее →",
             'rent.moreHours': "Почасовая аренда и идеи маршрутов →",
             'foot.offer': "Предложение",
@@ -492,6 +496,8 @@ Thursday: closed`,
             'rev.googleBtn': '★ See all Google reviews',
             /* ---- wypozyczalnia ---- */
             'rent.m.title': 'Electric Bike Rental Kraków | -50% on the first week | A.V.S. Rent & Service',
+            'gal.close': "Close",
+            'gal.dialog': "Enlarged photo",
             'rent.moreKurier': "Bike for courier work — details →",
             'rent.moreHours': "Hourly rental and route ideas →",
             'foot.offer': "Offer",

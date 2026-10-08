@@ -2,7 +2,7 @@
    A.V.S. Rent & Service — page behaviour shared by the home page and the
    landing pages (all languages). Loaded with `defer` after /i18n.js.
 
-   - gallery lightbox (.gallery-grid img)
+   - gallery lightbox (.gallery-grid .v-gallery-item buttons, keyboard accessible)
    - dataLayer events: phone_click, whatsapp_click, callback_form_submit,
      whatsapp_booking
    - "Zostaw numer - oddzwonimy" form (web3forms)
@@ -13,23 +13,31 @@
    - every plain wa.me link gets a general prefilled message in the page language
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', function () {
-    const galleryImages = document.querySelectorAll('.gallery-grid img');
+    // Gallery: each photo is a <button> (keyboard: Tab + Enter); focus moves to
+    // the close button while the lightbox is open and back to the photo after.
+    const galleryItems = document.querySelectorAll('.gallery-grid .v-gallery-item');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const closeBtn = document.getElementById('lightbox-close');
+    let opener = null;
 
     if (lightbox) {
-        galleryImages.forEach(function (img) {
-            img.addEventListener('click', function () {
-                lightboxImg.src = img.src;
+        galleryItems.forEach(function (item) {
+            item.addEventListener('click', function () {
+                const img = item.querySelector('img');
+                opener = item;
+                lightboxImg.src = img.currentSrc || img.src;
                 lightboxImg.alt = img.alt;
                 lightbox.classList.add('active');
+                closeBtn.focus();
             });
         });
 
         function closeLightbox() {
+            if (!lightbox.classList.contains('active')) return;
             lightbox.classList.remove('active');
             lightboxImg.src = '';
+            if (opener) opener.focus();
         }
 
         closeBtn.addEventListener('click', closeLightbox);
@@ -41,9 +49,10 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') {
-                closeLightbox();
-            }
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            // the close button is the only control inside: keep focus there
+            if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus(); }
         });
     }
 

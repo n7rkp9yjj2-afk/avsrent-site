@@ -545,6 +545,67 @@ body.home .v-routes-note { margin-top: 20px; font-size: 14px; color: var(--v-mut
 
 body.home .v-cta-simple { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; max-width: 760px; }
 
+/* ---------- clickable price rows + booking dialog ---------- */
+body.home .v-bookable { cursor: pointer; transition: background-color .15s ease; border-radius: 12px; }
+body.home .v-row.v-bookable { margin: 0 -12px; padding-left: 12px; padding-right: 12px; }
+body.home .v-row.v-bookable:hover { background: rgba(242, 169, 0, .12); }
+body.home .v-tariffs li.v-bookable { margin: 0 -12px; padding-left: 12px; padding-right: 12px; }
+body.home .v-tariffs li.v-bookable:hover { background: rgba(255, 255, 255, .06); }
+body.home .v-bookable:focus-visible { outline: 3px solid var(--v-accent); outline-offset: 2px; }
+body.home .v-bookable:hover .v-row-price, body.home .v-bookable:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+body.v-dlg-open { overflow: hidden; }
+.v-dlg {
+    position: fixed; inset: 0; z-index: 10002;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px; background: rgba(20, 22, 26, .6);
+}
+.v-dlg-box {
+    position: relative; width: 100%; max-width: 480px; max-height: calc(100vh - 32px); overflow-y: auto;
+    background: #FFFDF8; color: #14161A; border-radius: 20px; padding: 28px 24px 24px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, .35); font-family: var(--v-body, inherit);
+}
+.v-dlg-box h2 { font-family: var(--v-display, inherit); font-size: 28px; letter-spacing: -0.02em; margin: 0 40px 14px 0; }
+.v-dlg-close {
+    position: absolute; top: 12px; right: 12px; width: 44px; height: 44px;
+    border: 0; border-radius: 50%; background: transparent; font-size: 30px; line-height: 1; color: #14161A; cursor: pointer;
+}
+.v-dlg-close:hover { background: rgba(20, 22, 26, .06); }
+.v-dlg-opt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 14px 16px; margin-bottom: 16px; border-radius: 14px; background: #F6F1E7; border: 1px solid #E2D9C4; }
+.v-dlg-opt-name { font-size: 17px; }
+.v-dlg-opt-price { font-weight: 700; }
+.v-dlg-opt-fw { flex-basis: 100%; font-size: 13px; font-weight: 600; color: #8A5F00; }
+.v-dlg-opt-fw:empty { display: none; }
+.v-dlg-form { display: flex; flex-direction: column; gap: 12px; }
+.v-dlg-form[hidden] { display: none; }
+.v-dlg-form label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; color: #5C5F66; }
+.v-dlg-form input:not([type="checkbox"]), .v-dlg-form select, .v-dlg-form textarea {
+    min-height: 44px; padding: 8px 12px; border: 1.5px solid #E2D9C4; border-radius: 12px; background: #fff;
+    font: inherit; font-size: 16px; font-weight: 400; color: #14161A;
+}
+.v-dlg-form textarea { resize: vertical; }
+.v-dlg-form input:focus, .v-dlg-form select:focus, .v-dlg-form textarea:focus { outline: 3px solid #F2A900; outline-offset: 1px; border-color: #8A5F00; }
+.v-dlg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.v-dlg-consent { flex-direction: row !important; align-items: flex-start; gap: 10px !important; font-weight: 500 !important; line-height: 1.45; }
+.v-dlg-consent input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: #14161A; }
+.v-dlg-consent a { color: inherit; text-decoration: underline; }
+.v-dlg-bot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.v-dlg-submit { width: 100%; background: #F2A900 !important; border-color: #F2A900 !important; color: #14161A !important; font-weight: 700; }
+.v-dlg-submit:disabled { opacity: .6; cursor: wait; }
+.v-dlg-status { font-size: 14px; margin: 0; }
+.v-dlg-status:empty { display: none; }
+.v-dlg-ok { padding: 14px 16px; border-radius: 14px; background: #E8F4E8; color: #1F5F2A; font-weight: 600; margin: 4px 0 12px; }
+.v-dlg-err { color: #A3261B; }
+.v-dlg-note { font-size: 13px; color: #5C5F66; margin: 12px 0 6px; }
+.v-dlg-note[hidden] { display: none; }
+.v-dlg-wa { font-size: 14px; font-weight: 700; color: #14161A; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 480px) {
+    .v-dlg { padding: 8px; align-items: flex-end; }
+    .v-dlg-box { padding: 24px 16px 20px; max-height: calc(100vh - 16px); }
+    .v-dlg-row { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { body.home .v-bookable { transition: none; } }
+
 /* ---------- steps ---------- */
 body.home .v-steps { background: var(--v-sand); padding: 96px 0; }
 body.home .v-steps h2 { font-size: clamp(36px, 4vw, 56px); margin-bottom: 48px; }

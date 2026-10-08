@@ -22,14 +22,12 @@
     --font-body: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-
 body {
     font-family: var(--font-body);
     background-color: var(--bg);
     color: var(--ink);
     line-height: 1.6;
 }
-
 
 /* ===== HERO ===== */
 
@@ -48,7 +46,6 @@ body {
 
 }
 
-
 .logo {
 
     width: 260px;
@@ -58,8 +55,6 @@ body {
 
 }
 
-
-
 .hero h1 {
 
     text-align: center;
@@ -68,7 +63,6 @@ body {
 
 }
 
-
 .hero p {
 
     font-size: 24px;
@@ -76,9 +70,6 @@ body {
     margin: 25px 0 35px;
 
 }
-
-
-
 
 .hero-buttons {
 
@@ -91,8 +82,6 @@ body {
     justify-content: center;
 
 }
-
-
 
 .btn {
 
@@ -119,16 +108,12 @@ body {
 
 }
 
-
-
 .btn:hover {
 
     transform: translateY(-2px);
     box-shadow: var(--shadow-card);
 
 }
-
-
 
 .btn.dark {
 
@@ -138,11 +123,7 @@ body {
 
 }
 
-
-
-
 /* ===== SECTIONS ===== */
-
 
 section {
 
@@ -153,8 +134,6 @@ section {
     padding: 40px 25px;
 
 }
-
-
 
 h1, h2, h3 {
     font-family: var(--font-display);
@@ -172,12 +151,7 @@ h2 {
 
 }
 
-
-
-
-
 /* ===== ABOUT ===== */
-
 
 .about {
 
@@ -189,42 +163,13 @@ h2 {
 
 }
 
-
-
 .about p {
 
     font-size: 18px;
 
 }
 
-
-
-
-
 /* ===== SERVICES ===== */
-
-
-.services {
-
-    background: transparent;
-
-}
-
-
-
-.service-grid {
-
-    display: grid;
-
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    gap: 25px;
-
-    align-items: stretch;
-
-}
-
-
 
 .card {
 
@@ -244,8 +189,6 @@ h2 {
 
 }
 
-
-
 .card h3 {
 
     font-size: 20px;
@@ -255,8 +198,6 @@ h2 {
     margin-bottom: 15px;
 
 }
-
-
 
 .price {
 
@@ -269,15 +210,11 @@ h2 {
 
 }
 
-
-
 .card ul {
 
     padding-left: 20px;
 
 }
-
-
 
 .note {
 
@@ -289,12 +226,7 @@ h2 {
 
 }
 
-
-
-
-
 /* ===== BOOKING ===== */
-
 
 .booking {
 
@@ -306,8 +238,6 @@ h2 {
 
 }
 
-
-
 .booking p {
 
     font-size: 20px;
@@ -316,12 +246,7 @@ h2 {
 
 }
 
-
-
-
-
 /* ===== CONTACT ===== */
-
 
 .contact {
 
@@ -335,8 +260,6 @@ h2 {
 
 }
 
-
-
 .contact p {
 
     font-size:18px;
@@ -344,7 +267,6 @@ h2 {
     margin:10px;
 
 }
-
 
 .contact a {
 
@@ -356,19 +278,13 @@ h2 {
 
 }
 
-
 .contact a:hover {
 
     text-decoration: underline;
 
 }
 
-
-
-
-
 /* ===== MAP ===== */
-
 
 .map {
 
@@ -377,8 +293,6 @@ h2 {
     border-radius: var(--radius-lg);
 
 }
-
-
 
 .map iframe {
 
@@ -392,10 +306,6 @@ h2 {
 
 }
 
-
-
-
-
 footer {
 
     text-align:center;
@@ -408,22 +318,9 @@ footer {
 
 }
 
-
-
-
-
 /* ===== MOBILE ===== */
 
-
 @media(max-width:900px){
-
-
-.service-grid {
-
-    grid-template-columns:1fr;
-
-}
-
 
 .hero h1 {
 
@@ -431,20 +328,17 @@ footer {
 
 }
 
-
 .hero p {
 
     font-size:19px;
 
 }
 
-
 .logo {
 
     width:200px;
 
 }
-
 
 }
 /* ===== GALERIA ===== */
@@ -495,7 +389,6 @@ footer {
 
 }
 
-
 .ebike p {
 
     font-size: 18px;
@@ -503,8 +396,6 @@ footer {
     margin: 0 auto;
 
 }
-
-
 
 /* ===== RENTAL SECTION ===== */
 
@@ -516,8 +407,6 @@ footer {
 
 }
 
-
-
 .rental p {
 
     font-size: 18px;
@@ -526,24 +415,11 @@ footer {
 
 }
 
-
-
 .rental .price {
 
     margin: 20px 0 30px;
 
 }
-
-
-.rental-teaser-note {
-
-    font-size: 17px;
-    font-weight: 700;
-    margin: 10px 0 20px;
-
-}
-
-
 
 /* ===== IMPROVE TEXT ===== */
 
@@ -555,15 +431,9 @@ footer {
 
 }
 
-
-
-
-
 /* ===== MOBILE ADAPTATION ===== */
 
-
 @media(max-width:900px){
-
 
 .ebike,
 .rental {
@@ -573,7 +443,6 @@ footer {
 
 }
 
-
 .ebike h2,
 .rental h2 {
 
@@ -581,14 +450,12 @@ footer {
 
 }
 
-
 }
 .card p {
 
     margin-top: 15px;
 
 }
-
 
 .card .note {
 
@@ -621,8 +488,6 @@ html {
 
 }
 
-
-
 .nav-logo {
 
     font-family: var(--font-display);
@@ -630,8 +495,6 @@ html {
     font-weight: 700;
 
 }
-
-
 
 .nav-menu {
 
@@ -645,8 +508,6 @@ html {
 
 }
 
-
-
 .nav-menu a {
 
     text-decoration: none;
@@ -658,22 +519,11 @@ html {
 
 }
 
-
-
 .nav-menu a:hover {
 
     color: var(--accent-ink);
 
 }
-
-
-.nav-menu a.active-page {
-
-    text-decoration: underline;
-    text-underline-offset: 4px;
-
-}
-
 
 .nav-item-dropdown {
 
@@ -747,8 +597,6 @@ html {
     color: var(--ink);
 
 }
-
-
 
 html {
 
@@ -827,7 +675,6 @@ html {
     height:auto;
 
 }
-
 
 /* ===== MOBILE CONTACT BAR (<=768px) ===== */
 
@@ -913,27 +760,7 @@ body { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
     font-weight: 600;
 }
 
-
 /* ===== RATING BADGE ===== */
-
-.rating-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--ink);
-    color: white;
-    padding: 8px 20px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    margin: 20px 0;
-}
-
-.rating-badge:hover {
-    opacity: 0.85;
-}
-
 
 .inline-link {
     color: var(--ink);
@@ -945,128 +772,10 @@ body { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
     opacity: 0.7;
 }
 
-
 /* ===== RENTAL TYPE SWITCH ===== */
-
-.rental-switch {
-    max-width: 800px;
-}
-
-.rental-switch-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.rental-switch-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    background: var(--ink);
-    color: white;
-    text-decoration: none;
-    padding: 25px 20px;
-    border-radius: var(--radius-md);
-    text-align: center;
-    transition: 0.2s ease;
-}
-
-.rental-switch-card:hover {
-    transform: translateY(-2px);
-}
-
-.rental-switch-icon {
-    display: inline-flex;
-    color: var(--accent);
-}
-
-.rental-switch-title {
-    font-family: var(--font-display);
-    font-size: 17px;
-    font-weight: 700;
-}
-
-.rental-switch-sub {
-    font-size: 13px;
-    color: var(--accent);
-    font-weight: 600;
-}
-
-@media (max-width: 768px) {
-    .rental-switch-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
 
 /* ===== SECTION KICKER ===== */
 
-.section-kicker {
-    display: block;
-    text-align: center;
-    font-weight: 700;
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--accent-ink);
-    margin-bottom: 6px;
-}
-
-@media (max-width: 768px) {
-    .rating-badge {
-        font-size: 12px;
-        padding: 7px 16px;
-    }
-}
-.fast-service {
-
-    background: var(--surface);
-
-    padding: 40px 25px;
-
-    max-width: 900px;
-
-    margin: 40px auto;
-
-    text-align: center;
-
-    border-radius: var(--radius-lg);
-
-    box-shadow: var(--shadow-card);
-
-}
-
-
-.fast-service h2 {
-
-    margin-bottom: 20px;
-
-}
-
-
-.fast-service p {
-
-    max-width: 750px;
-
-    margin: 10px auto;
-
-    line-height: 1.6;
-
-}
-@media (max-width: 768px) {
-
-    .fast-service {
-
-        margin: 25px 15px;
-
-        padding: 30px 20px;
-
-        border-radius: var(--radius-md);
-
-    }
-
-}
 footer {
 
     background: var(--ink);
@@ -1076,7 +785,6 @@ footer {
     padding:40px 20px 20px;
 
 }
-
 
 .footer-content {
 
@@ -1092,14 +800,12 @@ footer {
 
 }
 
-
 .footer-contact,
 .footer-social {
 
     flex:1;
 
 }
-
 
 footer h3 {
 
@@ -1108,13 +814,11 @@ footer h3 {
 
 }
 
-
 footer p {
 
     margin:10px 0;
 
 }
-
 
 footer a {
 
@@ -1124,7 +828,6 @@ footer a {
 
 }
 
-
 .footer-social a {
 
     display:block;
@@ -1132,7 +835,6 @@ footer a {
     margin:12px 0;
 
 }
-
 
 .footer-bottom {
 
@@ -1147,7 +849,6 @@ footer a {
 }
 @media (max-width:768px) {
 
-
 .footer-content {
 
     flex-direction:column;
@@ -1155,7 +856,6 @@ footer a {
     text-align:center;
 
 }
-
 
 }
 .reviews {
@@ -1165,7 +865,6 @@ footer a {
     padding:50px 20px;
 
 }
-
 
 .reviews h2 {
 
@@ -1184,175 +883,9 @@ footer a {
 
 }
 
-
-.reviews-grid {
-
-    display:flex;
-
-    gap:25px;
-
-    justify-content:center;
-
-    flex-wrap:wrap;
-
-    margin-bottom:40px;
-
-}
-
-
-.review-card {
-
-    background: var(--bg);
-
-    max-width:300px;
-
-    padding:25px;
-
-    border-radius: var(--radius-md);
-
-    box-shadow: none;
-    border: 1px solid var(--line);
-
-}
-
-
-.stars {
-
-    font-size:20px;
-
-    margin-bottom:15px;
-
-}
-
-
-.review-card p {
-
-    line-height:1.5;
-
-}
-
-
 /* ===== WYPOŻYCZALNIA - PROMO ===== */
 
-.rental-hero {
-    min-height: 70vh;
-}
-
-.discount-banner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: var(--ink);
-    color: var(--accent);
-    padding: 20px 40px;
-    border-radius: var(--radius-lg);
-    margin: 20px 0;
-}
-
-.discount-amount {
-    font-family: var(--font-display);
-    font-size: 56px;
-    font-weight: 700;
-    line-height: 1;
-}
-
-.discount-text {
-    font-size: 19px;
-    font-weight: 600;
-    margin-top: 5px;
-}
-
-@media (max-width: 768px) {
-    .discount-amount {
-        font-size: 42px;
-    }
-    .discount-text {
-        font-size: 16px;
-    }
-    .discount-banner {
-        padding: 15px 25px;
-    }
-}
-
-.promo-strip {
-    max-width: 900px;
-    background: var(--ink);
-    color: var(--accent);
-    text-align: center;
-    border-radius: var(--radius-lg);
-    font-size: 19px;
-    font-weight: 600;
-}
-
-.promo-strip p {
-    margin: 0;
-}
-
-.card-img {
-    width: 100%;
-    height: 180px;
-    object-fit: contain;
-    background: #fff;
-    border-radius: var(--radius-md);
-    margin-bottom: 15px;
-}
-
-.price-sub {
-    display: block;
-    font-size: 15px;
-    font-weight: 400;
-    color: var(--muted);
-    margin-top: 5px;
-}
-
-.cennik-intro {
-    text-align: center;
-    max-width: 700px;
-    margin: 0 auto 30px;
-    font-size: 17px;
-    color: var(--muted);
-}
-
-.center-note {
-    text-align: center;
-    margin-top: 20px;
-}
-
-.card.out-of-stock .card-img {
-    opacity: 0.5;
-}
-
-.card.out-of-stock .price {
-    color: #b23a3a;
-    font-size: 20px;
-}
-
 /* ===== PROMO BANNER IMAGE (hero) ===== */
-
-.promo-banner-wrap {
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto 30px;
-}
-
-.promo-banner-img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lift);
-}
-
-@media (max-width: 768px) {
-    .promo-banner-wrap {
-        margin: 0 auto 20px;
-    }
-
-    .promo-banner-img {
-        border-radius: var(--radius-md);
-    }
-}
-
 
 /* ===== CALLBACK FORM ===== */
 
@@ -1437,7 +970,6 @@ footer a {
     color: #c0392b;
 }
 
-
 /* ===== LIGHTBOX ===== */
 
 .lightbox-overlay {
@@ -1479,106 +1011,13 @@ footer a {
     line-height: 1;
 }
 
-.lightbox-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 50px;
-    height: 50px;
-    border: none;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.15);
-    color: white;
-    font-size: 22px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.lightbox-nav:hover {
-    background: rgba(255,255,255,0.3);
-}
-
-.lightbox-prev {
-    left: 20px;
-}
-
-.lightbox-next {
-    right: 20px;
-}
-
-.lightbox-counter {
-    position: absolute;
-    bottom: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: white;
-    font-size: 15px;
-    background: rgba(0,0,0,0.45);
-    padding: 6px 16px;
-    border-radius: 20px;
-}
-
-
 /* ===== CZĘŚCI DUOTTS ===== */
-
-.part-photo {
-    cursor: pointer;
-}
-
-.price-sm {
-    font-size: 24px;
-}
 
 #czesci .card h3 {
     min-height: 2.6em;
 }
 
-
 /* ===== SHORT-TERM RENTAL ===== */
-
-.short-term-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
-    max-width: 700px;
-    margin: 0 auto;
-    align-items: stretch;
-}
-
-.tariff-list {
-    list-style: none;
-    padding: 0;
-    margin: 15px 0 0;
-    text-align: left;
-}
-
-.tariff-list li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 16px;
-}
-
-.tariff-list li:last-child {
-    border-bottom: none;
-}
-
-.tariff-list strong {
-    font-family: var(--font-display);
-    font-size: 17px;
-    font-weight: 700;
-}
-
-@media (max-width: 900px) {
-    .short-term-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
 
 /* =========================================================
    SECTION RHYTHM — utility classes to break up pages that
@@ -1589,163 +1028,16 @@ footer a {
    add .no-box to drop the white-card treatment entirely.
    ========================================================= */
 
-.section-tint {
-    background: #f2ede0;
-}
-
-.section-dark {
-    background: var(--ink);
-    color: #f2f2f2;
-}
-
-.section-dark h2 {
-    color: #fff;
-}
-
-.section-dark p {
-    color: #d8d9d3;
-}
-
-.section-dark a.inline-link {
-    color: var(--accent);
-}
-
-.section-dark .btn.dark {
-    background: var(--accent);
-    color: var(--ink);
-    border-color: var(--accent);
-}
-
-.no-box {
-    background: transparent;
-    box-shadow: none;
-    border-radius: 0;
-}
-
 /* Compact icon row — 3-4 short highlights instead of a wall of text */
-
-.icon-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 22px;
-    max-width: 1000px;
-    margin: 30px auto 0;
-    text-align: center;
-}
-
-.icon-row .icon-item {
-    background: var(--surface);
-    border-radius: var(--radius-md);
-    padding: 26px 18px;
-    box-shadow: var(--shadow-card);
-}
-
-.section-dark .icon-row .icon-item {
-    background: #202126;
-    box-shadow: none;
-    border: 1px solid #33343a;
-}
-
-.icon-row .icon-item .icon {
-    font-size: 28px;
-    margin-bottom: 10px;
-}
-
-.icon-row .icon-item h3 {
-    font-size: 16px;
-    margin-bottom: 6px;
-}
-
-.icon-row .icon-item p {
-    font-size: 14px;
-    line-height: 1.5;
-    margin: 0;
-    color: var(--muted);
-}
-
-.section-dark .icon-row .icon-item p {
-    color: #ccc;
-}
 
 /* Numbered step flow — for "how it works" style content */
 
-.step-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 22px;
-    max-width: 950px;
-    margin: 30px auto 0;
-    text-align: center;
-}
-
-.step-row .step-item {
-    position: relative;
-    padding: 30px 18px 18px;
-}
-
-.step-row .step-item .step-num {
-    position: absolute;
-    top: -14px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: var(--ink);
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.step-row .step-item p {
-    font-size: 15px;
-    line-height: 1.5;
-    margin: 6px 0 0;
-}
-
 /* Slim single-line callout banner (for small cross-sell teasers) */
-
-.callout-strip {
-    background: var(--accent-soft);
-    border-radius: var(--radius-md);
-    padding: 18px 24px;
-    max-width: 800px;
-    margin: 0 auto;
-    text-align: center;
-    font-size: 16px;
-}
-
-.callout-strip p {
-    margin: 0;
-}
-
-@media (max-width: 768px) {
-    .icon-row,
-    .step-row {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-@media (max-width: 480px) {
-    .icon-row,
-    .step-row {
-        grid-template-columns: 1fr;
-    }
-}
 
 /* Long single words (Ukrainian/Russian compounds like "електровелосипедів")
    must wrap rather than push the layout wider than the screen. */
-h1, h2, h3,
-.tile-label, .tile-sub,
-.rental-switch-title, .rental-switch-sub,
-.fs-text {
+h1, h2, h3 {
     overflow-wrap: break-word;
-}
-
-@media (max-width: 600px) {
-    .ebike-panel h2 { font-size: 24px; }
 }
 
 /* INLINE ICONS — replace emoji glyphs (phone/chat/pin/mail/clock) */
@@ -1757,9 +1049,7 @@ h1, h2, h3,
     flex-shrink: 0;
 }
 .btn .ico,
-.avs-mbar .ico,
-.rating-badge .ico,
-.rental-switch-card .ico {
+.avs-mbar .ico {
     vertical-align: 0;
     margin-right: 0;
 }

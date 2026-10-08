@@ -1,24 +1,24 @@
 /* ==========================================================================
-   A.V.S. Rent & Service — site-wide language switcher (PL / UA / RU / EN)
+   A.V.S. Rent & Service — translations (PL / UA / RU / EN)
 
-   Static, no build step. Loaded on every page with `defer`.
+   Loaded on every page with `defer`. PL is the source of truth and lives in
+   the HTML; the dictionaries below carry UA, RU and EN (a missing key falls
+   back to PL).
 
-   Markup contract:
-     - <div class="nav-lang" id="nav-lang"> with three
-       <button data-lang="pl|ua|ru"> — one per page, inside .navbar
-     - [data-i18n="key"]          -> element.innerHTML is swapped
-     - [data-i18n-ph="key"]       -> element placeholder is swapped
-     - [data-i18n-content="key"]  -> element `content` attr is swapped (meta tags)
+   Two kinds of pages:
+     - Home page: one static file per language (/, /ua/, /ru/, /en/), built by
+       `node tools/build-langs.mjs` from /index.html + these dictionaries.
+       #nav-lang holds <a data-lang> links; nothing is swapped at runtime.
+     - Privacy policy and 404: #nav-lang holds <button data-lang>; texts are
+       swapped here (innerHTML of [data-i18n], placeholder of [data-i18n-ph],
+       content of [data-i18n-content]) and site links "/#..." point to the
+       chosen language's home page.
 
-   PL is the source of truth: PL strings live in the HTML, are captured on
-   load, and are restored verbatim when the user switches back to PL. The
-   dictionaries below carry UA, RU and EN. A missing key falls back to PL,
-   so partial coverage never blanks an element.
+   Build-only markup: [data-i18n-alt] (img alt) is translated by the build.
 
-   window.avsT(key) returns the localized string for the currently selected
-   language, or null when PL is active / the key is unknown — inline page
-   scripts use it for JS-generated strings (alerts, form status) and keep
-   their own PL literal as the fallback.
+   window.avsT(key) returns the string for the page's language (<html lang>),
+   or null for PL / unknown keys — inline scripts keep their PL literal.
+   The chosen language is remembered in localStorage 'avs_lang'.
    ========================================================================== */
 (function () {
     'use strict';
@@ -56,6 +56,15 @@
             'rev.googleBtn': '★ Усі відгуки в Google',
             /* ---- wypozyczalnia ---- */
             'rent.m.title': 'Прокат електровелосипедів у Кракові | -50% на перший тиждень | A.V.S. Rent & Service',
+            'rent.m.keywords': "прокат велосипедів Краків, прокат електровелосипедів Краків, оренда велосипедів Краків, оренда електровелосипеда Краків, електровелосипед в оренду Краків, велосипед для кур'єра Краків",
+            'rent.m.ogTitle': "Прокат електровелосипедів у Кракові | -50% на перший тиждень",
+            'rent.m.ogDesc': "Прокат електровелосипедів у Кракові. Перший тиждень оренди на 50% дешевше при бронюванні від 2 тижнів.",
+            'rent.m.ogAlt': "Електровелосипеди в оренду на березі Вісли в Кракові",
+            'alt.hero': "Прокат електровелосипедів A.V.S. Rent & Service — два електровелосипеди біля води в Кракові",
+            'alt.meski': "Чоловічий електровелосипед LESS.BIKE для короткострокової оренди",
+            'alt.damski': "Жіночий електровелосипед LESS.BIKE для короткострокової оренди",
+            'alt.gal1': "Прокат електровелосипедів у Кракові",
+            'alt.gal2': "Електровелосипед з батареєю в оренду, Краків",
             'bk.weeks': "На тижні",
             'bk.hours': "Погодинно",
             'bk.from': "З якої дати",
@@ -203,6 +212,14 @@
             'rev.googleBtn': '★ Все отзывы в Google',
             /* ---- wypozyczalnia ---- */
             'rent.m.title': 'Прокат электровелосипедов в Кракове | -50% на первую неделю | A.V.S. Rent & Service',
+            'rent.m.ogTitle': "Прокат электровелосипедов в Кракове | -50% на первую неделю",
+            'rent.m.ogDesc': "Прокат электровелосипедов в Кракове. Первая неделя аренды на 50% дешевле при брони от 2 недель.",
+            'rent.m.ogAlt': "Электровелосипеды в аренду на берегу Вислы в Кракове",
+            'alt.hero': "Прокат электровелосипедов A.V.S. Rent & Service — два электровелосипеда у воды в Кракове",
+            'alt.meski': "Мужской электровелосипед LESS.BIKE для краткосрочной аренды",
+            'alt.damski': "Женский электровелосипед LESS.BIKE для краткосрочной аренды",
+            'alt.gal1': "Прокат электровелосипедов в Кракове",
+            'alt.gal2': "Электровелосипед с батареей в аренду, Краков",
             'bk.weeks': "На недели",
             'bk.hours': "На часы",
             'bk.from': "С какой даты",
@@ -351,6 +368,14 @@ Thursday: closed`,
             'rev.googleBtn': '★ See all Google reviews',
             /* ---- wypozyczalnia ---- */
             'rent.m.title': 'Electric Bike Rental Kraków | -50% on the first week | A.V.S. Rent & Service',
+            'rent.m.ogTitle': "Electric Bike Rental Kraków | -50% on the first week",
+            'rent.m.ogDesc': "Electric bike rental in Kraków. The first week is 50% off when you book 2 weeks or more.",
+            'rent.m.ogAlt': "Electric bikes for rent by the Vistula river in Kraków",
+            'alt.hero': "A.V.S. Rent & Service electric bike rental — two e-bikes by the water in Kraków",
+            'alt.meski': "Men’s LESS.BIKE e-bike for short-term rental",
+            'alt.damski': "Women’s LESS.BIKE e-bike for short-term rental",
+            'alt.gal1': "Electric bike rental in Kraków",
+            'alt.gal2': "Electric bike with battery for rent, Kraków",
             'bk.weeks': "By the week",
             'bk.hours': "By the hour",
             'bk.from': "Start date",
@@ -469,13 +494,21 @@ Thursday: closed`,
     };
 
     var LANG_HTML_ATTR = { pl: 'pl', ua: 'uk', ru: 'ru', en: 'en' };
+    var FROM_HTML = { pl: 'pl', uk: 'ua', ru: 'ru', en: 'en' };
+    var HOME = { pl: '/', ua: '/ua/', ru: '/ru/', en: '/en/' };
 
-    function currentLang() {
+    function storedLang() {
         try { return localStorage.getItem('avs_lang') || 'pl'; } catch (e) { return 'pl'; }
+    }
+    function storeLang(l) {
+        try { localStorage.setItem('avs_lang', l); } catch (e) {}
+    }
+    function currentLang() {
+        return FROM_HTML[(document.documentElement.getAttribute('lang') || 'pl').slice(0, 2)] || 'pl';
     }
 
     // Exposed for inline page scripts that build strings in JS.
-    // Returns the localized string for the active language, or null (caller keeps its PL literal).
+    // Returns the localized string for the page language, or null (caller keeps its PL literal).
     window.avsT = function (key) {
         var lang = currentLang();
         if (lang !== 'pl' && I18N[lang] && I18N[lang][key] != null) return I18N[lang][key];
@@ -488,10 +521,21 @@ Thursday: closed`,
     }
 
     ready(function () {
+        // Static per-language home pages: the HTML is already translated.
+        var langLinks = [].slice.call(document.querySelectorAll('#nav-lang a[data-lang]'));
+        if (langLinks.length) {
+            storeLang(currentLang());
+            langLinks.forEach(function (a) {
+                a.addEventListener('click', function () { storeLang(a.getAttribute('data-lang')); });
+            });
+            return;
+        }
+
         var htmlEl = document.documentElement;
         var textEls = [].slice.call(document.querySelectorAll('[data-i18n]'));
         var phEls = [].slice.call(document.querySelectorAll('[data-i18n-ph]'));
         var contentEls = [].slice.call(document.querySelectorAll('[data-i18n-content]'));
+        var homeLinks = [].slice.call(document.querySelectorAll('a[href^="/#"], a[href="/"]'));
         var langButtons = [].slice.call(document.querySelectorAll('#nav-lang button'));
 
         // Capture the PL source of truth straight from the DOM.
@@ -499,6 +543,7 @@ Thursday: closed`,
         textEls.forEach(function (el) { plText[el.getAttribute('data-i18n')] = el.innerHTML; });
         phEls.forEach(function (el) { plPh[el.getAttribute('data-i18n-ph')] = el.getAttribute('placeholder') || ''; });
         contentEls.forEach(function (el) { plContent[el.getAttribute('data-i18n-content')] = el.getAttribute('content') || ''; });
+        homeLinks.forEach(function (a) { a.setAttribute('data-href-pl', a.getAttribute('href')); });
 
         function pick(dict, plMap, key) {
             if (dict && dict[key] != null) return dict[key];
@@ -521,19 +566,22 @@ Thursday: closed`,
                 var v = pick(dict, plContent, el.getAttribute('data-i18n-content'));
                 if (v != null) el.setAttribute('content', v);
             });
+            homeLinks.forEach(function (a) {
+                a.setAttribute('href', HOME[lang] + a.getAttribute('data-href-pl').slice(1));
+            });
 
             htmlEl.setAttribute('lang', LANG_HTML_ATTR[lang] || 'pl');
             langButtons.forEach(function (b) {
                 b.classList.toggle('active', b.getAttribute('data-lang') === lang);
             });
-            try { localStorage.setItem('avs_lang', lang); } catch (e) {}
+            storeLang(lang);
         }
 
         langButtons.forEach(function (b) {
             b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); });
         });
 
-        var saved = currentLang();
+        var saved = storedLang();
         if (saved !== 'pl' && I18N[saved]) apply(saved);
     });
 })();

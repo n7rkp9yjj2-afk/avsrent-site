@@ -15,9 +15,12 @@ RewriteRule ^wypozyczalnia/?$ / [R=301,L]
 RewriteRule ^czesci-duotts/?$ https://avsserwis.pl/czesci-duotts [R=301,L]
 RewriteRule ^duotts-(.+)/?$ https://avsserwis.pl/duotts-$1 [R=301,L]
 
-# index / index.html -> korzen strony
-RewriteCond %{THE_REQUEST} \s/index(\.html)?[\s?] [NC]
-RewriteRule ^ https://avsrent.pl/ [R=301,L]
+# index / index.html -> korzen strony (takze /ua/ /ru/ /en/)
+RewriteCond %{THE_REQUEST} \s/((?:ua|ru|en)/)?index(\.html)?[\s?] [NC]
+RewriteRule ^ https://avsrent.pl/%1 [R=301,L]
+
+# /ua -> /ua/ (bez przekierowania przez http)
+RewriteRule ^(ua|ru|en)$ https://avsrent.pl/$1/ [R=301,L]
 
 # убрать .html из адresu (redirect 301, zeby nie bylo duplikatow w Google)
 RewriteCond %{THE_REQUEST} /([^.]+)\.html[\s?] [NC]

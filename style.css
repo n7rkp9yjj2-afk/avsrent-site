@@ -1767,7 +1767,8 @@ h1, h2, h3,
     gap: 6px;
     align-items: center;
 }
-.nav-lang button {
+.nav-lang button,
+.nav-lang a {
     background: transparent;
     border: 1.5px solid var(--ink);
     color: var(--ink);
@@ -1778,7 +1779,9 @@ h1, h2, h3,
     cursor: pointer;
     line-height: 1;
 }
-.nav-lang button.active {
+.nav-lang a { text-decoration: none; display: inline-block; }
+.nav-lang button.active,
+.nav-lang a.active {
     background: var(--ink);
     color: var(--accent);
     border-color: var(--ink);

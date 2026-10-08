@@ -140,7 +140,8 @@ body.home .nav-menu a {
 body.home .nav-menu a:hover { color: var(--v-accent-ink); }
 body.home .nav-right { display: flex; align-items: center; gap: 24px; }
 body.home .nav-lang { gap: 14px; }
-body.home .nav-lang button {
+body.home .nav-lang button,
+body.home .nav-lang a {
     background: none;
     border: 0;
     border-bottom: 2px solid transparent;
@@ -151,8 +152,10 @@ body.home .nav-lang button {
     font-weight: 700;
     color: var(--v-muted);
 }
-body.home .nav-lang button:hover { color: var(--v-ink); }
-body.home .nav-lang button.active {
+body.home .nav-lang button:hover,
+body.home .nav-lang a:hover { color: var(--v-ink); }
+body.home .nav-lang button.active,
+body.home .nav-lang a.active {
     background: none;
     color: var(--v-ink);
     border-bottom-color: var(--v-accent);

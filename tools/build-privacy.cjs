@@ -13,9 +13,9 @@ const path = require('path');
 
 /* ====== EDIT ME ====== */
 const FIRMA = {
-    name: '[uzupełnić: pełna nazwa firmy / imię i nazwisko przedsiębiorcy]',
-    nip: '[uzupełnić NIP]',
-    regon: '[uzupełnić REGON]',
+    name: 'Vitalii Kovalevskyi - a.v.s.rent',
+    nip: '675-181-57-63',
+    regon: '542130987',
     address: 'ul. Na Szaniec 6, 31-560 Kraków',
     email: 'a.v.s.serwis@gmail.com',
     phone: '+48 690 202 665',

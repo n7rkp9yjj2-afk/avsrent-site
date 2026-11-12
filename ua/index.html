@@ -9,7 +9,7 @@
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
 gtag('set','ads_data_redaction',true);
-try{var c=JSON.parse(localStorage.getItem('avs_consent'));if(c&&c.v===1&&c.all){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}}catch(e){}
+try{var c=JSON.parse(localStorage.getItem('avs_consent'));if(c&&(c.v===1||c.v===2)&&Date.now()-Date.parse(c.ts)<31536e6){var a=c.v===1?c.all:c.analytics,m=c.v===1?c.all:c.marketing;gtag('consent','update',{analytics_storage:a?'granted':'denied',ad_storage:m?'granted':'denied',ad_user_data:m?'granted':'denied',ad_personalization:m?'granted':'denied'});}}catch(e){}
 </script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -56,13 +56,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:description" data-i18n-content="rent.m.ogDesc" content="Прокат електровелосипедів у Кракові. Перший тиждень оренди на 50% дешевше при бронюванні від 2 тижнів.">
 <meta name="twitter:image" content="https://avsrent.pl/images/og-cover.jpg">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=76">
-<link rel="stylesheet" href="/home.css?v=9">
-<script defer src="/i18n.js?v=14"></script>
-<script defer src="/consent.js?v=1"></script>
+<link rel="preload" href="/fonts/bricolage-grotesque-500-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=1">
+<link rel="stylesheet" href="/style.css?v=77">
+<link rel="stylesheet" href="/home.css?v=10">
+<script defer src="/i18n.js?v=15"></script>
+<script defer src="/consent.js?v=2"></script>
 
 <script type="application/ld+json">
 {
@@ -568,6 +568,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     </div>
 
+    <p class="v-reviews-note" data-i18n="rev.note">Цитати взято з відгуків у Google Maps без змін. Ми не перевіряємо, чи користувалися автори нашими послугами – усі відгуки можна прочитати в Google.</p>
+
+
 </div>
 </section>
 
@@ -604,10 +607,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
             <input type="tel" id="callback-phone" name="phone" placeholder="Ваш номер телефону" aria-label="Numer telefonu" data-i18n-ph="rent.cbPhonePh" required>
 
-            <label class="consent-label">
-                <input type="checkbox" id="callback-consent" name="consent" required>
-                <span data-i18n="rent.cbConsent">Погоджуюся на обробку моїх персональних даних для зворотного контакту згідно з <a href="/polityka-prywatnosci" target="_blank">політикою конфіденційності</a>.</span>
-            </label>
+            <p class="consent-label consent-info" data-i18n="rent.cbConsent">Надсилаючи форму, ви передаєте дані лише для того, щоб ми могли відповісти на ваш запит. Деталі та ваші права: <a href="/polityka-prywatnosci" target="_blank">політика конфіденційності</a>.</p>
 
             <button type="submit" class="v-btn" id="callback-submit-btn" data-i18n="rent.cbSubmit">Замовити дзвінок</button>
 
@@ -677,6 +677,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="v-footer-bottom">
+    <!--firma--><span class="firma-dane">[uzupełnić: pełna nazwa firmy / imię i nazwisko przedsiębiorcy] · NIP [uzupełnić NIP] · REGON [uzupełnić REGON]</span><!--/firma-->
+   
         <span>© 2026 A.V.S. Rent &amp; Service</span>
         <a href="/polityka-prywatnosci" data-i18n="foot.privacy">Політика конфіденційності</a>
     </div>
@@ -697,7 +699,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <img src="" alt="" id="lightbox-img">
 </div>
 
-<script defer src="/site.js?v=3"></script>
+<script defer src="/site.js?v=4"></script>
 
 </body>
 </html>

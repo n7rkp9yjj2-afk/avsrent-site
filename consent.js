@@ -18,7 +18,9 @@
 
    The banner carries its own PL/UA/RU/EN strings and follows <html lang>,
    which /i18n.js sets when the visitor switches language.
-   Choice is stored in localStorage 'avs_consent' = {v:1, all:true|false, ts}.
+   Choice is stored in localStorage 'avs_consent' = {v:2, analytics, marketing, maps, ts}
+   and expires after 12 months (v:1 {all} from the first version is still honoured).
+   analytics -> analytics_storage; marketing -> ad_* storage + Meta Pixel; maps -> Google Maps.
    ========================================================================== */
 (function () {
     'use strict';
@@ -37,7 +39,13 @@
             settings: 'Ustawienia cookies',
             mapText: 'Mapa Google jest wyłączona do czasu zgody na pliki cookies.',
             mapShow: 'Pokaż mapę',
-            mapOpen: 'Otwórz w Google Maps'
+            mapOpen: 'Otwórz w Google Maps',
+            custom: 'Dostosuj',
+            save: 'Zapisz wybór',
+            nec: 'Niezbędne (język, zapamiętanie wyboru) – zawsze włączone',
+            stat: 'Statystyka (Google Analytics)',
+            mkt: 'Marketing (Google Ads, Meta Pixel)',
+            mapLabel: 'Mapa Google'
         },
         uk: {
             title: 'Файли cookies',
@@ -48,7 +56,13 @@
             settings: 'Налаштування cookies',
             mapText: 'Карту Google вимкнено до згоди на cookies.',
             mapShow: 'Показати карту',
-            mapOpen: 'Відкрити в Google Maps'
+            mapOpen: 'Відкрити в Google Maps',
+            custom: 'Налаштувати',
+            save: 'Зберегти вибір',
+            nec: 'Необхідні (мова, збереження вибору) – завжди увімкнені',
+            stat: 'Статистика (Google Analytics)',
+            mkt: 'Маркетинг (Google Ads, Meta Pixel)',
+            mapLabel: 'Карта Google'
         },
         ru: {
             title: 'Файлы cookies',
@@ -59,7 +73,13 @@
             settings: 'Настройки cookies',
             mapText: 'Карта Google отключена до согласия на cookies.',
             mapShow: 'Показать карту',
-            mapOpen: 'Открыть в Google Maps'
+            mapOpen: 'Открыть в Google Maps',
+            custom: 'Настроить',
+            save: 'Сохранить выбор',
+            nec: 'Необходимые (язык, сохранение выбора) – всегда включены',
+            stat: 'Статистика (Google Analytics)',
+            mkt: 'Маркетинг (Google Ads, Meta Pixel)',
+            mapLabel: 'Карта Google'
         },
         en: {
             title: 'Cookies',
@@ -70,7 +90,13 @@
             settings: 'Cookie settings',
             mapText: 'Google Maps is disabled until you accept cookies.',
             mapShow: 'Show map',
-            mapOpen: 'Open in Google Maps'
+            mapOpen: 'Open in Google Maps',
+            custom: 'Customize',
+            save: 'Save choice',
+            nec: 'Necessary (language, remembering your choice) – always on',
+            stat: 'Statistics (Google Analytics)',
+            mkt: 'Marketing (Google Ads, Meta Pixel)',
+            mapLabel: 'Google Maps'
         }
     };
 
@@ -80,12 +106,19 @@
     }
     function t(k) { return T[lang()][k]; }
 
+    var MAX_AGE = 365 * 24 * 3600 * 1000;   // ask again after 12 months
     function read() {
-        try { var c = JSON.parse(localStorage.getItem(KEY)); return c && c.v === 1 ? c : null; }
-        catch (e) { return null; }
+        try {
+            var c = JSON.parse(localStorage.getItem(KEY));
+            if (!c || (c.v !== 1 && c.v !== 2)) return null;
+            var ts = Date.parse(c.ts);
+            if (!ts || Date.now() - ts > MAX_AGE) return null;
+            if (c.v === 1) return { analytics: !!c.all, marketing: !!c.all, maps: !!c.all, ts: c.ts };
+            return { analytics: !!c.analytics, marketing: !!c.marketing, maps: !!c.maps, ts: c.ts };
+        } catch (e) { return null; }
     }
-    function write(all) {
-        try { localStorage.setItem(KEY, JSON.stringify({ v: 1, all: all, ts: new Date().toISOString() })); }
+    function write(c) {
+        try { localStorage.setItem(KEY, JSON.stringify({ v: 2, analytics: !!c.analytics, marketing: !!c.marketing, maps: !!c.maps, ts: new Date().toISOString() })); }
         catch (e) {}
     }
 
@@ -160,13 +193,31 @@
         banner.innerHTML =
             '<p class="avs-consent-title" id="avs-consent-title"></p>' +
             '<p class="avs-consent-text"><span data-k="text"></span> <a href="/polityka-prywatnosci" data-k="policy"></a></p>' +
+            '<div class="avs-consent-panel" hidden>' +
+                '<label><input type="checkbox" checked disabled> <span data-k="nec"></span></label>' +
+                '<label><input type="checkbox" data-opt="analytics"> <span data-k="stat"></span></label>' +
+                '<label><input type="checkbox" data-opt="marketing"> <span data-k="mkt"></span></label>' +
+                '<label><input type="checkbox" data-opt="maps"> <span data-k="mapLabel"></span></label>' +
+                '<button type="button" class="avs-consent-btn" data-choice="save" data-k="save"></button>' +
+            '</div>' +
             '<div class="avs-consent-btns">' +
                 '<button type="button" class="avs-consent-btn" data-choice="all" data-k="all"></button>' +
                 '<button type="button" class="avs-consent-btn" data-choice="necessary" data-k="necessary"></button>' +
+                '<button type="button" class="avs-consent-btn avs-consent-ghost" data-choice="custom" data-k="custom" aria-expanded="false"></button>' +
             '</div>';
         banner.querySelector('.avs-consent-title').setAttribute('data-k', 'title');
         [].forEach.call(banner.querySelectorAll('[data-choice]'), function (b) {
-            b.addEventListener('click', function () { choose(b.getAttribute('data-choice') === 'all'); });
+            b.addEventListener('click', function () {
+                var k = b.getAttribute('data-choice');
+                if (k === 'all') choose({ analytics: true, marketing: true, maps: true });
+                else if (k === 'necessary') choose({ analytics: false, marketing: false, maps: false });
+                else if (k === 'custom') togglePanel();
+                else if (k === 'save') {
+                    var o = {};
+                    [].forEach.call(banner.querySelectorAll('[data-opt]'), function (i) { o[i.getAttribute('data-opt')] = i.checked; });
+                    choose(o);
+                }
+            });
         });
         document.body.appendChild(banner);
     }
@@ -184,8 +235,22 @@
         });
     }
 
+    function togglePanel(show) {
+        var p = banner.querySelector('.avs-consent-panel');
+        var btn = banner.querySelector('[data-choice="custom"]');
+        var want = typeof show === 'boolean' ? show : p.hidden;
+        p.hidden = !want;
+        btn.setAttribute('aria-expanded', want ? 'true' : 'false');
+    }
+    function syncPanel() {
+        var c = read() || { analytics: false, marketing: false, maps: false };
+        [].forEach.call(banner.querySelectorAll('[data-opt]'), function (i) { i.checked = !!c[i.getAttribute('data-opt')]; });
+    }
+
     function open() {
         lastFocus = document.activeElement;
+        syncPanel();
+        togglePanel(false);
         banner.hidden = false;
         document.body.classList.add('avs-consent-open');
         var first = banner.querySelector('[data-choice="all"]');
@@ -197,24 +262,22 @@
         if (lastFocus && lastFocus.hasAttribute && lastFocus.hasAttribute('data-consent-open')) lastFocus.focus();
     }
 
-    function choose(all) {
+    function choose(c) {
         var prev = read();
-        write(all);
-        var v = all ? 'granted' : 'denied';
+        write(c);
+        var a = c.analytics ? 'granted' : 'denied', m = c.marketing ? 'granted' : 'denied';
         gtag('consent', 'update', {
-            ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v
+            analytics_storage: a, ad_storage: m, ad_user_data: m, ad_personalization: m
         });
-        window.dataLayer.push({ event: 'consent_update', consent_all: all });
-        if (all) {
-            loadPixel();
-            maps.forEach(loadMap);
-        } else {
-            if (window.fbq) window.fbq('consent', 'revoke');
-            clearTrackingCookies();
-            // Tags that already ran keep running until the next page load.
-            if (prev && prev.all) { close(); location.reload(); return; }
-        }
+        window.dataLayer.push({ event: 'consent_update', consent_analytics: !!c.analytics, consent_marketing: !!c.marketing, consent_maps: !!c.maps });
+        if (c.marketing) loadPixel();
+        else if (window.fbq) window.fbq('consent', 'revoke');
+        if (c.maps) maps.forEach(loadMap);
+        var revoked = prev && ((prev.analytics && !c.analytics) || (prev.marketing && !c.marketing) || (prev.maps && !c.maps));
+        if (!c.analytics || !c.marketing) clearTrackingCookies();
         close();
+        // Tags/maps that already ran keep running until the next page load.
+        if (revoked) location.reload();
     }
 
     function addFooterLinks() {
@@ -247,6 +310,13 @@
 '.avs-consent-btn{flex:1 1 180px;min-height:46px;padding:10px 16px;border-radius:12px;border:2px solid #14161A;' +
 'background:#14161A;color:#fff;font:inherit;font-weight:600;cursor:pointer}' +
 '.avs-consent-btn:hover{background:#2a2d33}' +
+'.avs-consent-ghost{background:transparent;color:#14161A}' +
+'.avs-consent-ghost:hover{background:#EBE3D0}' +
+'.avs-consent-panel{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}' +
+'.avs-consent-panel[hidden]{display:none}' +
+'.avs-consent-panel label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}' +
+'.avs-consent-panel input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:#14161A}' +
+'.avs-consent-panel .avs-consent-btn{margin-top:6px;flex:none}' +
 '.avs-consent-btn:focus-visible,.avs-consent-link:focus-visible,.avs-map-ph button:focus-visible{outline:3px solid #F2A900;outline-offset:2px}' +
 'body.avs-consent-open .phone-fixed,body.avs-consent-open .whatsapp-fixed{visibility:hidden}' +
 '.avs-consent-link{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}' +
@@ -264,13 +334,13 @@
 
     function init() {
         var c = read();
-        var granted = !!(c && c.all);
+        var granted = !!(c && c.maps);
         injectCss();
         buildBanner();
         initMaps(granted);
         addFooterLinks();
         translate();
-        if (granted) loadPixel();
+        if (c && c.marketing) loadPixel();
         if (!c) open();
 
         // /i18n.js flips <html lang> on language switch — follow it.

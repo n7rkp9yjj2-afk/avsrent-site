@@ -909,3 +909,12 @@ body.home .v-footer-bottom {
     body.home .v-btn:hover { transform: none; }
     body.home .v-bike { transition: none; }
 }
+
+/* company data line in footer (UŚUDE art. 5) */
+.firma-dane{display:block;flex-basis:100%;font-size:13px;opacity:.75;margin:0 0 6px}
+
+/* form notice instead of consent checkbox */
+.v-dlg-consent { margin: 0; font-size: 13px; color: #5c564a; }
+body.home .v-form-card .consent-info { margin: 0; line-height: 1.45; }
+
+.v-reviews-note { margin: 22px 0 0; font-size: 13px; opacity: .7; max-width: 640px; }

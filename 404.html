@@ -8,7 +8,7 @@
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
 gtag('set','ads_data_redaction',true);
-try{var c=JSON.parse(localStorage.getItem('avs_consent'));if(c&&c.v===1&&c.all){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}}catch(e){}
+try{var c=JSON.parse(localStorage.getItem('avs_consent'));if(c&&(c.v===1||c.v===2)&&Date.now()-Date.parse(c.ts)<31536e6){var a=c.v===1?c.all:c.analytics,m=c.v===1?c.all:c.marketing;gtag('consent','update',{analytics_storage:a?'granted':'denied',ad_storage:m?'granted':'denied',ad_user_data:m?'granted':'denied',ad_personalization:m?'granted':'denied'});}}catch(e){}
 </script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -31,12 +31,10 @@ Strona nie została znaleziona (404) | A.V.S. Rent & Service
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=76">
-<script defer src="/i18n.js?v=14"></script>
-<script defer src="/consent.js?v=1"></script>
+<link rel="stylesheet" href="/fonts/fonts.css?v=1">
+<link rel="stylesheet" href="/style.css?v=77">
+<script defer src="/i18n.js?v=15"></script>
+<script defer src="/consent.js?v=2"></script>
 </head>
 
 
@@ -150,6 +148,8 @@ Zadzwoń lub napisz do nas - chętnie pomożemy.
 </div>
 
 <div class="footer-bottom">
+    <!--firma--><span class="firma-dane">[uzupełnić: pełna nazwa firmy / imię i nazwisko przedsiębiorcy] · NIP [uzupełnić NIP] · REGON [uzupełnić REGON]</span><!--/firma-->
+   
     © 2026 A.V.S. Rent & Service
     ·
     <a href="/polityka-prywatnosci" data-i18n="foot.privacy">Polityka prywatności</a>

@@ -1082,3 +1082,6 @@ h1, h2, h3 {
 @media (max-width: 768px) {
     .nav-lang { order: 3; }
 }
+
+/* company data line in footer (UŚUDE art. 5) */
+.firma-dane{display:block;flex-basis:100%;font-size:13px;opacity:.75;margin:0 0 6px}

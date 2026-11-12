@@ -8,7 +8,7 @@
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
 gtag('set','ads_data_redaction',true);
-try{var c=JSON.parse(localStorage.getItem('avs_consent'));if(c&&c.v===1&&c.all){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}}catch(e){}
+try{var c=JSON.parse(localStorage.getItem('avs_consent'));if(c&&(c.v===1||c.v===2)&&Date.now()-Date.parse(c.ts)<31536e6){var a=c.v===1?c.all:c.analytics,m=c.v===1?c.all:c.marketing;gtag('consent','update',{analytics_storage:a?'granted':'denied',ad_storage:m?'granted':'denied',ad_user_data:m?'granted':'denied',ad_personalization:m?'granted':'denied'});}}catch(e){}
 </script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -22,7 +22,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title data-i18n="priv.m.title">
-Polityka prywatności | A.V.S. Rent & Service
+Polityka prywatności | A.V.S. Rent &amp; Service
 </title>
 
 <meta name="robots" content="noindex, follow">
@@ -33,12 +33,10 @@ Polityka prywatności | A.V.S. Rent & Service
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=76">
-<script defer src="/i18n.js?v=14"></script>
-<script defer src="/consent.js?v=1"></script>
+<link rel="stylesheet" href="/fonts/fonts.css?v=1">
+<link rel="stylesheet" href="/style.css?v=77">
+<script defer src="/i18n.js?v=15"></script>
+<script defer src="/consent.js?v=2"></script>
 </head>
 
 
@@ -86,88 +84,65 @@ Polityka prywatności
 </h1>
 
 <p data-i18n="priv.intro">
-Niniejsza polityka prywatności określa zasady przetwarzania danych osobowych
-Użytkowników serwisu avsrent.pl, prowadzonego przez A.V.S. Rent &amp; Service
-z siedzibą w Krakowie, ul. Na Szaniec 6.
+Ta polityka wyjaśnia, jak przetwarzamy dane osobowe osób korzystających ze strony avsrent.pl i kontaktujących się z nami w sprawie wynajmu rowerów.
 </p>
 
-<h2 data-i18n="priv.h2a">
+<p><small data-i18n="priv.upd">Ostatnia aktualizacja: 12.11.2026</small></p>
+
+<h2 data-i18n="priv.h1">
 Administrator danych
 </h2>
 
-<p data-i18n="priv.pa">
-Administratorem danych osobowych jest A.V.S. Rent &amp; Service, ul. Na Szaniec 6,
-Kraków. Kontakt: <a href="mailto:a.v.s.serwis@gmail.com">a.v.s.serwis@gmail.com</a>,
-tel. <a href="tel:+48690202665">+48 690 202 665</a>.
-</p>
+<div data-i18n="priv.b1">
+<p>Administratorem Twoich danych osobowych jest <strong>[uzupełnić: pełna nazwa firmy / imię i nazwisko przedsiębiorcy]</strong>, ul. Na Szaniec 6, 31-560 Kraków, NIP [uzupełnić NIP], REGON [uzupełnić REGON], prowadzący działalność pod marką A.V.S. Rent &amp; Service / A.V.S. Serwis Rowerowy.</p><p>Kontakt w sprawach danych osobowych: <a href="mailto:a.v.s.serwis@gmail.com">a.v.s.serwis@gmail.com</a>, tel. <a href="tel:+48690202665">+48 690 202 665</a>. Nie powoływaliśmy inspektora ochrony danych.</p>
+</div>
 
-<h2 data-i18n="priv.h2b">
-Jakie dane zbieramy
+<h2 data-i18n="priv.h2">
+Jakie dane, w jakim celu i jak długo
 </h2>
 
-<p data-i18n="priv.pb">
-Poprzez formularz kontaktowy "Zostaw numer - oddzwonimy" zbieramy imię (opcjonalnie)
-oraz numer telefonu. Dane te są wykorzystywane wyłącznie w celu kontaktu
-zwrotnego związanego z zapytaniem o wynajem lub serwis rowerowy.
-</p>
+<div data-i18n="priv.b2">
+<ul><li><strong>Zapytania i rezerwacje</strong> (formularze „Oddzwonimy” i „Rezerwacja”, telefon, WhatsApp, e-mail). Dane: imię (opcjonalnie), numer telefonu, wybrany wariant i termin, treść wiadomości. Cel: odpowiedź na zapytanie, przygotowanie oferty i potwierdzenie rezerwacji. Podstawa: art. 6 ust. 1 lit. b RODO (działania przed zawarciem umowy na Twoje żądanie) oraz lit. f (nasz uzasadniony interes: obsługa zapytań). Okres: do 12 miesięcy od ostatniego kontaktu.</li><li><strong>Umowa najmu</strong>. Dane: imię i nazwisko, adres, dane dokumentu tożsamości i numer PESEL (lub inny numer identyfikacyjny), telefon, e-mail, informacje o przebiegu najmu i płatnościach. Cel: zawarcie i wykonanie umowy, weryfikacja tożsamości najemcy, zabezpieczenie roszczeń (np. z tytułu uszkodzenia lub niezwrócenia roweru), rozliczenia. Podstawa: art. 6 ust. 1 lit. b, c (obowiązki podatkowe i księgowe) i f (dochodzenie i obrona roszczeń) RODO. Okres: czas trwania umowy, a potem do upływu terminu przedawnienia roszczeń; dokumenty księgowe – 5 lat od końca roku podatkowego. Dane identyfikacyjne przechowujemy w postaci zaszyfrowanej.</li><li><strong>Statystyka i reklama</strong> – opisane w części „Pliki cookies”.</li></ul><p>Podanie danych jest dobrowolne, ale bez nich nie możemy odpowiedzieć na zapytanie ani zawrzeć umowy. Nie podejmujemy decyzji w sposób zautomatyzowany.</p>
+</div>
 
-<h2 data-i18n="priv.h2c">
-Cel i podstawa przetwarzania
-</h2>
-
-<p data-i18n="priv.pc">
-Dane przetwarzane są w celu udzielenia odpowiedzi na zapytanie oraz przygotowania
-oferty wynajmu lub serwisu roweru, na podstawie art. 6 ust. 1 lit. a i b RODO
-(zgoda oraz działania podejmowane przed zawarciem umowy, na żądanie osoby,
-której dane dotyczą).
-</p>
-
-<h2 data-i18n="priv.h2d">
-Okres przechowywania danych
-</h2>
-
-<p data-i18n="priv.pd">
-Dane przechowywane są przez okres niezbędny do obsługi zapytania, nie dłużej
-niż 12 miesięcy od ostatniego kontaktu, chyba że dłuższy okres wynika
-z obowiązujących przepisów prawa.
-</p>
-
-<h2 data-i18n="priv.h2e">
-Prawa Użytkownika
-</h2>
-
-<p data-i18n="priv.pe">
-Osobie, której dane dotyczą, przysługuje prawo dostępu do danych, ich sprostowania,
-usunięcia, ograniczenia przetwarzania, przenoszenia danych oraz wniesienia
-sprzeciwu wobec przetwarzania, a także prawo wniesienia skargi do Prezesa
-Urzędu Ochrony Danych Osobowych. Zgodę na przetwarzanie danych można wycofać
-w dowolnym momencie, kontaktując się z administratorem danymi podanymi powyżej.
-</p>
-
-<h2 data-i18n="priv.h2f">
+<h2 data-i18n="priv.h3">
 Odbiorcy danych
 </h2>
 
-<p data-i18n="priv.pf">
-Dane przekazywane przez formularz kontaktowy są obsługiwane za pośrednictwem
-usługi Web3Forms, działającej jako podmiot przetwarzający dane w celu
-dostarczenia wiadomości do administratora.
-</p>
+<div data-i18n="priv.b3">
+<p>Dane mogą otrzymywać podmioty, którym powierzamy ich przetwarzanie, oraz inni odbiorcy:</p><ul><li>dostawcy hostingu strony: OVH SAS (Francja);</li><li>Web3Forms – usługa dostarczająca do nas wiadomości z formularzy;</li><li>dostawcy hostingu i kopii zapasowych naszych systemów (serwery w UE);</li><li>Meta Platforms Ireland Ltd. (WhatsApp) – gdy piszesz do nas przez WhatsApp; Google Ireland Ltd. i Meta Platforms Ireland Ltd. – narzędzia statystyczne i reklamowe, wyłącznie za Twoją zgodą;</li><li>w razie potrzeby: biuro rachunkowe, doradcy prawni, a także organy publiczne, gdy wymagają tego przepisy.</li></ul>
+</div>
 
-<h2 data-i18n="priv.h2g">
-Pliki cookies
+<h2 data-i18n="priv.h4">
+Przekazywanie danych poza EOG
 </h2>
 
-<div data-i18n="priv.pg">
-<p>Serwis korzysta z plików cookies i podobnych technologii (pamięć przeglądarki).</p>
-<ul>
-<li><strong>Niezbędne</strong> – zapamiętanie wybranego języka strony oraz Twojej decyzji w sprawie cookies. Nie wymagają zgody.</li>
-<li><strong>Statystyczne</strong> – Google Tag Manager i Google Analytics: liczba odwiedzin i sposób korzystania ze strony.</li>
-<li><strong>Marketingowe</strong> – Google Ads i Meta Pixel (Facebook, Instagram): pomiar skuteczności reklam i wyświetlanie reklam osobom, które odwiedziły stronę.</li>
-<li><strong>Mapa Google</strong> – interaktywna mapa z naszą lokalizacją; Google może przy tym zapisywać własne pliki cookies.</li>
-</ul>
-<p>Narzędzia statystyczne, marketingowe i mapa działają wyłącznie za Twoją zgodą (art. 6 ust. 1 lit. a RODO), wyrażoną przyciskiem „Akceptuję wszystkie” w banerze. Bez zgody Meta Pixel i mapa nie są ładowane, a narzędzia Google działają w trybie ograniczonym (Consent Mode), bez zapisywania plików cookies. Dostawcami są Google Ireland Ltd. oraz Meta Platforms Ireland Ltd.; dane mogą być przekazywane do USA na podstawie Data Privacy Framework lub standardowych klauzul umownych.</p>
-<p>Zgodę możesz w każdej chwili zmienić lub wycofać, klikając „Ustawienia cookies” w stopce strony, a także usuwając pliki cookies w ustawieniach przeglądarki. Wycofanie zgody nie wpływa na zgodność z prawem przetwarzania dokonanego przed jej wycofaniem.</p>
+<div data-i18n="priv.b4">
+<p>Część dostawców (Google, Meta, Cloudflare, Web3Forms) może przetwarzać dane w USA. Opieramy się wtedy na decyzji Komisji Europejskiej o odpowiednim stopniu ochrony (Data Privacy Framework) albo na standardowych klauzulach umownych. Kopię zabezpieczeń możesz uzyskać, pisząc na a.v.s.serwis@gmail.com.</p>
+</div>
+
+<h2 data-i18n="priv.h5">
+Pliki cookies i podobne technologie
+</h2>
+
+<div data-i18n="priv.b5">
+<p>Do działania strony wystarczą dane niezbędne (zapamiętanie wybranego języka i Twojego wyboru w sprawie cookies) – nie wymagają zgody. Pozostałe narzędzia uruchamiamy tylko za zgodą, którą możesz wyrazić osobno dla każdej kategorii (art. 6 ust. 1 lit. a RODO i art. 173 Prawa telekomunikacyjnego):</p><ul><li><strong>Statystyka</strong> – Google Tag Manager i Google Analytics: liczba odwiedzin i sposób korzystania ze strony.</li><li><strong>Marketing</strong> – Google Ads i Meta Pixel (Facebook, Instagram): pomiar skuteczności reklam i wyświetlanie reklam osobom, które odwiedziły stronę.</li><li><strong>Mapa Google</strong> – interaktywna mapa z naszą lokalizacją; Google może zapisywać własne pliki cookies.</li></ul><p>Bez zgody Meta Pixel i mapa nie są ładowane, a narzędzia Google działają w trybie ograniczonym (Consent Mode), bez zapisywania plików cookies. Czcionki strony serwujemy z własnego serwera. Zgoda obowiązuje 12 miesięcy; możesz ją zmienić lub wycofać w każdej chwili przyciskiem „Ustawienia cookies” w stopce strony oraz usuwając cookies w przeglądarce. Wycofanie zgody nie wpływa na zgodność z prawem przetwarzania sprzed jej wycofania.</p>
+</div>
+
+<h2 data-i18n="priv.h6">
+Twoje prawa
+</h2>
+
+<div data-i18n="priv.b6">
+<p>Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz sprzeciwu wobec przetwarzania opartego na naszym uzasadnionym interesie (art. 15–21 RODO). Jeśli przetwarzamy dane na podstawie zgody, możesz ją wycofać w każdej chwili. Masz też prawo wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa). Aby skorzystać z praw, napisz na <a href="mailto:a.v.s.serwis@gmail.com">a.v.s.serwis@gmail.com</a>.</p>
+</div>
+
+<h2 data-i18n="priv.h7">
+Zmiany polityki
+</h2>
+
+<div data-i18n="priv.b7">
+<p>Politykę aktualizujemy, gdy zmienia się sposób przetwarzania danych lub przepisy. Aktualna wersja jest zawsze na tej stronie.</p>
 </div>
 
 </section>
@@ -202,6 +177,8 @@ Pliki cookies
 </div>
 
 <div class="footer-bottom">
+    <!--firma--><span class="firma-dane">[uzupełnić: pełna nazwa firmy / imię i nazwisko przedsiębiorcy] · NIP [uzupełnić NIP] · REGON [uzupełnić REGON]</span><!--/firma-->
+   
     © 2026 A.V.S. Rent & Service
 </div>
 

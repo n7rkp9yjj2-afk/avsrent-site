@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded', function () {
         'gal.close': 'Zamknij',
         'rent.jsSending': 'Wysyłanie...',
         'rent.jsErr': 'Coś poszło nie tak. Spróbuj ponownie lub zadzwoń: +48 690 202 665.',
-        'rent.cbConsent': 'Zgadzam się na przetwarzanie moich danych osobowych w celu kontaktu zwrotnego, zgodnie z <a href="/polityka-prywatnosci" target="_blank">polityką prywatności</a>.'
+        'rent.cbConsent': 'Wysyłając formularz, przekazujesz dane tylko po to, byśmy mogli odpowiedzieć na Twoje zapytanie. Szczegóły i Twoje prawa: <a href="/polityka-prywatnosci" target="_blank">polityka prywatności</a>.'
     };
     function bt(k) { return T(k, BF[k]); }
     function num0(el) { return parseInt((el.textContent || '').replace(/[^0-9]/g, ''), 10) || 0; }
@@ -293,7 +293,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     : '<label><span data-f="time"></span><input type="time" name="time" min="11:00" max="19:00" step="900"></label>') +
                 '</div>' +
                 '<label><span data-f="comment"></span><textarea name="comment" rows="2"></textarea></label>' +
-                '<label class="v-dlg-consent"><input type="checkbox" name="consent" required> <span data-f="consent"></span></label>' +
+                '<p class="v-dlg-consent"><span data-f="consent"></span></p>' +
                 '<input type="text" name="botcheck" class="v-dlg-bot" tabindex="-1" autocomplete="off" aria-hidden="true">' +
                 '<button type="submit" class="v-btn v-dlg-submit"></button>' +
                 '<p class="v-dlg-status" aria-live="polite"></p>' +

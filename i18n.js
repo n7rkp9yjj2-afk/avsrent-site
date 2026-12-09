@@ -57,6 +57,13 @@
             'rev.googleBtn': '★ Усі відгуки в Google',
             /* ---- wypozyczalnia ---- */
             'rent.m.title': 'Прокат електровелосипедів у Кракові | -50% на перший тиждень | A.V.S. Rent & Service',
+            'aria.mode': "Тип оренди",
+            'aria.option': "Варіант",
+            'aria.contact': "Контакти",
+            'aria.name': "Ім’я",
+            'aria.phone': "Номер телефону",
+            'aria.map': "Карта Google",
+            'bf.month': "Оренда на місяць: -15% — точну ціну підтвердимо.",
             'bf.title': "Бронювання велосипеда",
             'bf.name': "Ім’я",
             'bf.phone': "Телефон",
@@ -80,16 +87,16 @@
             'foot.offer': "Пропозиція",
             'foot.kurier': "Велосипед для кур’єра",
             'foot.hourly': "Погодинна оренда",
-            'kur.m.title': "Електровелосипед для кур’єра в Кракові – від 100 zł/тиждень | A.V.S. Rent & Service",
-            'kur.m.desc': "Оренда електровелосипеда для роботи кур’єром у Кракові (Glovo, Wolt, Uber Eats). Запас ходу понад 200 км, тримач для телефона, власний сервіс і підмінний велосипед. Перший тиждень -50%, місяць -15%.",
+            'kur.m.title': "Електровелосипед для кур’єра в Кракові – від 200 zł/тиждень, 1-й тиждень -50% | A.V.S. Rent & Service",
+            'kur.m.desc': "Оренда електровелосипеда для роботи кур’єром у Кракові (Glovo, Wolt, Uber Eats). Запас ходу до 200+ км (залежно від батарей), тримач для телефона, власний сервіс і підмінний велосипед. Перший тиждень -50%, місяць -15%.",
             'kur.m.keywords': "електровелосипед для кур’єра Краків, оренда велосипеда для кур’єра, електровелосипед Glovo, електровелосипед Wolt, електровелосипед Uber Eats, оренда електровелосипеда на місяць Краків",
             'kur.kicker': "Для кур’єрів · Glovo · Wolt · Uber Eats",
             'kur.h1': "Електровелосипед для кур’єра<br>Краків",
-            'kur.lead': "Coswheel T20 на тижні або на місяць: <strong>понад 200 км</strong> на двох батареях, тримач для телефона в комплекті та власний сервіс, якщо щось зламається.",
+            'kur.lead': "Coswheel T20 на тижні або на місяць: <strong>понад 200 км</strong> на батареях 20+35 Ah, тримач для телефона в комплекті та власний сервіс, якщо щось зламається.",
             'kur.strip1': "-50% на 1-й тиждень при бронюванні від 2 тижнів",
             'kur.strip2': "-15% при оренді на місяць",
             'kur.featTitle': "Чому цей велосипед для роботи кур’єром",
-            'kur.f1t': "Понад 200 км на одному заряді",
+            'kur.f1t': "До 200+ км на одному заряді",
             'kur.f1p': "Двох батарей 20+35 Ah вистачить на довгий день замовлень. Менші конфігурації — від 70 км.",
             'kur.f2t': "Тримач для телефона в комплекті",
             'kur.f2p': "Навігація та застосунок кур’єра завжди перед очима.",
@@ -172,7 +179,7 @@
             'faq.q5': "Що робити, якщо велосипед зламається?",
             'faq.a5': "Сервіс — з нашого боку, у нас власна веломайстерня. Зателефонуйте або напишіть, а якщо ремонт триватиме довше, отримаєте підмінний велосипед.",
             'faq.q6': "Чи підходить велосипед для роботи кур’єром?",
-            'faq.a6': "Так — підходить для роботи в Glovo, Wolt, Uber Eats та інших застосунках. Тримач для телефона видаємо разом із велосипедом, а з двома батареями запас ходу — понад 200 км.",
+            'faq.a6': "Так — підходить для роботи в Glovo, Wolt, Uber Eats та інших застосунках. Тримач для телефона видаємо разом із велосипедом, а з батареями 20+35 Ah запас ходу — понад 200 км.",
             'faq.q7': "Чи можна продовжити оренду?",
             'faq.a7': "Так — просто зателефонуйте або напишіть нам (телефон, WhatsApp).",
             'faq.q8': "Як можна оплатити?",
@@ -295,6 +302,13 @@
             'rev.googleBtn': '★ Все отзывы в Google',
             /* ---- wypozyczalnia ---- */
             'rent.m.title': 'Прокат электровелосипедов в Кракове | -50% на первую неделю | A.V.S. Rent & Service',
+            'aria.mode': "Тип аренды",
+            'aria.option': "Вариант",
+            'aria.contact': "Контакты",
+            'aria.name': "Имя",
+            'aria.phone': "Номер телефона",
+            'aria.map': "Карта Google",
+            'bf.month': "Аренда на месяц: -15% — точную цену подтвердим.",
             'bf.title': "Бронирование велосипеда",
             'bf.name': "Имя",
             'bf.phone': "Телефон",
@@ -318,16 +332,16 @@
             'foot.offer': "Предложение",
             'foot.kurier': "Велосипед для курьера",
             'foot.hourly': "Почасовая аренда",
-            'kur.m.title': "Электровелосипед для курьера в Кракове – от 100 zł/неделя | A.V.S. Rent & Service",
-            'kur.m.desc': "Аренда электровелосипеда для работы курьером в Кракове (Glovo, Wolt, Uber Eats). Запас хода более 200 км, держатель для телефона, свой сервис и подменный велосипед. Первая неделя -50%, месяц -15%.",
+            'kur.m.title': "Электровелосипед для курьера в Кракове – от 200 zł/неделя, 1-я неделя -50% | A.V.S. Rent & Service",
+            'kur.m.desc': "Аренда электровелосипеда для работы курьером в Кракове (Glovo, Wolt, Uber Eats). Запас хода до 200+ км (в зависимости от батарей), держатель для телефона, свой сервис и подменный велосипед. Первая неделя -50%, месяц -15%.",
             'kur.m.keywords': "электровелосипед для курьера Краков, аренда велосипеда для курьера, электровелосипед Glovo, электровелосипед Wolt, электровелосипед Uber Eats, аренда электровелосипеда на месяц Краков",
             'kur.kicker': "Для курьеров · Glovo · Wolt · Uber Eats",
             'kur.h1': "Электровелосипед для курьера<br>Краков",
-            'kur.lead': "Coswheel T20 на недели или на месяц: <strong>более 200 км</strong> на двух батареях, держатель для телефона в комплекте и свой сервис, если что-то сломается.",
+            'kur.lead': "Coswheel T20 на недели или на месяц: <strong>более 200 км</strong> на батареях 20+35 Ah, держатель для телефона в комплекте и свой сервис, если что-то сломается.",
             'kur.strip1': "-50% на 1-ю неделю при брони от 2 недель",
             'kur.strip2': "-15% при аренде на месяц",
             'kur.featTitle': "Почему этот велосипед для работы курьером",
-            'kur.f1t': "Более 200 км на одном заряде",
+            'kur.f1t': "До 200+ км на одном заряде",
             'kur.f1p': "Двух батарей 20+35 Ah хватит на долгий день заказов. Меньшие конфигурации — от 70 км.",
             'kur.f2t': "Держатель для телефона в комплекте",
             'kur.f2p': "Навигация и приложение курьера всегда перед глазами.",
@@ -409,7 +423,7 @@
             'faq.q5': "Что делать, если велосипед сломается?",
             'faq.a5': "Сервис — с нашей стороны, у нас своя веломастерская. Позвоните или напишите, а если ремонт займёт больше времени, выдадим подменный велосипед.",
             'faq.q6': "Подходит ли велосипед для работы курьером?",
-            'faq.a6': "Да — подходит для работы в Glovo, Wolt, Uber Eats и других приложениях. Держатель для телефона выдаём вместе с велосипедом, а с двумя батареями запас хода — более 200 км.",
+            'faq.a6': "Да — подходит для работы в Glovo, Wolt, Uber Eats и других приложениях. Держатель для телефона выдаём вместе с велосипедом, а с батареями 20+35 Ah запас хода — более 200 км.",
             'faq.q7': "Можно ли продлить аренду?",
             'faq.a7': "Да — просто позвоните или напишите нам (телефон, WhatsApp).",
             'faq.q8': "Как можно оплатить?",
@@ -533,6 +547,13 @@ Thursday: closed`,
             'rev.googleBtn': '★ See all Google reviews',
             /* ---- wypozyczalnia ---- */
             'rent.m.title': 'Electric Bike Rental Kraków | -50% on the first week | A.V.S. Rent & Service',
+            'aria.mode': "Rental type",
+            'aria.option': "Option",
+            'aria.contact': "Contact",
+            'aria.name': "Name",
+            'aria.phone': "Phone number",
+            'aria.map': "Google Maps",
+            'bf.month': "Monthly rental: -15% — we’ll confirm the exact price.",
             'bf.title': "Book a bike",
             'bf.name': "Name",
             'bf.phone': "Phone",
@@ -556,16 +577,16 @@ Thursday: closed`,
             'foot.offer': "Offer",
             'foot.kurier': "Bike for couriers",
             'foot.hourly': "Hourly rental",
-            'kur.m.title': "Electric Bike for Couriers in Kraków – from 100 zł/week | A.V.S. Rent & Service",
-            'kur.m.desc': "Rent an electric bike for courier work in Kraków (Glovo, Wolt, Uber Eats). Range over 200 km, phone holder, our own service and a replacement bike. First week -50%, monthly -15%.",
+            'kur.m.title': "Electric Bike for Couriers in Kraków – from 200 zł/week, 1st week -50% | A.V.S. Rent & Service",
+            'kur.m.desc': "Rent an electric bike for courier work in Kraków (Glovo, Wolt, Uber Eats). Range up to 200+ km (depending on batteries), phone holder, our own service and a replacement bike. First week -50%, monthly -15%.",
             'kur.m.keywords': "electric bike for couriers Kraków, courier bike rental, e-bike Glovo, e-bike Wolt, e-bike Uber Eats, monthly e-bike rental Kraków",
             'kur.kicker': "For couriers · Glovo · Wolt · Uber Eats",
             'kur.h1': "Electric bike for couriers<br>Kraków",
-            'kur.lead': "Coswheel T20 by the week or month: <strong>over 200 km</strong> on two batteries, a phone holder included and our own workshop if anything breaks.",
+            'kur.lead': "Coswheel T20 by the week or month: <strong>over 200 km</strong> on 20+35 Ah batteries, a phone holder included and our own workshop if anything breaks.",
             'kur.strip1': "-50% on the 1st week when booking 2+ weeks",
             'kur.strip2': "-15% on monthly rental",
             'kur.featTitle': "Why this bike for courier work",
-            'kur.f1t': "Over 200 km per charge",
+            'kur.f1t': "Up to 200+ km per charge",
             'kur.f1p': "Two 20+35 Ah batteries last a long day of orders. Smaller configurations start at 70 km.",
             'kur.f2t': "Phone holder included",
             'kur.f2p': "Navigation and the courier app always in view.",
@@ -647,7 +668,7 @@ Thursday: closed`,
             'faq.q5': "What if the bike breaks down?",
             'faq.a5': "Servicing is on us — we have our own bike workshop. Call or message us, and if the repair takes longer, you get a replacement bike.",
             'faq.q6': "Is the bike suitable for courier work?",
-            'faq.a6': "Yes — it works well for Glovo, Wolt, Uber Eats and other apps. A phone holder comes with the bike, and with two batteries the range is over 200 km.",
+            'faq.a6': "Yes — it works well for Glovo, Wolt, Uber Eats and other apps. A phone holder comes with the bike, and with 20+35 Ah batteries the range is over 200 km.",
             'faq.q7': "Can I extend the rental?",
             'faq.a7': "Yes — just call or message us (phone, WhatsApp).",
             'faq.q8': "How can I pay?",
@@ -781,14 +802,16 @@ Thursday: closed`,
         var textEls = [].slice.call(document.querySelectorAll('[data-i18n]'));
         var phEls = [].slice.call(document.querySelectorAll('[data-i18n-ph]'));
         var contentEls = [].slice.call(document.querySelectorAll('[data-i18n-content]'));
+        var ariaEls = [].slice.call(document.querySelectorAll('[data-i18n-aria]'));
         var homeLinks = [].slice.call(document.querySelectorAll('a[href^="/#"], a[href="/"]'));
         var langButtons = [].slice.call(document.querySelectorAll('#nav-lang button'));
 
         // Capture the PL source of truth straight from the DOM.
-        var plText = {}, plPh = {}, plContent = {};
+        var plText = {}, plPh = {}, plContent = {}, plAria = {};
         textEls.forEach(function (el) { plText[el.getAttribute('data-i18n')] = el.innerHTML; });
         phEls.forEach(function (el) { plPh[el.getAttribute('data-i18n-ph')] = el.getAttribute('placeholder') || ''; });
         contentEls.forEach(function (el) { plContent[el.getAttribute('data-i18n-content')] = el.getAttribute('content') || ''; });
+        ariaEls.forEach(function (el) { plAria[el.getAttribute('data-i18n-aria')] = el.getAttribute('aria-label') || ''; });
         homeLinks.forEach(function (a) { a.setAttribute('data-href-pl', a.getAttribute('href')); });
 
         function pick(dict, plMap, key) {
@@ -811,6 +834,10 @@ Thursday: closed`,
             contentEls.forEach(function (el) {
                 var v = pick(dict, plContent, el.getAttribute('data-i18n-content'));
                 if (v != null) el.setAttribute('content', v);
+            });
+            ariaEls.forEach(function (el) {
+                var v = pick(dict, plAria, el.getAttribute('data-i18n-aria'));
+                if (v != null) el.setAttribute('aria-label', v);
             });
             homeLinks.forEach(function (a) {
                 a.setAttribute('href', HOME[lang] + a.getAttribute('data-href-pl').slice(1));

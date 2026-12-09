@@ -241,6 +241,7 @@ document.addEventListener('DOMContentLoaded', function () {
         'bf.ok': 'Dziękujemy! Rezerwacja wysłana – wkrótce zadzwonimy lub napiszemy.',
         'bf.wa': 'Wolisz WhatsApp? Napisz do nas →',
         'bf.hint': 'Zarezerwuj',
+        'bf.month': 'Wynajem na miesiąc: -15% – dokładną cenę potwierdzimy.',
         'bk.from': 'Od kiedy',
         'gal.close': 'Zamknij',
         'rent.jsSending': 'Wysyłanie...',
@@ -326,6 +327,13 @@ document.addEventListener('DOMContentLoaded', function () {
         var form = box.querySelector('form');
         var submit = box.querySelector('.v-dlg-submit');
         var status = box.querySelector('.v-dlg-status');
+        if (weeks) {
+            // "Miesiąc lub dłużej" -> say the -15% monthly discount applies
+            var fwEl = box.querySelector('.v-dlg-opt-fw');
+            form.elements.weeks.addEventListener('change', function () {
+                fwEl.textContent = form.elements.weeks.selectedIndex === 3 ? bt('bf.month') : fw;
+            });
+        }
         form.addEventListener('submit', function (e) {
             e.preventDefault();
             if (!form.reportValidity()) return;

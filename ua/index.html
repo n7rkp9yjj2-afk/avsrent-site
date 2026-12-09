@@ -59,9 +59,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preload" href="/fonts/bricolage-grotesque-500-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="/style.css?v=77">
-<link rel="stylesheet" href="/home.css?v=10">
-<script defer src="/i18n.js?v=15"></script>
+<link rel="stylesheet" href="/style.css?v=78">
+<link rel="stylesheet" href="/home.css?v=11">
+<script defer src="/i18n.js?v=16"></script>
 <script defer src="/consent.js?v=2"></script>
 
 <script type="application/ld+json">
@@ -182,7 +182,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "Чи підходить велосипед для роботи кур’єром?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Так — підходить для роботи в Glovo, Wolt, Uber Eats та інших застосунках. Тримач для телефона видаємо разом із велосипедом, а з двома батареями запас ходу — понад 200 км."
+        "text": "Так — підходить для роботи в Glovo, Wolt, Uber Eats та інших застосунках. Тримач для телефона видаємо разом із велосипедом, а з батареями 20+35 Ah запас ходу — понад 200 км."
       }
     },
     {
@@ -266,11 +266,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <!-- WhatsApp booking card: shown by JS; without JS the plain buttons above stay -->
         <div class="v-book" id="v-book" hidden>
-            <div class="v-book-modes" role="group" aria-label="Rodzaj wynajmu">
+            <div class="v-book-modes" role="group" aria-label="Тип оренди" data-i18n-aria="aria.mode">
                 <button type="button" class="v-book-mode" data-mode="weeks" aria-pressed="true" data-i18n="bk.weeks">На тижні</button>
                 <button type="button" class="v-book-mode" data-mode="hours" aria-pressed="false" data-i18n="bk.hours">Погодинно</button>
             </div>
-            <div class="v-book-opts" id="v-book-opts" role="group" aria-label="Wariant"></div>
+            <div class="v-book-opts" id="v-book-opts" role="group" aria-label="Варіант" data-i18n-aria="aria.option"></div>
             <div class="v-book-row">
                 <label class="v-book-date" for="v-book-date"><span data-i18n="bk.from">З якої дати</span>
                     <input type="date" id="v-book-date">
@@ -332,6 +332,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="v-promo">
             <span class="v-promo-big" aria-hidden="true">-50%</span>
             <p data-i18n="rent.promoStrip"> Довгострокова оренда: забронюйте велосипед мінімум на 2 тижні — і перший тиждень коштує <strong>на 50% дешевше</strong>! Акція діє для довгострокової оренди при бронюванні телефоном або через WhatsApp.</p>
+        </div>
+
+        <div class="v-promo v-promo-alt">
+            <span class="v-promo-big" aria-hidden="true">-15%</span>
+            <p data-i18n="kur.promoMonth">Оренда на місяць: ціна нижча на <strong>15%</strong>. Точну суму для обраної конфігурації батарей підтвердимо телефоном або в WhatsApp.</p>
         </div>
 
         <a href="tel:+48690202665" class="v-btn" data-i18n="btn.call"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Подзвонити</a>
@@ -493,7 +498,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </details>
         <details class="v-faq-item">
             <summary data-i18n="faq.q6">Чи підходить велосипед для роботи кур’єром?</summary>
-            <div class="v-faq-a" data-i18n="faq.a6">Так — підходить для роботи в Glovo, Wolt, Uber Eats та інших застосунках. Тримач для телефона видаємо разом із велосипедом, а з двома батареями запас ходу — понад 200 км.</div>
+            <div class="v-faq-a" data-i18n="faq.a6">Так — підходить для роботи в Glovo, Wolt, Uber Eats та інших застосунках. Тримач для телефона видаємо разом із велосипедом, а з батареями 20+35 Ah запас ходу — понад 200 км.</div>
         </details>
         <details class="v-faq-item">
             <summary data-i18n="faq.q7">Чи можна продовжити оренду?</summary>
@@ -603,9 +608,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <input type="hidden" name="from_name" value="Formularz avsrent.pl">
             <input type="text" name="botcheck" style="display:none">
 
-            <input type="text" id="callback-name" name="name" placeholder="Ім'я (необов'язково)" aria-label="Imię" data-i18n-ph="form.namePh">
+            <input type="text" id="callback-name" name="name" placeholder="Ім'я (необов'язково)" aria-label="Ім’я" data-i18n-aria="aria.name" data-i18n-ph="form.namePh">
 
-            <input type="tel" id="callback-phone" name="phone" placeholder="Ваш номер телефону" aria-label="Numer telefonu" data-i18n-ph="rent.cbPhonePh" required>
+            <input type="tel" id="callback-phone" name="phone" placeholder="Ваш номер телефону" aria-label="Номер телефону" data-i18n-aria="aria.phone" data-i18n-ph="rent.cbPhonePh" required>
 
             <p class="consent-label consent-info" data-i18n="rent.cbConsent">Надсилаючи форму, ви передаєте дані лише для того, щоб ми могли відповісти на ваш запит. Деталі та ваші права: <a href="/polityka-prywatnosci" target="_blank">політика конфіденційності</a>.</p>
 
@@ -627,7 +632,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <h2 data-i18n="map.title">Як нас знайти</h2>
 
-    <iframe data-consent-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2561.4789279005754!2d19.9781069!3d50.058591799999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47165b00137a781f%3A0xb7365ab412be6d46!2sA.V.S%20Serwis%20rowerowy%20%7C%20Serwis%20rower%C3%B3w%20elektrycznych%20%7C%20Wypo%C5%BCyczalnia%20rowerowa!5e0!3m2!1sru!2spl!4v1782048897287!5m2!1sru!2spl" title="Mapa Google" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <iframe data-consent-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2561.4789279005754!2d19.9781069!3d50.058591799999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47165b00137a781f%3A0xb7365ab412be6d46!2sA.V.S%20Serwis%20rowerowy%20%7C%20Serwis%20rower%C3%B3w%20elektrycznych%20%7C%20Wypo%C5%BCyczalnia%20rowerowa!5e0!3m2!1sru!2spl!4v1782048897287!5m2!1sru!2spl" data-i18n-title="aria.map" title="Карта Google" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 
 </div>
 </section>
@@ -689,7 +694,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <!-- mobile contact bar (<=768px) -->
-<nav class="avs-mbar" aria-label="Kontakt">
+<nav class="avs-mbar" aria-label="Контакти" data-i18n-aria="aria.contact">
     <a href="tel:+48690202665" class="avs-mbar-call" data-i18n="btn.call"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Подзвонити</a>
     <a href="https://wa.me/48690202665?text=Dzie%C5%84%20dobry%21%20Pisz%C4%99%20ze%20strony%20avsrent.pl%20w%20sprawie%20wynajmu%20roweru." class="avs-mbar-wa" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
 </nav>
@@ -699,7 +704,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <img src="" alt="" id="lightbox-img">
 </div>
 
-<script defer src="/site.js?v=4"></script>
+<script defer src="/site.js?v=5"></script>
 
 </body>
 </html>

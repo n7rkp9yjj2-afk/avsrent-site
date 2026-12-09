@@ -918,3 +918,8 @@ body.home .v-footer-bottom {
 body.home .v-form-card .consent-info { margin: 0; line-height: 1.45; }
 
 .v-reviews-note { margin: 22px 0 0; font-size: 13px; opacity: .7; max-width: 640px; }
+
+/* narrow phones: long UA/RU button labels wrap instead of pushing the page sideways */
+@media (max-width: 480px) {
+    body.home .v-book-actions .v-btn { flex-basis: 100%; min-width: 0; white-space: normal; text-align: center; height: auto; min-height: 52px; padding: 10px 16px; }
+}

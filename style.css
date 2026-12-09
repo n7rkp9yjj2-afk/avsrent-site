@@ -1085,3 +1085,7 @@ h1, h2, h3 {
 
 /* company data line in footer (UŚUDE art. 5) */
 .firma-dane{display:block;flex-basis:100%;font-size:13px;opacity:.75;margin:0 0 6px}
+
+/* anchors (#cennik, #kontakt...) land below the sticky navbar */
+html { scroll-padding-top: 100px; }
+@media (max-width: 768px) { html { scroll-padding-top: 124px; } }

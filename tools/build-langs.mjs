@@ -122,6 +122,7 @@ for (const [lang, cfg] of Object.entries(LANGS)) {
     h = swapAttr(h, 'data-i18n-ph', 'placeholder', dict, missing);
     h = swapAttr(h, 'data-i18n-alt', 'alt', dict, missing);
     h = swapAttr(h, 'data-i18n-aria', 'aria-label', dict, missing);
+    h = swapAttr(h, 'data-i18n-title', 'title', dict, missing);
 
     const canon = `<link rel="canonical" href="${plUrl}">`;
     const ogUrl = `<meta property="og:url" content="${plUrl}">`;

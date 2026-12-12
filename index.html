@@ -66,12 +66,13 @@ wypożyczenie roweru elektrycznego Kraków
 <meta name="twitter:description" data-i18n-content="rent.m.ogDesc" content="Wypożyczalnia rowerów elektrycznych w Krakowie. Pierwszy tydzień wynajmu taniej o 50% przy rezerwacji od 2 tygodni.">
 <meta name="twitter:image" content="https://avsrent.pl/images/og-cover.jpg">
 
-<link rel="preload" href="/fonts/bricolage-grotesque-500-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/instrument-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="/style.css?v=78">
-<link rel="stylesheet" href="/home.css?v=11">
-<script defer src="/i18n.js?v=16"></script>
+<link rel="preload" href="/fonts/rubik-500-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/warsztat.css?v=1">
+<link rel="stylesheet" href="/style.css?v=79">
+<link rel="stylesheet" href="/home.css?v=12">
+<link rel="stylesheet" href="/warsztat.css?v=1">
+<script defer src="/i18n.js?v=17"></script>
 <script defer src="/consent.js?v=2"></script>
 
 <script type="application/ld+json">
@@ -132,7 +133,7 @@ wypożyczenie roweru elektrycznego Kraków
     {"@type": "Offer", "name": "Wynajem roweru elektrycznego – 2 godziny", "price": "80", "priceCurrency": "PLN"},
     {"@type": "Offer", "name": "Wynajem roweru elektrycznego – 11:00–18:00", "price": "189", "priceCurrency": "PLN"},
     {"@type": "Offer", "name": "Wynajem roweru elektrycznego – 24 godziny", "price": "289", "priceCurrency": "PLN"},
-    {"@type": "AggregateOffer", "name": "Wynajem tygodniowy Coswheel T20", "lowPrice": "200", "highPrice": "300", "priceCurrency": "PLN", "offerCount": "5"}
+    {"@type": "AggregateOffer", "name": "Wynajem tygodniowy Coswheel T20", "lowPrice": "200", "highPrice": "300", "priceCurrency": "PLN", "offerCount": "3"}
   ],
 
   "sameAs": [
@@ -168,7 +169,7 @@ wypożyczenie roweru elektrycznego Kraków
       "name": "Ile km przejadę na jednej baterii?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Zależy od konfiguracji baterii: 1 bateria: do 70 km; 2 baterie 15+15 Ah: do 100 km; 2 baterie 15+25 Ah: do 150 km; 2 baterie 20+25 Ah: do 180 km; 2 baterie 20+35 Ah: 200+ km. To wartości maksymalne – realny zasięg zależy od wagi, trybu wspomagania, terenu i pogody."
+        "text": "Zależy od konfiguracji baterii: 1 bateria 20 Ah: do 70 km; 2 baterie 20+25 Ah: do 180 km; 2 baterie 20+35 Ah: 200+ km. To wartości maksymalne – realny zasięg zależy od wagi, trybu wspomagania, terenu i pogody."
       }
     },
     {
@@ -222,6 +223,8 @@ wypożyczenie roweru elektrycznego Kraków
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NNTXM8H9"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+
+<div class="bgscene" id="t20" aria-hidden="true"></div>
 
 <nav class="navbar">
 
@@ -283,44 +286,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </a>
         </div>
 
-        <!-- WhatsApp booking card: shown by JS; without JS the plain buttons above stay -->
-        <div class="v-book" id="v-book" hidden>
-            <div class="v-book-modes" role="group" aria-label="Rodzaj wynajmu" data-i18n-aria="aria.mode">
-                <button type="button" class="v-book-mode" data-mode="weeks" aria-pressed="true" data-i18n="bk.weeks">Na tygodnie</button>
-                <button type="button" class="v-book-mode" data-mode="hours" aria-pressed="false" data-i18n="bk.hours">Na godziny</button>
-            </div>
-            <div class="v-book-opts" id="v-book-opts" role="group" aria-label="Wariant" data-i18n-aria="aria.option"></div>
-            <div class="v-book-row">
-                <label class="v-book-date" for="v-book-date"><span data-i18n="bk.from">Od kiedy</span>
-                    <input type="date" id="v-book-date">
-                </label>
-                <div class="v-book-price" aria-live="polite">
-                    <strong><span id="v-book-amount"></span> <small id="v-book-unit"></small></strong>
-                    <span class="v-book-note" id="v-book-note"></span>
-                </div>
-            </div>
-            <div class="v-book-actions">
-                <a class="v-btn v-book-wa" id="booking-whatsapp" href="https://wa.me/48690202665?text=Dzie%C5%84%20dobry%21%20Pisz%C4%99%20ze%20strony%20avsrent.pl%20w%20sprawie%20wynajmu%20roweru." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> <span data-i18n="bk.btn">Zarezerwuj przez WhatsApp</span></a>
-                <a class="v-btn v-btn-ghost" id="booking-call" href="tel:+48690202665" data-i18n="btn.call"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Zadzwoń</a>
-            </div>
-            <p class="v-book-preview"><span data-i18n="bk.preview">Wiadomość:</span> <span id="v-book-msg"></span></p>
-        </div>
-
     </div>
 
-    <div class="v-hero-photo">
-        <picture>
-            <source srcset="/images/rower1.webp" type="image/webp">
-            <img src="/images/rower1.jpg" data-i18n-alt="alt.hero" width="960" height="1280" alt="Wypożyczalnia rowerów elektrycznych A.V.S. Rent &amp; Service - dwa rowery elektryczne nad wodą w Krakowie">
-        </picture>
-        <div class="v-chip">
-            <span class="v-chip-num" data-i18n="rent.chipNum">od 100 zł</span>
-            <span class="v-chip-sub" data-i18n="rent.chipSub">/ tydzień</span>
+    <div class="v-hero-side">
+        <!-- WhatsApp booking card: shown by JS; without JS the plain buttons above stay -->
+    <div class="v-book" id="v-book" hidden>
+        <div class="v-book-modes" role="group" aria-label="Rodzaj wynajmu" data-i18n-aria="aria.mode">
+            <button type="button" class="v-book-mode" data-mode="weeks" aria-pressed="true" data-i18n="bk.weeks">Na tygodnie</button>
+            <button type="button" class="v-book-mode" data-mode="hours" aria-pressed="false" data-i18n="bk.hours">Na godziny</button>
         </div>
-        <div class="v-badge" aria-hidden="true">
-            <span>-50%</span>
-            <small>*</small>
+        <div class="v-book-opts" id="v-book-opts" role="group" aria-label="Wariant" data-i18n-aria="aria.option"></div>
+        <div class="v-book-row">
+            <label class="v-book-date" for="v-book-date"><span data-i18n="bk.from">Od kiedy</span>
+                <input type="date" id="v-book-date">
+            </label>
+            <div class="v-book-price" aria-live="polite">
+                <strong><span id="v-book-amount"></span> <small id="v-book-unit"></small></strong>
+                <span class="v-book-note" id="v-book-note"></span>
+            </div>
         </div>
+        <div class="v-book-actions">
+            <a class="v-btn v-book-wa" id="booking-whatsapp" href="https://wa.me/48690202665?text=Dzie%C5%84%20dobry%21%20Pisz%C4%99%20ze%20strony%20avsrent.pl%20w%20sprawie%20wynajmu%20roweru." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> <span data-i18n="bk.btn">Zarezerwuj przez WhatsApp</span></a>
+            <a class="v-btn v-btn-ghost" id="booking-call" href="tel:+48690202665" data-i18n="btn.call"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Zadzwoń</a>
+        </div>
+        <p class="v-book-preview"><span data-i18n="bk.preview">Wiadomość:</span> <span id="v-book-msg"></span></p>
+    </div>
+        <div class="v-badge" aria-hidden="true"><span>-50%</span><small>*</small></div>
     </div>
 
 </div>
@@ -382,7 +373,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="v-row">
             <div class="v-row-name">
-                <h3 data-i18n="rent.bat1">1 bateria</h3>
+                <h3 data-i18n="rent.bat1">1 bateria 20 Ah</h3>
                 <span class="v-row-range" data-i18n="rent.range1">zasięg do 70 km</span>
             </div>
             <div class="v-row-price">200 zł <span data-i18n="rent.perWeek">za tydzień wynajmu</span></div>
@@ -391,29 +382,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="v-row">
             <div class="v-row-name">
-                <h3 data-i18n="rent.bat2">2 baterie 15+15 Ah</h3>
-                <span class="v-row-range" data-i18n="rent.range2">zasięg do 100 km</span>
-            </div>
-            <div class="v-row-price">220 zł <span data-i18n="rent.perWeek">za tydzień wynajmu</span></div>
-            <p class="v-row-promo" data-i18n="rent.fw2">Pierwszy tydzień: <strong>110 zł</strong> (zamiast 220 zł)*</p>
-        </div>
-
-        <div class="v-row">
-            <div class="v-row-name">
-                <h3 data-i18n="rent.bat3">2 baterie 15+25 Ah</h3>
-                <span class="v-row-range" data-i18n="rent.range3">zasięg do 150 km</span>
-            </div>
-            <div class="v-row-price">250 zł <span data-i18n="rent.perWeek">za tydzień wynajmu</span></div>
-            <p class="v-row-promo" data-i18n="rent.fw3">Pierwszy tydzień: <strong>125 zł</strong> (zamiast 250 zł)*</p>
-        </div>
-
-        <div class="v-row">
-            <div class="v-row-name">
                 <h3 data-i18n="rent.bat4">2 baterie 20+25 Ah</h3>
                 <span class="v-row-range" data-i18n="rent.range4">zasięg do 180 km</span>
             </div>
-            <div class="v-row-price">270 zł <span data-i18n="rent.perWeek">za tydzień wynajmu</span></div>
-            <p class="v-row-promo" data-i18n="rent.fw4">Pierwszy tydzień: <strong>135 zł</strong> (zamiast 270 zł)*</p>
+            <div class="v-row-price">250 zł <span data-i18n="rent.perWeek">za tydzień wynajmu</span></div>
+            <p class="v-row-promo" data-i18n="rent.fw4">Pierwszy tydzień: <strong>125 zł</strong> (zamiast 250 zł)*</p>
         </div>
 
         <div class="v-row">
@@ -527,7 +500,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </details>
         <details class="v-faq-item">
             <summary data-i18n="faq.q3">Ile km przejadę na jednej baterii?</summary>
-            <div class="v-faq-a" data-i18n="faq.a3"><p>Zależy od konfiguracji baterii:</p><table class="v-faq-table"><tr><th>1 bateria</th><td>do 70 km</td></tr><tr><th>2 baterie 15+15 Ah</th><td>do 100 km</td></tr><tr><th>2 baterie 15+25 Ah</th><td>do 150 km</td></tr><tr><th>2 baterie 20+25 Ah</th><td>do 180 km</td></tr><tr><th>2 baterie 20+35 Ah</th><td>200+ km</td></tr></table><p>To wartości maksymalne – realny zasięg zależy od wagi, trybu wspomagania, terenu i pogody.</p></div>
+            <div class="v-faq-a" data-i18n="faq.a3"><p>Zależy od konfiguracji baterii:</p><table class="v-faq-table"><tr><th>1 bateria 20 Ah</th><td>do 70 km</td></tr><tr><th>2 baterie 20+25 Ah</th><td>do 180 km</td></tr><tr><th>2 baterie 20+35 Ah</th><td>200+ km</td></tr></table><p>To wartości maksymalne – realny zasięg zależy od wagi, trybu wspomagania, terenu i pogody.</p></div>
         </details>
         <details class="v-faq-item">
             <summary data-i18n="faq.q4">Gdzie ładować baterię i ile to trwa?</summary>
@@ -717,6 +690,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <footer class="v-footer">
 <div class="v-wrap">
 
+    <div class="v-foot-call">
+        <p class="v-foot-call-t" data-i18n="foot.callT">Zadzwoń. Odbieramy.</p>
+        <a class="v-foot-big" href="tel:+48690202665">+48 690 202 665</a>
+    </div>
+
     <div class="v-footer-grid">
 
         <div class="v-footer-brand">
@@ -787,7 +765,8 @@ Czwartek dzień wolny
     <img src="" alt="" id="lightbox-img">
 </div>
 
-<script defer src="/site.js?v=5"></script>
+<script defer src="/t20.js?v=1"></script>
+<script defer src="/site.js?v=6"></script>
 
 </body>
 </html>

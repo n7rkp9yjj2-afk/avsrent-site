@@ -51,12 +51,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://avsrent.pl/images/og-cover.jpg">
 
-<link rel="preload" href="/fonts/bricolage-grotesque-500-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/instrument-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="/style.css?v=78">
-<link rel="stylesheet" href="/home.css?v=11">
-<script defer src="/i18n.js?v=16"></script>
+<link rel="preload" href="/fonts/rubik-500-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/warsztat.css?v=1">
+<link rel="stylesheet" href="/style.css?v=79">
+<link rel="stylesheet" href="/home.css?v=12">
+<link rel="stylesheet" href="/warsztat.css?v=1">
+<script defer src="/i18n.js?v=17"></script>
 <script defer src="/consent.js?v=2"></script>
 
 <script type="application/ld+json">
@@ -69,7 +70,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "Can I carry a thermal delivery bag?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, but the bike has no rear rack, so you carry the delivery bag on your back."
+        "text": "Yes, but not on a rack: the mount over the rear wheel holds only the second battery, so there is no room for a bag. You carry the delivery bag on your back."
       }
     },
     {
@@ -101,7 +102,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "How far can I ride on one charge?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends on the battery configuration: 1 battery up to 70 km 2 batteries 15+15 Ah up to 100 km 2 batteries 15+25 Ah up to 150 km 2 batteries 20+25 Ah up to 180 km 2 batteries 20+35 Ah 200+ km These are maximum values — real range depends on weight, assist level, terrain and weather."
+        "text": "It depends on the battery configuration: 1 battery 20 Ah up to 70 km 2 batteries 20+25 Ah up to 180 km 2 batteries 20+35 Ah 200+ km These are maximum values — real range depends on weight, assist level, terrain and weather."
       }
     },
     {
@@ -139,6 +140,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NNTXM8H9"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+
+<div class="bgscene" id="t20" aria-hidden="true"></div>
 
 <nav class="navbar">
 
@@ -191,44 +194,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </a>
         </div>
 
-        <!-- WhatsApp booking card: shown by JS; without JS the plain buttons above stay -->
-        <div class="v-book" id="v-book" data-default="weeks" hidden>
-            <div class="v-book-modes" role="group" aria-label="Rental type" data-i18n-aria="aria.mode">
-                <button type="button" class="v-book-mode" data-mode="weeks" aria-pressed="true" data-i18n="bk.weeks">By the week</button>
-                <button type="button" class="v-book-mode" data-mode="hours" aria-pressed="false" data-i18n="bk.hours">By the hour</button>
-            </div>
-            <div class="v-book-opts" id="v-book-opts" role="group" aria-label="Option" data-i18n-aria="aria.option"></div>
-            <div class="v-book-row">
-                <label class="v-book-date" for="v-book-date"><span data-i18n="bk.from">Start date</span>
-                    <input type="date" id="v-book-date">
-                </label>
-                <div class="v-book-price" aria-live="polite">
-                    <strong><span id="v-book-amount"></span> <small id="v-book-unit"></small></strong>
-                    <span class="v-book-note" id="v-book-note"></span>
-                </div>
-            </div>
-            <div class="v-book-actions">
-                <a class="v-btn v-book-wa" id="booking-whatsapp" href="https://wa.me/48690202665?text=Dzie%C5%84%20dobry%21%20Pisz%C4%99%20ze%20strony%20avsrent.pl%20w%20sprawie%20wynajmu%20roweru." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> <span data-i18n="bk.btn">Book via WhatsApp</span></a>
-                <a class="v-btn v-btn-ghost" id="booking-call" href="tel:+48690202665" data-i18n="btn.call"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call us</a>
-            </div>
-            <p class="v-book-preview"><span data-i18n="bk.preview">Message:</span> <span id="v-book-msg"></span></p>
-        </div>
-
     </div>
 
-    <div class="v-hero-photo">
-        <picture>
-            <source srcset="/images/rower3.webp" type="image/webp">
-            <img src="/images/rower3.jpg" data-i18n-alt="alt.gal2" width="960" height="1280" alt="Electric bike with battery for rent, Kraków">
-        </picture>
-        <div class="v-chip">
-            <span class="v-chip-num" data-i18n="rent.chipNum">from 100 zł</span>
-            <span class="v-chip-sub" data-i18n="rent.chipSub">/ week</span>
+    <div class="v-hero-side">
+        <!-- WhatsApp booking card: shown by JS; without JS the plain buttons above stay -->
+    <div class="v-book" id="v-book" data-default="weeks" hidden>
+        <div class="v-book-modes" role="group" aria-label="Rental type" data-i18n-aria="aria.mode">
+            <button type="button" class="v-book-mode" data-mode="weeks" aria-pressed="true" data-i18n="bk.weeks">By the week</button>
+            <button type="button" class="v-book-mode" data-mode="hours" aria-pressed="false" data-i18n="bk.hours">By the hour</button>
         </div>
-        <div class="v-badge" aria-hidden="true">
-            <span>-50%</span>
-            <small>*</small>
+        <div class="v-book-opts" id="v-book-opts" role="group" aria-label="Option" data-i18n-aria="aria.option"></div>
+        <div class="v-book-row">
+            <label class="v-book-date" for="v-book-date"><span data-i18n="bk.from">Start date</span>
+                <input type="date" id="v-book-date">
+            </label>
+            <div class="v-book-price" aria-live="polite">
+                <strong><span id="v-book-amount"></span> <small id="v-book-unit"></small></strong>
+                <span class="v-book-note" id="v-book-note"></span>
+            </div>
         </div>
+        <div class="v-book-actions">
+            <a class="v-btn v-book-wa" id="booking-whatsapp" href="https://wa.me/48690202665?text=Dzie%C5%84%20dobry%21%20Pisz%C4%99%20ze%20strony%20avsrent.pl%20w%20sprawie%20wynajmu%20roweru." target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> <span data-i18n="bk.btn">Book via WhatsApp</span></a>
+            <a class="v-btn v-btn-ghost" id="booking-call" href="tel:+48690202665" data-i18n="btn.call"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call us</a>
+        </div>
+        <p class="v-book-preview"><span data-i18n="bk.preview">Message:</span> <span id="v-book-msg"></span></p>
+    </div>
+        <div class="v-badge" aria-hidden="true"><span>-50%</span><small>*</small></div>
     </div>
 
 </div>
@@ -303,7 +294,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="v-row">
             <div class="v-row-name">
-                <h3 data-i18n="rent.bat1">1 battery</h3>
+                <h3 data-i18n="rent.bat1">1 battery 20 Ah</h3>
                 <span class="v-row-range" data-i18n="rent.range1">range up to 70 km</span>
             </div>
             <div class="v-row-price">200 zł <span data-i18n="rent.perWeek">per week of rental</span></div>
@@ -312,29 +303,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="v-row">
             <div class="v-row-name">
-                <h3 data-i18n="rent.bat2">2 batteries 15+15 Ah</h3>
-                <span class="v-row-range" data-i18n="rent.range2">range up to 100 km</span>
-            </div>
-            <div class="v-row-price">220 zł <span data-i18n="rent.perWeek">per week of rental</span></div>
-            <p class="v-row-promo" data-i18n="rent.fw2">First week: <strong>110 zł</strong> (instead of 220 zł)*</p>
-        </div>
-
-        <div class="v-row">
-            <div class="v-row-name">
-                <h3 data-i18n="rent.bat3">2 batteries 15+25 Ah</h3>
-                <span class="v-row-range" data-i18n="rent.range3">range up to 150 km</span>
-            </div>
-            <div class="v-row-price">250 zł <span data-i18n="rent.perWeek">per week of rental</span></div>
-            <p class="v-row-promo" data-i18n="rent.fw3">First week: <strong>125 zł</strong> (instead of 250 zł)*</p>
-        </div>
-
-        <div class="v-row">
-            <div class="v-row-name">
                 <h3 data-i18n="rent.bat4">2 batteries 20+25 Ah</h3>
                 <span class="v-row-range" data-i18n="rent.range4">range up to 180 km</span>
             </div>
-            <div class="v-row-price">270 zł <span data-i18n="rent.perWeek">per week of rental</span></div>
-            <p class="v-row-promo" data-i18n="rent.fw4">First week: <strong>135 zł</strong> (instead of 270 zł)*</p>
+            <div class="v-row-price">250 zł <span data-i18n="rent.perWeek">per week of rental</span></div>
+            <p class="v-row-promo" data-i18n="rent.fw4">First week: <strong>125 zł</strong> (instead of 250 zł)*</p>
         </div>
 
         <div class="v-row">
@@ -366,7 +339,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="v-faq-list">
         <details class="v-faq-item">
             <summary data-i18n="kur.q1">Can I carry a thermal delivery bag?</summary>
-            <div class="v-faq-a" data-i18n="kur.a1">Yes, but the bike has no rear rack, so you carry the delivery bag on your back.</div>
+            <div class="v-faq-a" data-i18n="kur.a1">Yes, but not on a rack: the mount over the rear wheel holds only the second battery, so there is no room for a bag. You carry the delivery bag on your back.</div>
         </details>
         <details class="v-faq-item">
             <summary data-i18n="faq.q1">Is there a deposit?</summary>
@@ -382,7 +355,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </details>
         <details class="v-faq-item">
             <summary data-i18n="faq.q3">How far can I ride on one charge?</summary>
-            <div class="v-faq-a" data-i18n="faq.a3"><p>It depends on the battery configuration:</p><table class="v-faq-table"><tr><th>1 battery</th><td>up to 70 km</td></tr><tr><th>2 batteries 15+15 Ah</th><td>up to 100 km</td></tr><tr><th>2 batteries 15+25 Ah</th><td>up to 150 km</td></tr><tr><th>2 batteries 20+25 Ah</th><td>up to 180 km</td></tr><tr><th>2 batteries 20+35 Ah</th><td>200+ km</td></tr></table><p>These are maximum values — real range depends on weight, assist level, terrain and weather.</p></div>
+            <div class="v-faq-a" data-i18n="faq.a3"><p>It depends on the battery configuration:</p><table class="v-faq-table"><tr><th>1 battery 20 Ah</th><td>up to 70 km</td></tr><tr><th>2 batteries 20+25 Ah</th><td>up to 180 km</td></tr><tr><th>2 batteries 20+35 Ah</th><td>200+ km</td></tr></table><p>These are maximum values — real range depends on weight, assist level, terrain and weather.</p></div>
         </details>
         <details class="v-faq-item">
             <summary data-i18n="faq.q5">What if the bike breaks down?</summary>
@@ -423,6 +396,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- ============ STOPKA ============ -->
 <footer class="v-footer">
 <div class="v-wrap">
+
+    <div class="v-foot-call">
+        <p class="v-foot-call-t" data-i18n="foot.callT">Call us. We pick up.</p>
+        <a class="v-foot-big" href="tel:+48690202665">+48 690 202 665</a>
+    </div>
 
     <div class="v-footer-grid">
 
@@ -481,7 +459,8 @@ Thursday: closed</p>
     <a href="https://wa.me/48690202665?text=Dzie%C5%84%20dobry%21%20Pisz%C4%99%20ze%20strony%20avsrent.pl%20w%20sprawie%20wynajmu%20roweru." class="avs-mbar-wa" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
 </nav>
 
-<script defer src="/site.js?v=5"></script>
+<script defer src="/t20.js?v=1"></script>
+<script defer src="/site.js?v=6"></script>
 
 </body>
 </html>

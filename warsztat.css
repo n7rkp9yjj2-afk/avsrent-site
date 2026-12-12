@@ -1,0 +1,426 @@
+/* ==========================================================================
+   Theme "Warsztat" (2026-12) — loaded AFTER style.css and home.css on every
+   page. Kraft paper + ink, hard offset shadows, no rounded corners, the
+   logo's yellow. Rubik (headings), IBM Plex Sans (text), IBM Plex Mono
+   (labels, prices), Caveat (hand-written notes) — all with Cyrillic, so
+   PL / UA / RU / EN look the same. Fonts: /fonts/warsztat.css.
+
+   Background scene: <div class="bgscene" id="t20"> + /t20.js (Coswheel T20
+   assembles while the page scrolls). Content sits above it (z-index 1).
+
+   Roll back: remove the <link> to this file and to /fonts/warsztat.css,
+   restore the old fonts.css link and the <script src="/t20.js">.
+   ========================================================================== */
+
+body.home,
+body.plain {
+    --v-bg: #ece2cb;
+    --v-card: #f7f0de;
+    --v-ink: #1d1a15;
+    --v-muted: #5e574a;
+    --v-soft: #3a352c;
+    --v-accent: #FFC400;
+    --v-accent-ink: #6e4f00;
+    --v-sand: #e1d4b6;
+    --v-line: #c9bb98;
+    --v-dark: #1d1a15;
+    --v-dark-card: #2a2824;
+    --v-dark-text: #efe6cf;
+    --v-dark-line: #4a4539;
+    --v-dark-muted: #b9b09c;
+    --v-display: 'Rubik', system-ui, sans-serif;
+    --v-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    --v-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+    --v-hand: 'Caveat', 'Segoe Print', cursive;
+    --v-shadow: 4px 4px 0 var(--v-ink);
+    --v-shadow-lg: 8px 8px 0 var(--v-ink);
+
+    font-family: var(--v-body);
+    background: var(--v-bg);
+    color: var(--v-ink);
+    overflow-x: hidden;
+}
+
+/* paper grain over everything (very faint, never catches clicks) */
+body.home::after,
+body.plain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: .06;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body.home h1, body.home h2, body.home h3, body.home h4,
+body.plain h1, body.plain h2, body.plain h3 {
+    font-family: var(--v-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+body.home h3, body.home h4 { font-weight: 700; }
+
+/* ---------- background scene ---------- */
+.bgscene { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; --ghost: .3; }
+body.home .v-hero, body.home .v-strip, body.home .v-sec, body.home .v-footer { position: relative; z-index: 1; }
+.bgscene .bg-art { position: absolute; left: 0; right: 0; bottom: 2vh; height: 40vh; }
+.bgscene svg.t20 { height: 100%; width: auto; display: block; will-change: transform; }
+.bgscene svg.kolo { width: 100%; height: auto; display: block; color: var(--v-ink); }
+
+/* ---------- buttons ---------- */
+body.home .v-btn {
+    height: auto;
+    min-height: 52px;
+    padding: 12px 24px;
+    border-radius: 0;
+    border: 2px solid var(--v-ink);
+    background: var(--v-accent);
+    color: var(--v-ink);
+    box-shadow: var(--v-shadow);
+    font-weight: 600;
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+body.home .v-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--v-ink); }
+body.home .v-btn:active { transform: translate(4px, 4px); box-shadow: none; }
+body.home .v-btn-ghost { background: transparent; color: var(--v-ink); }
+body.home .v-btn-sm { min-height: 44px; padding: 8px 16px; font-family: var(--v-mono); font-weight: 500; font-size: 14px; }
+body.home .v-dark .v-btn,
+body.home .v-dark .v-btn-light { border-color: var(--v-dark-text); box-shadow: 4px 4px 0 var(--v-dark-text); }
+body.home .v-dark .v-btn:hover { box-shadow: 2px 2px 0 var(--v-dark-text); }
+body.home .v-btn-light { background: var(--v-dark-text); color: var(--v-ink); }
+body.home a:focus-visible, body.home button:focus-visible, body.home .v-btn:focus-visible { outline: 3px solid var(--v-ink); outline-offset: 3px; }
+body.home .v-dark a:focus-visible, body.home .v-dark button:focus-visible { outline-color: var(--v-accent); }
+
+/* bike bell instead of the phone icon */
+.has-bell { gap: 8px; }
+.bell { flex: none; overflow: visible; width: 24px; height: 24px; }
+.bell-dome { transform-box: view-box; transform-origin: 20px 27px; }
+.bell-lever { transform-box: view-box; transform-origin: 30px 31px; }
+.ring .bell-dome { animation: v-ring 1s ease-out; }
+.ring .bell-lever { animation: v-lever .16s 2; }
+@keyframes v-ring { 10% { transform: rotate(-16deg); } 20% { transform: rotate(14deg); } 32% { transform: rotate(-10deg); } 44% { transform: rotate(8deg); } 58% { transform: rotate(-4deg); } 72% { transform: rotate(2deg); } 100% { transform: none; } }
+@keyframes v-lever { 50% { transform: rotate(-28deg); } }
+
+/* ---------- navbar ---------- */
+body.home .navbar,
+body.plain .navbar {
+    background: var(--v-bg);
+    backdrop-filter: none;
+    border-bottom: 2px solid var(--v-ink);
+}
+body.home .nav-menu a, body.plain .nav-menu a { font-family: var(--v-body); font-weight: 600; color: var(--v-ink); }
+body.home .nav-menu a:hover, body.plain .nav-menu a:hover { color: var(--v-ink); text-decoration: underline; text-decoration-color: var(--v-accent); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+body.home .nav-lang a, body.home .nav-lang button,
+body.plain .nav-lang a, body.plain .nav-lang button {
+    font-family: var(--v-mono);
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--v-ink);
+    padding: 3px 6px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+body.home .nav-lang a.active, body.home .nav-lang button.active,
+body.plain .nav-lang a.active, body.plain .nav-lang button.active { background: var(--v-ink); color: var(--v-bg); border: 0; }
+body.plain .nav-dropdown-menu { background: var(--v-card); border: 2px solid var(--v-ink); border-radius: 0; box-shadow: var(--v-shadow); }
+body.plain .nav-dropdown-menu a { border-radius: 0; }
+body.plain .nav-dropdown-menu a:hover { background: var(--v-accent); }
+
+/* ---------- hero ---------- */
+body.home .v-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); min-height: calc(100vh - 140px); }
+body.home .v-pill {
+    height: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-family: var(--v-mono);
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: .04em;
+}
+body.home .v-pill:hover { text-decoration: underline; }
+body.home .v-hero h1 { font-weight: 800; letter-spacing: -0.03em; line-height: .98; font-size: clamp(42px, 5.4vw, 80px); }
+html:lang(uk) body.home .v-hero h1, html:lang(ru) body.home .v-hero h1 { font-size: clamp(34px, 4.2vw, 60px); }
+body.home .v-hero h1 br + *, body.home .v-hero h1 em { font-style: normal; }
+body.home .v-lead { color: var(--v-soft); font-size: 19px; }
+body.home .v-hero-side { position: relative; }
+
+/* booking card = workshop order slip */
+body.home .v-book {
+    max-width: none;
+    background: var(--v-card);
+    border: 2px solid var(--v-ink);
+    border-radius: 0;
+    box-shadow: var(--v-shadow-lg);
+    padding: 24px;
+    gap: 16px;
+    transform: rotate(.8deg);
+}
+body.home .v-book-modes { background: none; border: 2px solid var(--v-ink); border-radius: 0; padding: 0; gap: 0; }
+body.home .v-book-mode { border-radius: 0; color: var(--v-ink); font-family: var(--v-body); font-weight: 600; }
+body.home .v-book-mode[aria-pressed="true"] { background: var(--v-ink); color: var(--v-card); box-shadow: none; }
+body.home .v-book-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+body.home .v-book-opt {
+    justify-content: space-between;
+    border: 2px solid var(--v-ink);
+    border-radius: 0;
+    background: none;
+    font-family: var(--v-mono);
+    font-weight: 400;
+    font-size: 13px;
+    text-align: left;
+}
+body.home .v-book-opt:last-child:nth-child(odd) { grid-column: 1 / -1; }
+body.home .v-book-opt b { font-weight: 500; }
+body.home .v-book-opt[aria-pressed="true"] { background: var(--v-accent); border-color: var(--v-ink); color: var(--v-ink); }
+body.home .v-book-opt[aria-pressed="true"] b { color: var(--v-ink); }
+body.home .v-book-date { font-family: var(--v-mono); font-weight: 500; letter-spacing: .04em; color: var(--v-ink); }
+body.home .v-book-date input { border: 2px solid var(--v-ink); border-radius: 0; background: #fffaf0; font-family: var(--v-mono); }
+body.home .v-book-price strong { font-size: 56px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
+body.home .v-book-price strong small { font-family: var(--v-mono); font-weight: 400; font-size: 13px; color: var(--v-ink); }
+body.home .v-book-note { font-family: var(--v-mono); font-weight: 400; font-size: 12.5px; color: var(--v-soft); }
+body.home .v-book-preview { font-family: var(--v-mono); font-size: 12px; color: var(--v-muted); border-top: 1.5px dashed var(--v-line); padding-top: 10px; }
+body.home .v-book-actions .v-btn { height: auto; }
+body.home .v-hero-side .v-badge {
+    right: -18px;
+    top: -34px;
+    width: 104px;
+    height: 104px;
+    border: 2px solid var(--v-ink);
+    box-shadow: var(--v-shadow);
+    transform: rotate(10deg);
+    font-family: var(--v-display);
+}
+body.home .v-hero-side .v-badge span { font-size: 32px; }
+body.home .v-hero-side .v-badge small { font-size: 22px; margin-top: 22px; }
+body.home .v-book[hidden] + .v-badge { display: none; }
+
+/* ---------- strip ---------- */
+body.home .v-strip {
+    border-top: 2px solid var(--v-ink);
+    border-bottom: 2px solid var(--v-ink);
+    font-family: var(--v-mono);
+    font-weight: 500;
+    font-size: 15px;
+    min-height: 60px;
+}
+body.home .v-dot { border-radius: 0; transform: rotate(45deg); }
+
+/* ---------- section basics ---------- */
+body.home .v-kicker { font-family: var(--v-mono); font-weight: 500; font-size: 13px; letter-spacing: .08em; color: var(--v-accent); }
+body.home .v-kicker-ink { color: var(--v-ink); background: var(--v-accent); padding: 3px 8px; width: fit-content; }
+body.home .v-intro { color: var(--v-soft); }
+/* avsrent is the light, street side: the former dark sections become paper,
+   so the bike in the background stays visible all the way down */
+body.home .v-dark { background: color-mix(in srgb, var(--v-sand) 72%, transparent); color: var(--v-ink); border-top: 2px solid var(--v-ink); border-bottom: 2px solid var(--v-ink); }
+body.home .v-dark .v-intro, body.home .v-reviews-intro { color: var(--v-soft); }
+body.home .v-dark .v-kicker { color: var(--v-ink); background: var(--v-accent); padding: 3px 8px; width: fit-content; }
+body.home .v-dark .v-more { color: var(--v-ink); }
+body.home .v-dark .v-btn, body.home .v-dark .v-btn-light { border-color: var(--v-ink) !important; box-shadow: var(--v-shadow) !important; }
+body.home .v-dark .v-btn-light { background: var(--v-card); color: var(--v-ink); }
+body.home .v-dark a:focus-visible, body.home .v-dark button:focus-visible { outline-color: var(--v-ink) !important; }
+body.home .v-tariffs li { border-top-color: var(--v-ink) !important; }
+body.home .v-tariffs strong { color: var(--v-ink) !important; background: linear-gradient(transparent 60%, var(--v-accent) 60%); }
+body.home .v-tariff-note { color: var(--v-soft) !important; border-top-color: var(--v-ink) !important; }
+body.home .v-tariffs li.v-bookable:hover { background: color-mix(in srgb, var(--v-accent) 22%, transparent); }
+body.home .v-review, body.home .v-review:first-child, body.home .v-review:last-child { background: var(--v-card) !important; border-color: var(--v-ink) !important; color: var(--v-ink); }
+body.home .v-review cite { color: var(--v-soft) !important; }
+body.home .v-stars { color: #b88a00; }
+body.home .v-more { text-decoration-color: var(--v-accent); text-decoration-thickness: 3px; }
+
+/* ---------- weekly prices ---------- */
+body.home .v-promo { border: 2px solid var(--v-ink); border-radius: 0; box-shadow: var(--v-shadow); }
+body.home .v-promo-alt { background: var(--v-card); }
+body.home .v-promo-big { font-weight: 800; }
+body.home .v-model-name { font-weight: 800; }
+body.home .v-model-specs, body.home .v-row-range { font-family: var(--v-mono); font-weight: 400; font-size: 13px; }
+body.home .v-row-range { color: var(--v-soft); }
+body.home .v-row { border-top: 2px solid var(--v-ink); }
+body.home .v-row-price { font-weight: 800; }
+body.home .v-row-price span { font-family: var(--v-mono); font-size: 12px; color: var(--v-soft); }
+body.home .v-row-promo { font-size: 13px; }
+body.home .v-row-promo strong {
+    border-radius: 0;
+    border: 2px solid var(--v-ink);
+    font-weight: 800;
+    transform: rotate(-2deg);
+}
+body.home .v-note { font-family: var(--v-mono); font-size: 12.5px; color: var(--v-soft); }
+body.home .v-bookable { border-radius: 0; }
+body.home .v-row.v-bookable:hover { background: color-mix(in srgb, var(--v-accent) 22%, transparent); }
+
+/* ---------- hourly (dark) ---------- */
+body.home .v-tariffs li { border-top-color: var(--v-dark-line); }
+body.home .v-tariffs strong { font-weight: 800; }
+body.home .v-tariff-note { font-family: var(--v-mono); font-size: 13px; }
+body.home .v-bike { border-radius: 0; background: var(--v-card); border: 2px solid var(--v-ink); box-shadow: var(--v-shadow-lg); }
+@media (hover: hover) { body.home .v-bike:hover { transform: rotate(-1deg) translateY(-4px); box-shadow: 10px 10px 0 var(--v-ink); } }
+body.home .v-bike figcaption span { font-family: var(--v-mono); font-weight: 400; }
+body.home .v-hero-bikes .v-bike { box-shadow: var(--v-shadow-lg); border: 2px solid var(--v-ink); }
+
+/* ---------- steps / features / routes ---------- */
+body.home .v-steps, body.home .v-feats { background: color-mix(in srgb, var(--v-sand) 72%, transparent); border-top: 2px solid var(--v-ink); border-bottom: 2px solid var(--v-ink); }
+body.home .v-step {
+    border: 2px solid var(--v-ink);
+    background: var(--v-card);
+    padding: 24px;
+    gap: 12px;
+    transition: transform .3s;
+}
+body.home .v-step:nth-child(2) { transform: rotate(-1deg); }
+body.home .v-step:hover { transform: translateY(-6px) rotate(1deg); }
+body.home .v-step-num {
+    font-family: var(--v-mono);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0;
+    background: var(--v-accent);
+    padding: 2px 6px;
+    width: fit-content;
+}
+body.home .v-step p { font-size: 18px; }
+body.home .v-feat { border-top: 2px solid var(--v-ink); }
+body.home .v-route, body.home .v-inc { border: 2px solid var(--v-ink); border-radius: 0; background: var(--v-card); box-shadow: var(--v-shadow); }
+body.home .v-route-num { font-family: var(--v-mono); font-weight: 500; font-size: 13px; color: var(--v-ink); background: var(--v-accent); padding: 2px 6px; width: fit-content; }
+body.home .v-inc li::before { border-radius: 0; transform: rotate(45deg); }
+body.home .v-routes-note, body.home .v-inc-note { font-family: var(--v-mono); font-size: 12.5px; }
+
+/* ---------- FAQ ---------- */
+body.home .v-faq-item summary { font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+body.home .v-faq-item summary::after { font-family: var(--v-mono); font-weight: 400; }
+body.home .v-faq-a { color: var(--v-soft); }
+body.home .v-faq-table th, body.home .v-faq-table td { border-bottom: 1.5px dashed var(--v-line); }
+body.home .v-faq-table td { font-family: var(--v-mono); font-weight: 500; }
+
+/* ---------- gallery ---------- */
+body.home .v-gallery-item { border-radius: 0; }
+body.home .v-gallery-grid img { border-radius: 0; border: 2px solid var(--v-ink); box-shadow: var(--v-shadow-lg); }
+body.home .v-gallery-item:nth-child(2) img { transform: rotate(1.2deg); }
+
+/* ---------- reviews (dark) ---------- */
+body.home .v-review,
+body.home .v-review:first-child,
+body.home .v-review:last-child {
+    background: var(--v-dark-card);
+    border: 2px solid var(--v-dark-text);
+    padding: 24px;
+    margin: 0;
+}
+body.home .v-reviews-grid { gap: 22px; }
+body.home .v-review p { font-size: 17px; }
+body.home .v-review cite, body.home .v-reviews-note { font-family: var(--v-mono); font-weight: 400; font-size: 12.5px; }
+body.home .v-stars { font-family: var(--v-mono); }
+
+/* ---------- reservation + callback ---------- */
+body.home .v-cta { border-top: 2px solid var(--v-ink); border-bottom: 2px solid var(--v-ink); }
+body.home .v-form-card { background: var(--v-card); border: 2px solid var(--v-ink); border-radius: 0; box-shadow: var(--v-shadow-lg); transform: rotate(-.6deg); }
+body.home .v-form-card .callback-form input[type="text"],
+body.home .v-form-card .callback-form input[type="tel"] { border-radius: 0; background: #fffaf0; }
+body.home .v-form-card .callback-form input:focus { outline-color: var(--v-ink); }
+body.home .v-form-card .consent-label { font-family: var(--v-mono); font-size: 12px; }
+
+/* ---------- map ---------- */
+body.home .v-map iframe { border-radius: 0; border: 2px solid var(--v-ink); box-shadow: var(--v-shadow-lg); }
+
+/* consent.js injects its own <style>: "body " wins over its single-class rules */
+body .avs-consent { background: #f7f0de; color: #1d1a15; border: 2px solid #1d1a15; border-radius: 0; box-shadow: 8px 8px 0 #1d1a15; font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+body .avs-consent-btn { border-radius: 0; }
+body .avs-map-ph { border-radius: 0; border: 2px solid #1d1a15; background: #f7f0de; }
+body .avs-map-ph button { border-radius: 0; background: #FFC400; color: #1d1a15; border: 2px solid #1d1a15; }
+
+/* ---------- footer ---------- */
+body.home .v-footer { background: var(--v-ink); color: var(--v-dark-text); }
+.v-foot-call { padding-bottom: 48px; margin-bottom: 48px; border-bottom: 1.5px dashed var(--v-dark-line); }
+body.home .v-footer .v-foot-call-t { font-family: var(--v-display); font-weight: 800; font-size: clamp(30px, 4vw, 56px); letter-spacing: -0.02em; line-height: 1.05; margin: 0 0 10px !important; }
+body.home .v-footer a.v-foot-big {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--v-display);
+    font-weight: 800;
+    font-size: clamp(34px, 7vw, 100px);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--v-accent);
+    white-space: nowrap;
+}
+.v-foot-big .bell { width: .62em; height: .62em; }
+body.home .v-footer h3 span, body.home .v-footer h4, body.home .v-footer .ico { color: var(--v-accent); }
+body.home .v-footer h4 { font-family: var(--v-mono); font-weight: 500; }
+body.home .v-footer-bottom { font-family: var(--v-mono); font-size: 12.5px; color: var(--v-dark-muted); }
+
+/* ---------- booking dialog ---------- */
+.v-dlg { background: rgba(29, 26, 21, .6); }
+.v-dlg-box { background: #f7f0de; color: #1d1a15; border: 2px solid #1d1a15; border-radius: 0; box-shadow: 8px 8px 0 #1d1a15; font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+.v-dlg-box h2 { font-family: 'Rubik', system-ui, sans-serif; font-weight: 800; }
+.v-dlg-close { border-radius: 0; }
+.v-dlg-opt { border-radius: 0; background: #FFC400; border: 2px solid #1d1a15; }
+.v-dlg-opt-fw { color: #1d1a15; font-family: 'IBM Plex Mono', monospace; font-weight: 400; }
+.v-dlg-form label { font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #1d1a15; }
+.v-dlg-form input:not([type="checkbox"]), .v-dlg-form select, .v-dlg-form textarea { border: 2px solid #1d1a15; border-radius: 0; background: #fffaf0; }
+.v-dlg-submit { border-radius: 0; box-shadow: 4px 4px 0 #1d1a15; }
+.v-dlg-ok { border-radius: 0; }
+
+/* ---------- mobile contact bar ---------- */
+.avs-mbar { background: #f7f0de; border-top: 2px solid #1d1a15; box-shadow: none; }
+.avs-mbar a { border-radius: 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-weight: 600; }
+.avs-mbar-call { border: 2px solid #1d1a15; }
+.avs-mbar-wa { background: #FFC400; border: 2px solid #1d1a15; }
+.lightbox-overlay img { border-radius: 0; }
+
+/* ---------- plain pages (404, privacy policy) ---------- */
+body.plain section { position: relative; z-index: 1; }
+body.plain .hero { min-height: 60vh; position: relative; z-index: 1; }
+body.plain .hero h1 { font-size: clamp(90px, 18vw, 220px); line-height: .9; }
+body.plain .hero p { font-size: 20px; }
+body.plain .btn { border-radius: 0; border: 2px solid var(--v-ink); background: var(--v-accent); color: var(--v-ink); box-shadow: var(--v-shadow); }
+body.plain .btn.dark { background: var(--v-ink); color: var(--v-bg); }
+body.plain .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--v-ink); }
+body.plain .booking, body.plain .legal { background: var(--v-card); border: 2px solid var(--v-ink); border-radius: 0; box-shadow: var(--v-shadow-lg); }
+body.plain .legal h1 { text-align: left; font-size: clamp(32px, 4vw, 48px); }
+body.plain .legal h2 { font-weight: 700; }
+body.plain .legal small { font-family: var(--v-mono); }
+body.plain footer { background: var(--v-ink); color: var(--v-dark-text); font-family: var(--v-mono); font-size: 14px; position: relative; z-index: 1; }
+body.plain footer h3 { font-family: var(--v-display); font-size: 26px; }
+body.plain footer h3 span, body.plain footer .ico { color: var(--v-accent); }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1040px) {
+    body.home .v-hero-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    body.home .v-hero-side { margin-top: 24px; }
+    body.home .v-hero-side { max-width: 560px; }
+}
+@media (max-width: 800px) {
+    .bgscene { --ghost: .4; }
+    .bgscene .bg-art { height: auto; bottom: calc(76px + 1vh); }
+    .bgscene svg.t20 { width: 94vw; height: auto; }
+    /* semi-transparent cards so the bike shows through while it assembles */
+    body.home .v-book,
+    body.home .v-step,
+    body.home .v-promo-alt,
+    body.home .v-route,
+    body.home .v-inc,
+    body.home .v-form-card { background: color-mix(in srgb, var(--v-card) 66%, transparent); }
+    body.home .v-steps, body.home .v-feats { background: color-mix(in srgb, var(--v-sand) 50%, transparent); }
+    body.home .v-book, body.home .v-form-card, body.home .v-step:nth-child(2) { transform: none; }
+    body.home .v-book-opts { grid-template-columns: 1fr; }
+    body.home .v-book-opt:last-child:nth-child(odd) { grid-column: auto; }
+    body.home .v-book-price strong { font-size: 44px; }
+    body.home .v-hero-side .v-badge { right: -6px; top: -30px; width: 84px; height: 84px; }
+    body.home .v-hero-side .v-badge span { font-size: 26px; }
+    body.home .v-hero-side .v-badge small { font-size: 18px; margin-top: 18px; }
+    body.home .v-review:nth-child(2), body.home .v-gallery-item:nth-child(2) img { transform: none; }
+    body.home .v-footer a.v-foot-big { font-size: 30px; }
+    /* "електровелосипедів" must fit one line */
+    html:lang(uk) body.home .v-hero h1, html:lang(ru) body.home .v-hero h1 { font-size: min(34px, 7.8vw); }
+    .v-foot-big .bell { width: .9em; height: .9em; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.home .v-btn, body.home .v-step { transition: none; }
+    body.home .v-btn:hover, body.home .v-step:hover { transform: none; }
+    .ring .bell-dome, .ring .bell-lever { animation: none; }
+}

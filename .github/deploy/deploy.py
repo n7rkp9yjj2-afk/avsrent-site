@@ -6,6 +6,7 @@ the names of files that exist only on the server.
 """
 import hashlib
 import io
+import json
 import os
 import posixpath
 import re
@@ -18,9 +19,12 @@ import uuid
 import paramiko
 
 BACKUP_ROOT = "avsrent-backups"
+# Hashes of the site files as the last deploy left them.
+STATE = f"{BACKUP_ROOT}/last-deploy.json"
 BACKUP_ID = re.compile(r"\d{8}-\d{6}-\d+")
 # index.html of the August 2026 site. Deploying it would undo the December redesign.
 OUTDATED_INDEX = "69395e8bfd7b4c958473d93cc0112a644b7a618eb029aa8ced3515b43009ed74"
+SKIP_FOLDERS = ("tools", "design-mockup")
 SKIP_SUFFIXES = (".md", ".py", ".ps1", ".sh", ".bat", ".cmd", ".log")
 
 
@@ -38,6 +42,8 @@ def need(name):
 def is_site_file(path):
     parts = path.split("/")
     if any(p.startswith(".") and p not in (".htaccess", ".well-known") for p in parts):
+        return False
+    if len(parts) > 1 and parts[0] in SKIP_FOLDERS:
         return False
     return not path.lower().endswith(SKIP_SUFFIXES)
 
@@ -124,6 +130,15 @@ def write(sftp, path, data):
             pass
 
 
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def load_state(sftp):
+    raw = read(sftp, STATE)
+    return None if raw is None else json.loads(raw)
+
+
 def same(old, new):
     if old == new:
         return True
@@ -162,20 +177,23 @@ def load_backup(sftp, backup_id):
 
 def run():
     action = need("ACTION")
-    if action not in ("dry-run", "deploy", "rollback-dry-run", "rollback"):
+    if action not in ("dry-run", "deploy", "auto", "rollback-dry-run", "rollback"):
         raise DeployError("unknown action")
     remote = posixpath.normpath(need("REMOTE_DIR"))
     if remote.startswith(("/", ".")):
         raise DeployError("REMOTE_DIR must be a folder inside the FTP home, such as www")
     if remote.split("/")[0] == BACKUP_ROOT:
         raise DeployError(f"REMOTE_DIR must not be {BACKUP_ROOT}")
+    if action == "auto" and not os.environ.get("SFTP_PASSWORD"):
+        print("::warning::Automatic deploy is not set up yet: no secrets. Nothing was uploaded.")
+        return
     rollback = action.startswith("rollback")
     dry = action.endswith("dry-run")
 
     files = {}
     if not rollback:
         files = local_files()
-        outdated = hashlib.sha256(files["index.html"]).hexdigest() == OUTDATED_INDEX
+        outdated = digest(files["index.html"]) == OUTDATED_INDEX
         if outdated and not dry:
             raise DeployError("the repository still holds the August site, deploy refused")
         if outdated:
@@ -188,6 +206,11 @@ def run():
             sftp.stat(remote)
         except FileNotFoundError:
             raise DeployError("the folder in REMOTE_DIR does not exist on the server") from None
+        state = load_state(sftp)
+        if action == "auto" and state is None:
+            print("::warning::Automatic deploy starts after the first manual deploy. "
+                  "Nothing was uploaded.")
+            return
         if rollback:
             files = load_backup(sftp, need("BACKUP_ID"))
 
@@ -202,7 +225,19 @@ def run():
         if dry:
             print("Dry run: nothing was written.")
             return
+        if action == "auto":
+            # A file edited on the server since the last deploy must not be lost silently.
+            edited = [p for p in todo if old[p] is not None and digest(old[p]) != state.get(p)]
+            if edited:
+                raise DeployError(
+                    "changed on the server since the last deploy: " + ", ".join(edited)
+                    + ". Nothing was uploaded, check them and run a manual deploy")
+
+        state = state or {}
+        state.update({p: digest(old[p]) for p in files if p not in todo})
         if not todo:
+            make_dirs(sftp, BACKUP_ROOT)
+            write(sftp, STATE, json.dumps(state).encode())
             print("Nothing to do.")
             return
 
@@ -214,9 +249,13 @@ def run():
         write(sftp, posixpath.join(root, "COMPLETE"), b"ok\n")
         print(f"::notice::Backup ID for a rollback: {backup_id}")
 
-        for path in todo:
-            write(sftp, posixpath.join(remote, path), files[path])
-            print(f"uploaded {path}")
+        try:
+            for path in todo:
+                write(sftp, posixpath.join(remote, path), files[path])
+                state[path] = digest(files[path])
+                print(f"uploaded {path}")
+        finally:
+            write(sftp, STATE, json.dumps(state).encode())
         print("Done.")
     finally:
         client.close()

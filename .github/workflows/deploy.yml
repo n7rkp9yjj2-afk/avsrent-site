@@ -1,0 +1,49 @@
+# Deploys avsrent.pl to OVH over SFTP: on every merge to main, or by hand. Instructions: .github/deploy/README.md
+name: Deploy avsrent.pl
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: [".github/**", "tools/**", "design-mockup/**", "**.md"]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What to do
+        type: choice
+        default: dry-run
+        options: [dry-run, deploy, rollback-dry-run, rollback]
+      backup_id:
+        description: Backup ID (rollback only)
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-avsrent
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the SFTP library
+        run: sudo apt-get update -q && sudo apt-get install -yq python3-paramiko
+      - name: Run
+        env:
+          ACTION: ${{ github.event_name == 'push' && 'auto' || inputs.action }}
+          BACKUP_ID: ${{ inputs.backup_id }}
+          RUN_NUMBER: ${{ github.run_number }}
+          REMOTE_DIR: ${{ vars.OVH_REMOTE_DIR || 'www' }}
+          SFTP_HOST: ${{ secrets.OVH_SFTP_HOST }}
+          SFTP_USER: ${{ secrets.OVH_SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.OVH_SFTP_PASSWORD }}
+          SFTP_KNOWN_HOSTS: ${{ secrets.OVH_SFTP_KNOWN_HOSTS }}
+        run: /usr/bin/python3 -W ignore .github/deploy/deploy.py

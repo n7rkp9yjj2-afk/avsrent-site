@@ -1,16 +1,125 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
   <url>
     <loc>https://avsrent.pl/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-10-08</lastmod>
+      <xhtml:link rel="alternate" hreflang="pl" href="https://avsrent.pl/"/>
+      <xhtml:link rel="alternate" hreflang="uk" href="https://avsrent.pl/ua/"/>
+      <xhtml:link rel="alternate" hreflang="ru" href="https://avsrent.pl/ru/"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://avsrent.pl/en/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://avsrent.pl/"/>
   </url>
 
   <url>
-    <loc>https://avsrent.pl/wypozyczalnia</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://avsrent.pl/ua/</loc>
+    <lastmod>2026-10-08</lastmod>
+      <xhtml:link rel="alternate" hreflang="pl" href="https://avsrent.pl/"/>
+      <xhtml:link rel="alternate" hreflang="uk" href="https://avsrent.pl/ua/"/>
+      <xhtml:link rel="alternate" hreflang="ru" href="https://avsrent.pl/ru/"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://avsrent.pl/en/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://avsrent.pl/"/>
+  </url>
+
+  <url>
+    <loc>https://avsrent.pl/ru/</loc>
+    <lastmod>2026-10-08</lastmod>
+      <xhtml:link rel="alternate" hreflang="pl" href="https://avsrent.pl/"/>
+      <xhtml:link rel="alternate" hreflang="uk" href="https://avsrent.pl/ua/"/>
+      <xhtml:link rel="alternate" hreflang="ru" href="https://avsrent.pl/ru/"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://avsrent.pl/en/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://avsrent.pl/"/>
+  </url>
+
+  <url>
+    <loc>https://avsrent.pl/en/</loc>
+    <lastmod>2026-10-08</lastmod>
+      <xhtml:link rel="alternate" hreflang="pl" href="https://avsrent.pl/"/>
+      <xhtml:link rel="alternate" hreflang="uk" href="https://avsrent.pl/ua/"/>
+      <xhtml:link rel="alternate" hreflang="ru" href="https://avsrent.pl/ru/"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://avsrent.pl/en/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://avsrent.pl/"/>
+  </url>
+
+  <url>
+    <loc>https://avsrent.pl/rower-dla-kuriera</loc>
+    <lastmod>2026-10-08</lastmod>
+      <xhtml:link rel="alternate" hreflang="pl" href="https://avsrent.pl/rower-dla-kuriera"/>
+      <xhtml:link rel="alternate" hreflang="uk" href="https://avsrent.pl/ua/rower-dla-kuriera"/>
+      <xhtml:link rel="alternate" hreflang="ru" href="https://avsrent.pl/ru/rower-dla-kuriera"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://avsrent.pl/en/rower-dla-kuriera"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://avsrent.pl/rower-dla-kuriera"/>
+  </url>
+
+  <url>
+    <loc>https://avsrent.pl/ua/rower-dla-kuriera</loc>
+    <lastmod>2026-10-08</lastmod>
+      <xhtml:link rel="alternate" hreflang="pl" href="https://avsrent.pl/rower-dla-kuriera"/>
+      <xhtml:link rel="alternate" hreflang="uk" href="https://avsrent.pl/ua/rower-dla-kuriera"/>
+      <xhtml:link rel="alternate" hreflang="ru" href="https://avsrent.pl/ru/rower-dla-kuriera"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://avsrent.pl/en/rower-dla-kuriera"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://avsrent.pl/rower-dla-kuriera"/>
+  </url>
+
+  <url>
+    <loc>https://avsrent.pl/ru/rower-dla-kuriera</loc>
+    <lastmod>2026-10-08</lastmod>
+      <xhtml:link rel="alternate" hreflang="pl" href="https://avsrent.pl/rower-dla-kuriera"/>
+      <xhtml:link rel="alternate" hreflang="uk" href="https://avsrent.pl/ua/rower-dla-kuriera"/>
+      <xhtml:link rel="alternate" hreflang="ru" href="https://avsrent.pl/ru/rower-dla-kuriera"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://avsrent.pl/en/rower-dla-kuriera"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://avsrent.pl/rower-dla-kuriera"/>
+  </url>
+
+  <url>
+    <loc>https://avsrent.pl/en/rower-dla-kuriera</loc>
+    <lastmod>2026-10-08</lastmod>
+      <xhtml:link rel="alternate" hreflang="pl" href="https://avsrent.pl/rower-dla-kuriera"/>
+      <xhtml:link rel="alternate" hreflang="uk" href="https://avsrent.pl/ua/rower-dla-kuriera"/>
+      <xhtml:link rel="alternate" hreflang="ru" href="https://avsrent.pl/ru/rower-dla-kuriera"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://avsrent.pl/en/rower-dla-kuriera"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://avsrent.pl/rower-dla-kuriera"/>
+  </url>
+
+  <url>
+    <loc>https://avsrent.pl/wynajem-na-godziny</loc>
+    <lastmod>2026-10-08</lastmod>
+      <xhtml:link rel="alternate" hreflang="pl" href="https://avsrent.pl/wynajem-na-godziny"/>
+      <xhtml:link rel="alternate" hreflang="uk" href="https://avsrent.pl/ua/wynajem-na-godziny"/>
+      <xhtml:link rel="alternate" hreflang="ru" href="https://avsrent.pl/ru/wynajem-na-godziny"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://avsrent.pl/en/wynajem-na-godziny"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://avsrent.pl/wynajem-na-godziny"/>
+  </url>
+
+  <url>
+    <loc>https://avsrent.pl/ua/wynajem-na-godziny</loc>
+    <lastmod>2026-10-08</lastmod>
+      <xhtml:link rel="alternate" hreflang="pl" href="https://avsrent.pl/wynajem-na-godziny"/>
+      <xhtml:link rel="alternate" hreflang="uk" href="https://avsrent.pl/ua/wynajem-na-godziny"/>
+      <xhtml:link rel="alternate" hreflang="ru" href="https://avsrent.pl/ru/wynajem-na-godziny"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://avsrent.pl/en/wynajem-na-godziny"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://avsrent.pl/wynajem-na-godziny"/>
+  </url>
+
+  <url>
+    <loc>https://avsrent.pl/ru/wynajem-na-godziny</loc>
+    <lastmod>2026-10-08</lastmod>
+      <xhtml:link rel="alternate" hreflang="pl" href="https://avsrent.pl/wynajem-na-godziny"/>
+      <xhtml:link rel="alternate" hreflang="uk" href="https://avsrent.pl/ua/wynajem-na-godziny"/>
+      <xhtml:link rel="alternate" hreflang="ru" href="https://avsrent.pl/ru/wynajem-na-godziny"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://avsrent.pl/en/wynajem-na-godziny"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://avsrent.pl/wynajem-na-godziny"/>
+  </url>
+
+  <url>
+    <loc>https://avsrent.pl/en/wynajem-na-godziny</loc>
+    <lastmod>2026-10-08</lastmod>
+      <xhtml:link rel="alternate" hreflang="pl" href="https://avsrent.pl/wynajem-na-godziny"/>
+      <xhtml:link rel="alternate" hreflang="uk" href="https://avsrent.pl/ua/wynajem-na-godziny"/>
+      <xhtml:link rel="alternate" hreflang="ru" href="https://avsrent.pl/ru/wynajem-na-godziny"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://avsrent.pl/en/wynajem-na-godziny"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://avsrent.pl/wynajem-na-godziny"/>
   </url>
 
 </urlset>

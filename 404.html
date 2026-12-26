@@ -2,6 +2,14 @@
 <html lang="pl">
 
 <head>
+<meta charset="UTF-8">
+<!-- Consent Mode v2: everything denied until the visitor chooses (banner: /consent.js) -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
+try{var c=JSON.parse(localStorage.getItem('avs_consent'));if(c&&(c.v===1||c.v===2)&&Date.now()-Date.parse(c.ts)<31536e6){var a=c.v===1?c.all:c.analytics,m=c.v===1?c.all:c.marketing;gtag('consent','update',{analytics_storage:a?'granted':'denied',ad_storage:m?'granted':'denied',ad_user_data:m?'granted':'denied',ad_personalization:m?'granted':'denied'});}}catch(e){}
+</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -10,23 +18,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-NNTXM8H9');</script>
 <!-- End Google Tag Manager -->
 
-<meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>
+<title data-i18n="e404.m.title">
 Strona nie została znaleziona (404) | A.V.S. Rent & Service
 </title>
 
 <meta name="robots" content="noindex, follow">
 
-<link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="logo.svg">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<link rel="stylesheet" href="style.css?v=67">
+<link rel="preload" href="/fonts/rubik-500-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/warsztat.css?v=1">
+<link rel="stylesheet" href="/style.css?v=79">
+<link rel="stylesheet" href="/warsztat.css?v=1">
+<script defer src="/i18n.js?v=18"></script>
+<script defer src="/consent.js?v=2"></script>
 </head>
 
 
-<body id="top">
+<body id="top" class="plain">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NNTXM8H9"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -36,25 +50,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="nav-logo">
         <a href="/#top" id="logo-button">
-            <img src="logo.svg" class="nav-logo-img">
+            <img src="/logo.svg" class="nav-logo-img">
         </a>
     </div>
 
     <ul class="nav-menu">
-        <li><a href="/#top">Start</a></li>
-        <li><a href="/#uslugi">Usługi</a></li>
-        <li><a href="/#ebike">E-bike</a></li>
+        <li><a href="/#top" data-i18n="nav.start">Start</a></li>
         <li class="nav-item-dropdown">
-            <a href="/wypozyczalnia">Wypożyczalnia</a>
+            <a href="/#top" data-i18n="nav.wypozyczalnia">Wypożyczalnia</a>
             <ul class="nav-dropdown-menu">
-                <li><a href="/wypozyczalnia#cennik">📅 Wynajem długoterminowy</a></li>
-                <li><a href="/wypozyczalnia#wynajem-krotkoterminowy">⏱️ Wynajem krótkoterminowy</a></li>
+                <li><a href="/#cennik" data-i18n="nav.long"> Wynajem długoterminowy</a></li>
+                <li><a href="/#wynajem-krotkoterminowy" data-i18n="nav.short"> Wynajem krótkoterminowy</a></li>
             </ul>
         </li>
-        <li><a href="/czesci-duotts">Części DUOTTS</a></li>
-        <li><a href="/#galeria">Galeria</a></li>
-        <li><a href="/#kontakt">Kontakt</a></li>
+        <li><a href="/#galeria-rowery" data-i18n="nav.galeria">Galeria</a></li>
+        <li><a href="/#kontakt" data-i18n="nav.kontakt">Kontakt</a></li>
     </ul>
+
+    <div class="nav-lang" id="nav-lang">
+        <button type="button" data-lang="pl" class="active">PL</button>
+        <button type="button" data-lang="ua">UA</button>
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="en">EN</button>
+    </div>
 
 </nav>
 
@@ -65,15 +83,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 404
 </h1>
 
-<p>
+<p data-i18n="e404.p">
 Ups, ta strona nie istnieje albo została przeniesiona.
 </p>
 
 <div class="hero-buttons">
-    <a href="/#top" class="btn dark">
+    <a href="/#top" class="btn dark" data-i18n="e404.btn1">
         Wróć na stronę główną
     </a>
-    <a href="/wypozyczalnia" class="btn">
+    <a href="/#cennik" class="btn" data-i18n="e404.btn2">
         Wypożyczalnia rowerów
     </a>
 </div>
@@ -83,20 +101,20 @@ Ups, ta strona nie istnieje albo została przeniesiona.
 
 <section class="booking">
 
-<h2>
+<h2 data-i18n="e404.h2">
 Potrzebujesz pomocy?
 </h2>
 
-<p>
+<p data-i18n="e404.p2">
 Zadzwoń lub napisz do nas - chętnie pomożemy.
 </p>
 
 <div class="hero-buttons">
-    <a href="tel:+48690202665" class="btn dark">
-        📞 Zadzwoń
+    <a href="tel:+48690202665" class="btn dark" data-i18n="btn.call">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Zadzwoń
     </a>
-    <a href="https://wa.me/48690202665" class="btn dark">
-        💬 WhatsApp
+    <a href="https://wa.me/48690202665?text=Dzie%C5%84%20dobry%21%20Pisz%C4%99%20ze%20strony%20avsrent.pl%20w%20sprawie%20wynajmu%20roweru." class="btn dark">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp
     </a>
 </div>
 
@@ -110,38 +128,43 @@ Zadzwoń lub napisz do nas - chętnie pomożemy.
 <div class="footer-contact">
     <h3>A.V.S. Rent & Service</h3>
     <p>
-        📍 <a href="https://www.google.com/maps/search/?api=1&query=Na+Szaniec+6,+Kraków" target="_blank">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <a href="https://www.google.com/maps/search/?api=1&query=Na+Szaniec+6,+Kraków" target="_blank" data-i18n="loc.address">
             Kraków, ul. Na Szaniec 6
         </a>
     </p>
     <p>
-        📞 <a href="tel:+48690202665">+48 690 202 665</a>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <a href="tel:+48690202665">+48 690 202 665</a>
     </p>
     <p>
-        ✉ <a href="mailto:a.v.s.serwis@gmail.com">a.v.s.serwis@gmail.com</a>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg> <a href="mailto:a.v.s.serwis@gmail.com">a.v.s.serwis@gmail.com</a>
     </p>
 </div>
 
 <div class="footer-social">
-    <h3>Znajdź nas</h3>
+    <h3 data-i18n="foot.social">Znajdź nas</h3>
     <a href="https://www.instagram.com/a.v.s.rent">Instagram</a>
     <a href="https://www.facebook.com/profile.php?id=61592269135060" target="_blank">Facebook</a>
-    <a href="https://wa.me/48690202665" target="_blank">💬 WhatsApp</a>
+    <a href="https://wa.me/48690202665?text=Dzie%C5%84%20dobry%21%20Pisz%C4%99%20ze%20strony%20avsrent.pl%20w%20sprawie%20wynajmu%20roweru." target="_blank"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
 </div>
 
 </div>
 
 <div class="footer-bottom">
+    <!--firma--><span class="firma-dane">Vitalii Kovalevskyi - a.v.s.rent · NIP 675-181-57-63 · REGON 542130987</span><!--/firma-->
+   
     © 2026 A.V.S. Rent & Service
     ·
-    <a href="/polityka-prywatnosci">Polityka prywatności</a>
+    <a href="/polityka-prywatnosci" data-i18n="foot.privacy">Polityka prywatności</a>
 </div>
 
 </footer>
 
 
-<a class="phone-fixed" href="tel:+48690202665">📞 Zadzwoń</a>
-<a href="https://wa.me/48690202665" class="whatsapp-fixed" target="_blank">💬 WhatsApp</a>
+<!-- mobile contact bar (<=768px) -->
+<nav class="avs-mbar" aria-label="Kontakt" data-i18n-aria="aria.contact">
+    <a href="tel:+48690202665" class="avs-mbar-call" data-i18n="btn.call"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Zadzwoń</a>
+    <a href="https://wa.me/48690202665?text=Dzie%C5%84%20dobry%21%20Pisz%C4%99%20ze%20strony%20avsrent.pl%20w%20sprawie%20wynajmu%20roweru." class="avs-mbar-wa" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
+</nav>
 
 </body>
 </html>

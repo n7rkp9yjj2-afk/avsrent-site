@@ -201,9 +201,10 @@ L.en = (s) => {
 };
 
 /* ---------- writers ---------- */
+// The page title uses priv.title: priv.h1, priv.h2, ... are the numbered section headings.
 function plPageSection(c) {
     let h = '<section class="legal" id="polityka">\n\n';
-    h += `<h1 data-i18n="priv.h1">\n${c.h1}\n</h1>\n\n`;
+    h += `<h1 data-i18n="priv.title">\n${c.h1}\n</h1>\n\n`;
     h += `<p data-i18n="priv.intro">\n${c.intro}\n</p>\n\n`;
     h += `<p><small data-i18n="priv.upd">${c.upd}</small></p>\n\n`;
     c.sections.forEach((s, i) => {
@@ -215,7 +216,7 @@ function plPageSection(c) {
 
 function dictLines(c, indent) {
     const q = (v) => JSON.stringify(v);
-    const out = [`'priv.m.title': ${q(c.title)},`, `'priv.h1': ${q(c.h1)},`, `'priv.intro': ${q(c.intro)},`, `'priv.upd': ${q(c.upd)},`];
+    const out = [`'priv.m.title': ${q(c.title)},`, `'priv.title': ${q(c.h1)},`, `'priv.intro': ${q(c.intro)},`, `'priv.upd': ${q(c.upd)},`];
     c.sections.forEach((s, i) => {
         out.push(`'priv.h${i + 1}': ${q(s[0])},`);
         out.push(`'priv.b${i + 1}': ${q(s[1])},`);

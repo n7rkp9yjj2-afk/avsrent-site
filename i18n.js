@@ -242,7 +242,7 @@
 
             /* ---- polityka-prywatnosci ---- */
             'priv.m.title': "Політика конфіденційності | A.V.S. Rent & Service",
-            'priv.h1': "Політика конфіденційності",
+            'priv.title': "Політика конфіденційності",
             'priv.intro': "Ця політика пояснює, як ми обробляємо персональні дані осіб, які користуються сайтом avsrent.pl і звертаються до нас щодо оренди велосипедів.",
             'priv.upd': "Остання редакція: 12.11.2026",
             'priv.h1': "Розпорядник даних",
@@ -488,7 +488,7 @@
 
             /* ---- polityka-prywatnosci ---- */
             'priv.m.title': "Политика конфиденциальности | A.V.S. Rent & Service",
-            'priv.h1': "Политика конфиденциальности",
+            'priv.title': "Политика конфиденциальности",
             'priv.intro': "Эта политика объясняет, как мы обрабатываем персональные данные лиц, которые пользуются сайтом avsrent.pl и обращаются к нам по вопросам аренды велосипедов.",
             'priv.upd': "Последняя редакция: 12.11.2026",
             'priv.h1': "Оператор данных",
@@ -734,7 +734,7 @@ Thursday: closed`,
 
             /* ---- polityka-prywatnosci ---- */
             'priv.m.title': "Privacy policy | A.V.S. Rent & Service",
-            'priv.h1': "Privacy policy",
+            'priv.title': "Privacy policy",
             'priv.intro': "This policy explains how we process the personal data of people who use avsrent.pl and contact us about bike rental.",
             'priv.upd': "Last updated: 12 November 2026",
             'priv.h1': "Data controller",
